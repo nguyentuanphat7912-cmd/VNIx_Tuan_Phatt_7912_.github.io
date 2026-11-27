@@ -10,20 +10,27 @@
     :root {
       --bg-top: #f4f7f5;
       --bg-bottom: #000000;
-      --card: #ffffff;
-      --border: #dce4df;
-      --text: #16211c;
-      --muted: #5c6e65;
-      --light-muted: #8a9b92;
 
-      --green: #18794e;
-      --green-soft: #e6f4ed;
-      --orange: #d96b1f;
-      --orange-soft: #fef2e8;
-      --blue: #1570c6;
-      --blue-soft: #e9f3fc;
-      --red: #d92d20;
-      --red-soft: #feeeed;
+      /* Thẻ kính mờ tối để nổi đẹp trên cả vùng sáng lẫn vùng đen */
+      --card: rgba(16, 20, 24, 0.78);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --card-highlight: rgba(255, 255, 255, 0.09);
+      --divider: rgba(255, 255, 255, 0.08);
+      --track: rgba(255, 255, 255, 0.1);
+
+      --text-on-light: #121a16;
+      --muted-on-light: #3b4a43;
+      --text-card: #f8fafc;
+      --muted-card: #94a3b8;
+
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+      --orange: #fbbf24;
+      --orange-soft: rgba(251, 191, 36, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.18);
     }
 
     * {
@@ -35,7 +42,7 @@
     body {
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text);
+      color: var(--text-card);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -50,25 +57,27 @@
       gap: 16px;
     }
 
-    /* Phần đầu trang */
+    /* Phần đầu trang (nằm trên nền sáng phía trên) */
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
       padding: 4px 2px;
     }
 
     .header h1 {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.3px;
-      color: var(--text);
+      color: var(--text-on-light);
     }
 
     .header p {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--muted-on-light);
       margin-top: 2px;
+      font-weight: 500;
     }
 
     .status-badge {
@@ -77,15 +86,20 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--green-soft);
+      background: rgba(16, 20, 24, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       color: var(--green);
       white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .status-badge.offline {
-      background: var(--red-soft);
+      border-color: rgba(251, 113, 133, 0.4);
       color: var(--red);
     }
 
@@ -99,27 +113,38 @@
     /* Thanh cảnh báo cạn nước (chỉ hiện khi <= 15%) */
     .alert-box {
       display: none;
-      background: var(--red-soft);
-      border: 1px solid #f7c6c2;
-      color: #a61e14;
-      padding: 11px 14px;
-      border-radius: 12px;
+      background: rgba(153, 27, 27, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #ffe4e6;
+      padding: 12px 15px;
+      border-radius: 14px;
       font-size: 13px;
       font-weight: 500;
       line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .alert-box.show {
       display: block;
     }
 
-    /* Tiêu đề từng khu vực */
+    /* Nhãn tiêu đề khu vực dạng viên kính mờ để luôn đọc rõ ở mọi đoạn chuyển màu nền */
     .section-title {
-      font-size: 12.5px;
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--muted);
+      letter-spacing: 0.3px;
+      color: #e2e8f0;
+      background: rgba(16, 20, 24, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 11px;
+      border-radius: 999px;
       margin-bottom: -6px;
-      padding-left: 4px;
     }
 
     /* Lưới thẻ cảm biến */
@@ -131,10 +156,14 @@
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 2px 10px rgba(20, 35, 28, 0.04);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 var(--card-highlight);
     }
 
     .card.full {
@@ -151,16 +180,16 @@
     .card-label {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--muted);
+      color: #cbd5e1;
     }
 
     .icon-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -173,25 +202,29 @@
     .ic-warn { background: var(--red-soft); color: var(--red); }
 
     .pin-note {
-      font-size: 11px;
-      color: var(--light-muted);
-      font-weight: 500;
+      font-size: 10.5px;
+      color: var(--muted-card);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 3px 7px;
+      border-radius: 6px;
     }
 
     .card-value {
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      margin: 12px 0 10px;
+      margin: 14px 0 12px;
       line-height: 1;
       letter-spacing: -0.5px;
+      color: #ffffff;
     }
 
     .water-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin: 12px 0 10px;
+      margin: 14px 0 12px;
     }
 
     .water-row .card-value {
@@ -215,7 +248,7 @@
     .progress {
       width: 100%;
       height: 7px;
-      background: #edf1ef;
+      background: var(--track);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -241,33 +274,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
+      padding: 15px 0;
       gap: 12px;
       cursor: pointer;
       user-select: none;
     }
 
     .ctrl-item + .ctrl-item {
-      border-top: 1px solid #edf2ef;
+      border-top: 1px solid var(--divider);
     }
 
     .ctrl-title {
       font-size: 14.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--text-card);
     }
 
     .ctrl-sub {
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+      color: var(--muted-card);
+      margin-top: 3px;
     }
 
     /* Nút gạt tự nhiên kiểu điện thoại */
     .toggle {
       width: 48px;
       height: 28px;
-      background: #cfd8d3;
+      background: rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       position: relative;
       transition: background 0.2s ease;
@@ -285,7 +318,7 @@
       height: 22px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease;
     }
 
@@ -311,9 +344,9 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       font-size: 12.5px;
-      color: var(--muted);
+      color: #cbd5e1;
     }
 
     .history-list li {
@@ -323,19 +356,19 @@
     }
 
     .history-time {
-      color: var(--light-muted);
+      color: var(--muted-card);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
 
-    /* Chân trang */
+    /* Chân trang (nằm trên nền đen phía dưới) */
     .footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11.5px;
-      color: var(--light-muted);
-      padding: 0 4px;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 2px 4px;
     }
   </style>
 </head>
@@ -373,200 +406,4 @@
         <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div></div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-label">
-            <span class="icon-box ic-temp">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-            </span>
-            <span>Nhiệt độ</span>
-          </div>
-          <span class="pin-note">DHT11</span>
-        </div>
-        <div class="card-value" id="temp">--°C</div>
-        <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
-      </div>
-
-      <div class="card full">
-        <div class="card-head">
-          <div class="card-label">
-            <span class="icon-box ic-water" id="waterIcon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
-            </span>
-            <span>Lượng nước trong bình</span>
-          </div>
-          <span class="pin-note">D32</span>
-        </div>
-        <div class="water-row">
-          <div class="card-value" id="water">--%</div>
-          <span class="water-tag" id="waterNote">Đang đọc...</span>
-        </div>
-        <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
-      </div>
-    </div>
-
-    <div class="section-title">Điều khiển tưới</div>
-    <div class="card control-card">
-      <div class="ctrl-item" onclick="toggleAuto()">
-        <div>
-          <div class="ctrl-title">Chế độ tự động</div>
-          <div class="ctrl-sub" id="autoSub">Tự bật bơm khi đất khô dưới 40%</div>
-        </div>
-        <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
-      </div>
-
-      <div class="ctrl-item" onclick="togglePump()">
-        <div>
-          <div class="ctrl-title">Máy bơm nước (Relay D26)</div>
-          <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
-        </div>
-        <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
-      </div>
-    </div>
-
-    <div class="section-title">Hoạt động gần đây</div>
-    <div class="card history-card">
-      <ul class="history-list" id="historyList">
-        <li>
-          <span>Đang tải dữ liệu từ ESP32...</span>
-          <span class="history-time">--:--</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="footer">
-      <span id="lastUpdate">Cập nhật: --:--:--</span>
-      <span>Thực hiện: VNIxTuanPhatt</span>
-    </div>
-  </div>
-
-  <script>
-    const DB_URL = "https://smart-iot-fcbfb-default-rtdb.asia-southeast1.firebasedatabase.app";
-    let isAuto = true;
-    let isPump = false;
-    let lastClickTime = 0;
-    let historyItems = [];
-
-    function addHistory(text) {
-      const time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      historyItems.unshift({ text, time });
-      if (historyItems.length > 3) historyItems.pop();
-
-      document.getElementById('historyList').innerHTML = historyItems
-        .map(item => `<li><span>${item.text}</span><span class="history-time">${item.time}</span></li>`)
-        .join('');
-    }
-
-    async function fetchData() {
-      const badge = document.getElementById('connStatus');
-      const badgeText = document.getElementById('connText');
-
-      try {
-        const res = await fetch(`${DB_URL}/plant.json`);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-
-        const wasOffline = badge.classList.contains('offline');
-        badge.classList.remove('offline');
-        badgeText.innerText = 'Trực tuyến';
-        document.getElementById('lastUpdate').innerText = 'Cập nhật: ' + new Date().toLocaleTimeString('vi-VN');
-
-        if (wasOffline || historyItems.length === 0) {
-          addHistory('Đã đồng bộ dữ liệu với thiết bị');
-        }
-
-        if (!data) return;
-
-        if (data.sensors) {
-          const soil = Number(data.sensors.soil) || 0;
-          const temp = Number(data.sensors.temp) || 0;
-          const water = Number(data.sensors.water) || 0;
-
-          document.getElementById('soil').innerText = soil + '%';
-          document.getElementById('soilBar').style.width = Math.min(100, Math.max(0, soil)) + '%';
-
-          document.getElementById('temp').innerText = temp.toFixed(1) + '°C';
-          document.getElementById('tempBar').style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + '%';
-
-          document.getElementById('water').innerText = water + '%';
-          const waterBar = document.getElementById('waterBar');
-          const waterNote = document.getElementById('waterNote');
-          const waterIcon = document.getElementById('waterIcon');
-          const alertBox = document.getElementById('lowWaterAlert');
-
-          waterBar.style.width = Math.min(100, Math.max(0, water)) + '%';
-
-          if (water <= 15) {
-            waterBar.className = 'progress-bar bg-warn';
-            waterNote.className = 'water-tag warn';
-            waterNote.innerText = 'Sắp cạn';
-            waterIcon.className = 'icon-box ic-warn';
-            alertBox.classList.add('show');
-          } else {
-            waterBar.className = 'progress-bar bg-water';
-            waterNote.className = 'water-tag';
-            waterNote.innerText = 'Đủ nước';
-            waterIcon.className = 'icon-box ic-water';
-            alertBox.classList.remove('show');
-          }
-
-          // Chờ 2.5 giây sau khi bấm nút để ESP32 kịp cập nhật, tránh nút bị giật ngược
-          if (Date.now() - lastClickTime > 2500) {
-            isPump = Boolean(data.sensors.pump);
-          }
-        }
-
-        if (Date.now() - lastClickTime > 2500 && data.control && data.control.auto !== undefined) {
-          isAuto = Boolean(data.control.auto);
-        }
-
-        renderControls();
-      } catch (err) {
-        if (!badge.classList.contains('offline')) {
-          addHistory('Mất kết nối tới máy chủ Firebase');
-        }
-        badge.classList.add('offline');
-        badgeText.innerText = 'Mất kết nối';
-      }
-    }
-
-    function renderControls() {
-      const btnAuto = document.getElementById('btnAuto');
-      const autoSub = document.getElementById('autoSub');
-      btnAuto.className = isAuto ? 'toggle on-auto' : 'toggle';
-      autoSub.innerText = isAuto ? 'Tự bật bơm khi đất khô dưới 40%' : 'Đang chuyển sang bật/tắt thủ công';
-
-      const btnPump = document.getElementById('btnPump');
-      const pumpSub = document.getElementById('pumpSub');
-      btnPump.className = isPump ? 'toggle on-pump' : 'toggle';
-      pumpSub.innerText = isPump ? 'Máy bơm đang tưới nước' : 'Máy bơm đang tắt';
-    }
-
-    async function toggleAuto() {
-      lastClickTime = Date.now();
-      isAuto = !isAuto;
-      renderControls();
-      addHistory(isAuto ? 'Đã bật chế độ tưới tự động' : 'Đã tắt chế độ tự động');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ auto: isAuto })
-      });
-    }
-
-    async function togglePump() {
-      lastClickTime = Date.now();
-      isAuto = false;
-      isPump = !isPump;
-      renderControls();
-      addHistory(isPump ? 'Bật máy bơm thủ công' : 'Tắt máy bơm thủ công');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ auto: false, pump: isPump })
-      });
-    }
-
-    fetchData();
-    setInterval(fetchData, 2000);
-  </script>
-</body>
-</html>
+      <div class="card
