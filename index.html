@@ -20,6 +20,8 @@
       --green-soft: rgba(52, 211, 153, 0.18);
       --orange: #fbbf24;
       --orange-soft: rgba(251, 191, 36, 0.18);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.18);
       --blue: #38bdf8;
       --blue-soft: rgba(56, 189, 248, 0.18);
       --red: #fb7185;
@@ -155,7 +157,6 @@
       gap: 12px;
     }
 
-    /* Nền gradient mặc định cho các thẻ */
     .card {
       position: relative;
       overflow: hidden;
@@ -171,7 +172,6 @@
       transition: transform 0.2s ease, border-color 0.25s ease, background 0.35s ease;
     }
 
-    /* Ánh sáng phản chiếu nhẹ góc trên thẻ */
     .card::before {
       content: '';
       position: absolute;
@@ -180,7 +180,6 @@
       pointer-events: none;
     }
 
-    /* Gradient riêng theo màu từng cảm biến */
     .card-soil {
       background: linear-gradient(145deg, rgba(16, 54, 42, 0.88) 0%, rgba(12, 20, 22, 0.93) 65%, rgba(8, 12, 15, 0.95) 100%);
       border-color: rgba(52, 211, 153, 0.26);
@@ -191,6 +190,11 @@
       border-color: rgba(251, 191, 36, 0.26);
     }
 
+    .card-humid {
+      background: linear-gradient(145deg, rgba(46, 30, 78, 0.88) 0%, rgba(18, 15, 30, 0.93) 65%, rgba(10, 10, 16, 0.95) 100%);
+      border-color: rgba(167, 139, 250, 0.28);
+    }
+
     .card-water {
       background: linear-gradient(145deg, rgba(14, 46, 72, 0.88) 0%, rgba(11, 20, 32, 0.93) 60%, rgba(8, 12, 18, 0.95) 100%);
       border-color: rgba(56, 189, 248, 0.28);
@@ -199,10 +203,6 @@
     .card-water.is-warn {
       background: linear-gradient(145deg, rgba(84, 20, 34, 0.9) 0%, rgba(30, 12, 18, 0.94) 65%, rgba(14, 10, 12, 0.96) 100%);
       border-color: rgba(251, 113, 133, 0.45);
-    }
-
-    .card.full {
-      grid-column: span 2;
     }
 
     .card-head {
@@ -216,7 +216,7 @@
     .card-label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 13px;
       font-weight: 600;
       color: #dbe4ee;
@@ -224,8 +224,8 @@
     }
 
     .icon-box {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 9px;
       display: flex;
       align-items: center;
@@ -245,6 +245,12 @@
       border: 1px solid rgba(251, 191, 36, 0.25);
     }
 
+    .ic-humid {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.1));
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+    }
+
     .ic-water {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.1));
       color: var(--blue);
@@ -258,18 +264,18 @@
     }
 
     .pin-note {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #cbd5e1;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 3px 7px;
+      padding: 3px 6px;
       border-radius: 6px;
       flex-shrink: 0;
     }
 
     .card-value {
-      font-size: 31px;
+      font-size: 30px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       margin: 14px 0 12px;
@@ -283,7 +289,8 @@
     .water-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 6px;
       margin: 14px 0 12px;
       position: relative;
     }
@@ -293,13 +300,14 @@
     }
 
     .water-tag {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: #7dd3fc;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1));
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 11px;
+      padding: 3px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .water-tag.warn {
@@ -324,7 +332,6 @@
       transition: width 0.4s ease, background 0.3s ease;
     }
 
-    /* Thanh tiến trình đổ màu gradient */
     .bg-soil {
       background: linear-gradient(90deg, #059669 0%, #34d399 60%, #a7f3d0 100%);
       box-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
@@ -333,6 +340,11 @@
     .bg-temp {
       background: linear-gradient(90deg, #ea580c 0%, #f59e0b 60%, #fde047 100%);
       box-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+    }
+
+    .bg-humid {
+      background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 60%, #ddd6fe 100%);
+      box-shadow: 0 0 10px rgba(167, 139, 250, 0.4);
     }
 
     .bg-water {
@@ -471,7 +483,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Tối ưu riêng cho màn hình điện thoại nhỏ */
     @media (max-width: 380px) {
       body {
         padding: max(16px, env(safe-area-inset-top)) 10px max(24px, env(safe-area-inset-bottom));
@@ -500,21 +511,26 @@
 
       .card-label {
         font-size: 12px;
-        gap: 6px;
+        gap: 5px;
       }
 
       .icon-box {
-        width: 26px;
-        height: 26px;
+        width: 25px;
+        height: 25px;
       }
 
       .card-value {
-        font-size: 27px;
+        font-size: 25px;
         margin: 12px 0 10px;
       }
 
-      .pin-note {
+      .water-tag {
         font-size: 10px;
+        padding: 2px 6px;
+      }
+
+      .pin-note {
+        font-size: 9.5px;
         padding: 2px 5px;
       }
     }
@@ -544,7 +560,7 @@
         <div class="card-head">
           <div class="card-label">
             <span class="icon-box ic-soil">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
             </span>
             <span>Độ ẩm đất</span>
           </div>
@@ -558,7 +574,7 @@
         <div class="card-head">
           <div class="card-label">
             <span class="icon-box ic-temp">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
             </span>
             <span>Nhiệt độ</span>
           </div>
@@ -568,19 +584,33 @@
         <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
       </div>
 
-      <div class="card card-water full" id="waterCard">
+      <div class="card card-humid">
+        <div class="card-head">
+          <div class="card-label">
+            <span class="icon-box ic-humid">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+            </span>
+            <span>Độ ẩm KK</span>
+          </div>
+          <span class="pin-note">DHT11</span>
+        </div>
+        <div class="card-value" id="humidity">--%</div>
+        <div class="progress"><div class="progress-bar bg-humid" id="humidityBar"></div></div>
+      </div>
+
+      <div class="card card-water" id="waterCard">
         <div class="card-head">
           <div class="card-label">
             <span class="icon-box ic-water" id="waterIcon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
             </span>
-            <span>Lượng nước trong bình</span>
+            <span>Mực nước</span>
           </div>
           <span class="pin-note">D35</span>
         </div>
         <div class="water-row">
           <div class="card-value" id="water">--%</div>
-          <span class="water-tag" id="waterNote">Đang đọc...</span>
+          <span class="water-tag" id="waterNote">Đang đọc</span>
         </div>
         <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
       </div>
@@ -662,6 +692,7 @@
         if (data.sensors) {
           const soil = Number(data.sensors.soil) || 0;
           const temp = Number(data.sensors.temp) || 0;
+          const humidity = Math.round(Number(data.sensors.humidity) || 0);
           const water = Number(data.sensors.water) || 0;
 
           document.getElementById('soil').innerText = soil + '%';
@@ -669,6 +700,9 @@
 
           document.getElementById('temp').innerText = temp.toFixed(1) + '°C';
           document.getElementById('tempBar').style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + '%';
+
+          document.getElementById('humidity').innerText = humidity + '%';
+          document.getElementById('humidityBar').style.width = Math.min(100, Math.max(0, humidity)) + '%';
 
           document.getElementById('water').innerText = water + '%';
           const waterCard = document.getElementById('waterCard');
