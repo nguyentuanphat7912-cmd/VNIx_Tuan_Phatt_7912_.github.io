@@ -1,1 +1,1112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png" type="image/x-icon">
+  <title>Liên hệ - Vườn Thông Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Hệ màu đồng bộ trực tiếp với trang chính index.html */
+    :root {
+      --bg-top: #f4f7f5;
+      --bg-bottom: #000000;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --divider: rgba(255, 255, 255, 0.09);
 
+      --green: #34d399;
+      --blue: #38bdf8;
+      --coral: #fb923c;
+      --coral-soft: #fdba74;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: #000000;
+      -webkit-text-size-adjust: 100%;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Lớp nền gradient cố định tuyệt đối phía dưới (đứng yên khi cuộn) */
+    .bg-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #000000;
+      background-image: linear-gradient(
+        165deg,
+        var(--bg-top) 0%,
+        #dce3e0 18%,
+        #8a9491 40%,
+        #2a3136 60%,
+        var(--bg-bottom) 78%,
+        var(--bg-bottom) 100%
+      );
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* 2. Lớp cuộn độc lập phía trên nền */
+    .scroll-viewport {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: max(20px, env(safe-area-inset-top)) 14px max(36px, env(safe-area-inset-bottom));
+      touch-action: pan-y manipulation;
+    }
+
+    /* Khung bao mặc định cho điện thoại (< 840px) */
+    .page-shell {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 3. Thanh điều hướng trên nền sáng phía đỉnh */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 2px 4px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(18, 26, 22, 0.12);
+      color: #121a16;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 12px rgba(18, 26, 22, 0.06);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(18, 26, 22, 0.22);
+    }
+
+    .back-btn:active {
+      transform: scale(0.98);
+    }
+
+    .page-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #2f3e37;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(18, 26, 22, 0.07);
+      border: 1px solid rgba(18, 26, 22, 0.1);
+      white-space: nowrap;
+    }
+
+    /* 4. Bố cục chính: Mobile 1 cột dọc, Desktop 2 cột 350px + 1fr */
+    .contact-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .channels-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* 5. Thẻ kính mờ chuẩn dashboard (hover nhẹ trên PC, không xoay 3D) */
+    .glass-card {
+      --mx: 50%;
+      --my: 0%;
+      --hover-opacity: 0;
+      --tint-glow: rgba(255, 255, 255, 0.14);
+
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      border-radius: 20px;
+      padding: 18px;
+      background: linear-gradient(145deg, rgba(28, 35, 45, 0.8) 0%, rgba(12, 15, 21, 0.9) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    /* Vệt sáng nhẹ bám theo con trỏ chuột trên PC */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.12) 0%,
+        var(--tint-glow) 36%,
+        transparent 74%
+      );
+      opacity: var(--hover-opacity);
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Viền sáng mảnh theo con trỏ trên PC */
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        220px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.55),
+        rgba(255, 255, 255, 0.12) 45%,
+        transparent 75%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: var(--hover-opacity);
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .glass-card > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Tông màu kính riêng cho từng thẻ */
+    .card-profile {
+      --tint-glow: rgba(148, 163, 184, 0.14);
+      background: linear-gradient(145deg, rgba(26, 33, 43, 0.84) 0%, rgba(12, 15, 20, 0.92) 68%, rgba(8, 10, 14, 0.95) 100%);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .card-gmail {
+      --tint-glow: rgba(251, 146, 60, 0.16);
+      background: linear-gradient(145deg, rgba(66, 32, 22, 0.82) 0%, rgba(24, 16, 17, 0.9) 62%, rgba(12, 10, 13, 0.94) 100%);
+      border-color: rgba(251, 146, 60, 0.28);
+    }
+
+    .card-phone {
+      --tint-glow: rgba(52, 211, 153, 0.16);
+      background: linear-gradient(145deg, rgba(16, 54, 42, 0.82) 0%, rgba(12, 20, 22, 0.9) 62%, rgba(8, 12, 15, 0.94) 100%);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .card-facebook {
+      --tint-glow: rgba(56, 189, 248, 0.16);
+      background: linear-gradient(145deg, rgba(14, 46, 72, 0.82) 0%, rgba(11, 20, 32, 0.9) 62%, rgba(8, 12, 18, 0.94) 100%);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    /* ================= CỘT TRÁI: THÔNG TIN TÁC GIẢ + GỬI NHANH GMAIL ================= */
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(16, 54, 42, 0.95), rgba(14, 46, 72, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .avatar-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .avatar-fallback {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #e2e8f0;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .profile-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .profile-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .profile-bio {
+      margin-top: 15px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-sub);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .project-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--divider);
+      margin: 18px 0 16px;
+    }
+
+    /* Form mở nhanh ứng dụng Mail thật */
+    .quick-mail-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .quick-mail-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: rgba(148, 163, 184, 0.65);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-mail-submit {
+      margin-top: 2px;
+      width: 100%;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 11px;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(52, 211, 153, 0.12));
+      color: #ecfdf5;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .btn-mail-submit:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(52, 211, 153, 0.2));
+      border-color: rgba(52, 211, 153, 0.6);
+    }
+
+    .btn-mail-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* ================= CỘT PHẢI: 3 THẺ KÊNH LIÊN HỆ ================= */
+    .channel-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .channel-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ic-gmail {
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.26), rgba(239, 68, 68, 0.12));
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      color: var(--coral-soft);
+    }
+
+    .ic-phone {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--green);
+    }
+
+    .ic-facebook {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--blue);
+    }
+
+    .channel-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .channel-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      letter-spacing: -0.01em;
+    }
+
+    .channel-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .channel-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-top: 2px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary-gmail {
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.24), rgba(239, 68, 68, 0.14));
+      border: 1px solid rgba(251, 146, 60, 0.42);
+      color: #ffedd5;
+    }
+
+    .btn-primary-gmail:hover {
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.34), rgba(239, 68, 68, 0.22));
+      border-color: rgba(251, 146, 60, 0.62);
+    }
+
+    .btn-primary-phone {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #d1fae5;
+    }
+
+    .btn-primary-phone:hover {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(16, 185, 129, 0.2));
+      border-color: rgba(52, 211, 153, 0.62);
+    }
+
+    .btn-primary-facebook {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #e0f2fe;
+    }
+
+    .btn-primary-facebook:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(14, 165, 233, 0.2));
+      border-color: rgba(56, 189, 248, 0.62);
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-copy.is-copied {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: #6ee7b7;
+    }
+
+    /* 6. Chân trang đồng bộ index.html */
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 4px 2px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-brand {
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.42);
+      letter-spacing: 0.4px;
+    }
+
+    /* 7. Thông báo Toast kính mờ ở đáy màn hình */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(15, 20, 26, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #f1f5f9;
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+
+    /* Tối ưu nút bấm cho điện thoại */
+    @media (max-width: 839px) {
+      .channel-actions .btn-action {
+        flex: 1;
+        min-height: 41px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .scroll-viewport {
+        padding: max(16px, env(safe-area-inset-top)) 10px max(28px, env(safe-area-inset-bottom));
+      }
+
+      .glass-card {
+        padding: 15px;
+        border-radius: 18px;
+      }
+
+      .channel-value {
+        font-size: 15px;
+      }
+
+      .back-btn {
+        font-size: 12.5px;
+        padding: 7px 11px;
+      }
+    }
+
+    /* ================= BỐ CỤC MÁY TÍNH (>= 840px): 2 CỘT 350px + 1fr ================= */
+    @media (min-width: 840px) {
+      .scroll-viewport {
+        padding: 34px 28px 44px;
+      }
+
+      .page-shell {
+        max-width: 960px;
+        gap: 22px;
+      }
+
+      .topbar {
+        padding: 4px 2px 12px;
+        border-bottom: 1px solid rgba(18, 26, 22, 0.1);
+      }
+
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .card-profile {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .quick-mail-wrap {
+        margin-top: auto;
+      }
+
+      .channels-col {
+        gap: 16px;
+      }
+
+      .channel-card {
+        flex: 1;
+        padding: 20px 22px;
+      }
+
+      .channel-body-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+      }
+
+      .channel-value {
+        font-size: 18px;
+      }
+
+      .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 16px 4px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 12px;
+      }
+
+      .footer-note {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền gradient cố định đứng yên tuyệt đối -->
+  <div class="bg-fixed" aria-hidden="true"></div>
+
+  <!-- Khung cuộn độc lập phía trên nền -->
+  <div class="scroll-viewport">
+    <div class="page-shell">
+      <!-- 1. Thanh điều hướng đầu trang -->
+      <header class="topbar">
+        <a href="index.html" class="back-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Quay lại Vườn Thông Minh</span>
+        </a>
+        <span class="page-tag">Liên hệ</span>
+      </header>
+
+      <!-- 2. Bố cục 2 cột trên PC / 1 cột trên điện thoại -->
+      <main class="contact-layout">
+        <!-- CỘT TRÁI: Thẻ giới thiệu tác giả + Form mở nhanh Gmail -->
+        <section class="glass-card card-profile hover-surface">
+          <div>
+            <div class="profile-head">
+              <div class="avatar-box">
+                <img
+                  src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png"
+                  alt="VNIxTuanPhatt"
+                  onerror="this.style.display='none'"
+                >
+                <span class="avatar-fallback" aria-hidden="true">TP</span>
+              </div>
+              <div>
+                <h1 class="profile-name">Tuấn Phát</h1>
+                <div class="profile-handle">@VNIxTuanPhatt</div>
+              </div>
+            </div>
+
+            <p class="profile-bio">
+               Dự án Vườn Thông Minh dùng ESP32 và Firebase. Bạn có góp ý về mạch, code web hay muốn trao đổi thêm thì cứ nhắn trực tiếp cho mình qua mấy kênh bên cạnh.
+            </p>
+
+            <div class="tag-row">
+              <span class="project-tag">ESP32</span>
+              <span class="project-tag">Firebase</span>
+              <span class="project-tag">Smart Garden</span>
+            </div>
+          </div>
+
+          <div class="quick-mail-wrap">
+            <div class="card-divider"></div>
+            <div class="quick-mail-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Gửi nhanh qua Gmail</span>
+            </div>
+
+            <form id="quickMailForm" class="quick-mail-form">
+              <div class="field-group">
+                <label class="field-label" for="mailSubject">Tiêu đề</label>
+                <input
+                  id="mailSubject"
+                  type="text"
+                  class="field-input"
+                  placeholder="Góp ý về Vườn Thông Minh..."
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mailBody">Nội dung ngắn</label>
+                <textarea
+                  id="mailBody"
+                  rows="3"
+                  class="field-textarea"
+                  placeholder="Viết vài dòng rồi bấm mở ứng dụng mail..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-mail-submit">
+                <span>Mở ứng dụng Mail</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- CỘT PHẢI: 3 kênh liên hệ chính -->
+        <section class="channels-col" aria-label="Các kênh liên hệ">
+          <!-- Thẻ 1: Gmail -->
+          <article class="glass-card card-gmail channel-card hover-surface">
+            <div class="channel-top">
+              <div class="channel-label-wrap">
+                <span class="icon-box ic-gmail">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="channel-name">Gmail</span>
+              </div>
+            </div>
+
+            <div class="channel-body-row">
+              <div>
+                <div class="channel-value" id="emailValue">tuanphat.iot@gmail.com</div>
+                <p class="channel-note">Gửi file code, sơ đồ mạch hoặc góp ý dài</p>
+              </div>
+
+              <div class="channel-actions">
+                <a id="emailLink" href="mailto:tuanphat.iot@gmail.com" class="btn-action btn-primary-gmail">
+                  <span>Gửi mail</span>
+                </a>
+                <button type="button" id="copyEmailBtn" class="btn-action btn-copy" data-key="email" data-label="địa chỉ Gmail">
+                  <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span class="copy-text">Sao chép</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thẻ 2: Số điện thoại -->
+          <article class="glass-card card-phone channel-card hover-surface">
+            <div class="channel-top">
+              <div class="channel-label-wrap">
+                <span class="icon-box ic-phone">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span class="channel-name">Số điện thoại</span>
+              </div>
+            </div>
+
+            <div class="channel-body-row">
+              <div>
+                <div class="channel-value" id="phoneValue">0912 345 678</div>
+                <p class="channel-note">Gọi trực tiếp hoặc tìm Zalo theo số này</p>
+              </div>
+
+              <div class="channel-actions">
+                <a id="phoneLink" href="tel:0912345678" class="btn-action btn-primary-phone">
+                  <span>Gọi ngay</span>
+                </a>
+                <button type="button" id="copyPhoneBtn" class="btn-action btn-copy" data-key="phone" data-label="số điện thoại">
+                  <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span class="copy-text">Sao chép</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thẻ 3: Facebook -->
+          <article class="glass-card card-facebook channel-card hover-surface">
+            <div class="channel-top">
+              <div class="channel-label-wrap">
+                <span class="icon-box ic-facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </span>
+                <span class="channel-name">Facebook</span>
+              </div>
+            </div>
+
+            <div class="channel-body-row">
+              <div>
+                <div class="channel-value" id="facebookValue">fb.com/vnixtuanphatt</div>
+                <p class="channel-note">Nhắn Messenger cho nhanh và tiện gửi ảnh</p>
+              </div>
+
+              <div class="channel-actions">
+                <a id="facebookLink" href="https://facebook.com/vnixtuanphatt" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-facebook">
+                  <span>Mở Facebook</span>
+                </a>
+                <button type="button" id="copyFacebookBtn" class="btn-action btn-copy" data-key="facebook" data-label="link Facebook">
+                  <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span class="copy-text">Sao chép</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <!-- 3. Chân trang đồng bộ với index.html -->
+      <footer class="footer">
+        <span class="footer-brand">VNIxTuanPhatt</span>
+        <span class="footer-note">done with all one's heart</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast ở đáy màn hình -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Đã sao chép</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // CHỈ CẦN SỬA 5 DÒNG NÀY ĐỂ ĐỔI SANG THÔNG TIN THẬT CỦA BẠN
+    // =========================================================
+    const CONTACT = {
+      email: "nguyentuanphat7912@gmail.com",
+      phoneDisplay: "0934758852",
+      phoneRaw: "0934758852",
+      facebookDisplay: "Nguyễn Tuấn Phát",
+      facebookUrl: "https://facebook.com/vnixtuanphatt"
+    };
+
+    // Biểu tượng SVG cho trạng thái sao chép và đã chép
+    const SVG_COPY = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+    const SVG_CHECK = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+    // Tự động gắn thông tin từ CONTACT vào giao diện và các nút
+    function bindContactInfo() {
+      document.getElementById('emailValue').textContent = CONTACT.email;
+      document.getElementById('emailLink').href = `mailto:${CONTACT.email}`;
+
+      document.getElementById('phoneValue').textContent = CONTACT.phoneDisplay;
+      document.getElementById('phoneLink').href = `tel:${CONTACT.phoneRaw}`;
+
+      document.getElementById('facebookValue').textContent = CONTACT.facebookDisplay;
+      document.getElementById('facebookLink').href = CONTACT.facebookUrl;
+    }
+
+    // Hiện thông báo Toast ngắn gọn ở đáy màn hình
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2100);
+    }
+
+    // Sao chép an toàn (ưu tiên Clipboard API, dự phòng execCommand cho môi trường iframe)
+    async function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(value);
+          return true;
+        } catch (err) {
+          // Rơi về phương án execCommand phía dưới nếu bị hạn chế trong iframe
+        }
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, value.length);
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    // Xử lý 3 nút Sao chép
+    function initCopyButtons() {
+      const copyValues = {
+        email: CONTACT.email,
+        phone: CONTACT.phoneRaw,
+        facebook: CONTACT.facebookUrl
+      };
+      const resetTimers = new WeakMap();
+
+      document.querySelectorAll('.btn-copy').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-key');
+          const label = btn.getAttribute('data-label') || 'thông tin';
+          const value = copyValues[key];
+          if (!value) return;
+
+          const copied = await copyText(value);
+          if (!copied) {
+            showToast('Không thể sao chép tự động,chọn tay');
+            return;
+          }
+
+          clearTimeout(resetTimers.get(btn));
+          const textEl = btn.querySelector('.copy-text');
+          const iconEl = btn.querySelector('.copy-icon');
+
+          btn.classList.add('is-copied');
+          if (textEl) textEl.textContent = 'Đã chép';
+          if (iconEl) iconEl.innerHTML = SVG_CHECK;
+
+          showToast(`Đã sao chép ${label}`);
+
+          const timer = setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (textEl) textEl.textContent = 'Sao chép';
+            if (iconEl) iconEl.innerHTML = SVG_COPY;
+          }, 1800);
+
+          resetTimers.set(btn, timer);
+        });
+      });
+    }
+
+    // Xử lý form "Gửi nhanh qua Gmail": tạo link mailto thật với tiêu đề và nội dung
+    function initQuickMailForm() {
+      const form = document.getElementById('quickMailForm');
+      const subjectInput = document.getElementById('mailSubject');
+      const bodyInput = document.getElementById('mailBody');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subject = subjectInput.value.trim() || 'Liên hệ từ Vườn Thông Minh';
+        const body = bodyInput.value.trim();
+
+        const params = [];
+        params.push(`subject=${encodeURIComponent(subject)}`);
+        if (body) {
+          params.push(`body=${encodeURIComponent(body)}`);
+        }
+
+        const mailtoUrl = `mailto:${CONTACT.email}?${params.join('&')}`;
+        showToast('Đang mở ứng dụng Mail...');
+
+        const tempLink = document.createElement('a');
+        tempLink.href = mailtoUrl;
+        tempLink.style.display = 'none';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      });
+    }
+
+    // Hiệu ứng vệt sáng kính nhẹ CHỈ khi rê chuột trên PC (không xoay 3D, không chạy khi lướt mobile)
+    function initSubtleHover() {
+      document.querySelectorAll('.hover-surface').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          card.style.setProperty('--my', `${y.toFixed(1)}px`);
+          card.style.setProperty('--hover-opacity', '1');
+        });
+
+        card.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          card.style.setProperty('--hover-opacity', '0');
+        });
+      });
+    }
+
+    bindContactInfo();
+    initCopyButtons();
+    initQuickMailForm();
+    initSubtleHover();
+  </script>
+</body>
+</html>
