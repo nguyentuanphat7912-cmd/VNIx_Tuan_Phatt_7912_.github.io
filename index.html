@@ -32,13 +32,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background-color: #000000;
       -webkit-text-size-adjust: 100%;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-card);
     }
 
-    body {
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Lớp nền cố định tuyệt đối phía dưới */
+    .bg-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
       background-color: #000000;
       background-image: linear-gradient(
         165deg,
@@ -49,18 +59,26 @@
         var(--bg-bottom) 78%,
         var(--bg-bottom) 100%
       );
-      color: var(--text-card);
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      padding: max(20px, env(safe-area-inset-top)) 14px max(32px, env(safe-area-inset-bottom));
-      touch-action: manipulation;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Lớp cuộn độc lập phía trên nền */
+    .scroll-viewport {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: max(20px, env(safe-area-inset-top)) 14px max(38px, env(safe-area-inset-bottom));
+      touch-action: pan-y manipulation;
     }
 
     .app {
       width: 100%;
       max-width: 440px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 15px;
@@ -181,25 +199,26 @@
       --rx: 0deg;
       --ry: 0deg;
       --glow-opacity: 0;
-      --glass-tint: rgba(255, 255, 255, 0.22);
+      --glass-tint: rgba(255, 255, 255, 0.18);
 
       position: relative;
       overflow: hidden;
+      contain: layout style;
       background: linear-gradient(145deg, rgba(30, 38, 48, 0.78) 0%, rgba(12, 15, 20, 0.88) 100%);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.17);
       border-radius: 22px;
       padding: 16px;
       box-shadow:
         0 14px 32px rgba(0, 0, 0, 0.34),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.25),
         inset 0 -1px 1px rgba(255, 255, 255, 0.06);
-      transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, 0, 0);
       transition:
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.3s ease,
-        box-shadow 0.3s ease,
+        box-shadow 0.35s ease,
         background 0.4s ease;
       will-change: transform;
     }
@@ -211,46 +230,34 @@
         box-shadow 0.25s ease,
         background 0.4s ease;
       box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.44),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+        0 18px 38px rgba(0, 0, 0, 0.42),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.1);
     }
 
-    .card:active {
-      transform: perspective(700px) scale(0.985) translateZ(0);
+    .card.chart-card {
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Giữ phẳng cho thẻ biểu đồ để di chuột xem tooltip chuẩn xác */
-    .card.chart-card,
-    .card.chart-card:active {
-      transform: none;
-    }
-
+    /* Quầng sáng thủy tinh mềm (ẩn khi đứng yên) */
     .card::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background:
-        radial-gradient(
-          210px circle at var(--mx) var(--my),
-          rgba(255, 255, 255, 0.22) 0%,
-          var(--glass-tint) 28%,
-          transparent 72%
-        ),
-        linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.14) 0%,
-          rgba(255, 255, 255, 0.02) 38%,
-          transparent 60%,
-          rgba(255, 255, 255, 0.07) 100%
-        );
-      opacity: calc(0.45 + var(--glow-opacity) * 0.55);
-      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        250px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.18) 0%,
+        var(--glass-tint) 34%,
+        transparent 74%
+      );
+      opacity: var(--glow-opacity);
+      transition: opacity 0.35s ease;
       pointer-events: none;
       z-index: 1;
     }
 
+    /* Viền sáng phản chiếu dịu nhẹ */
     .card::after {
       content: '';
       position: absolute;
@@ -258,10 +265,10 @@
       border-radius: inherit;
       padding: 1.2px;
       background: radial-gradient(
-        170px circle at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.85),
-        rgba(255, 255, 255, 0.18) 45%,
-        transparent 75%
+        210px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.68),
+        rgba(255, 255, 255, 0.16) 46%,
+        transparent 76%
       );
       -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -269,7 +276,7 @@
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       opacity: var(--glow-opacity);
-      transition: opacity 0.28s ease;
+      transition: opacity 0.35s ease;
       pointer-events: none;
       z-index: 2;
     }
@@ -292,22 +299,22 @@
     }
 
     .alert-panel.level-danger {
-      --glass-tint: rgba(251, 113, 133, 0.24);
-      background: linear-gradient(135deg, rgba(136, 22, 38, 0.88) 0%, rgba(44, 12, 20, 0.92) 100%);
+      --glass-tint: rgba(251, 113, 133, 0.2);
+      background: linear-gradient(135deg, rgba(136, 22, 38, 0.86) 0%, rgba(44, 12, 20, 0.9) 100%);
       border-color: rgba(251, 113, 133, 0.48);
       color: #ffe4e6;
     }
 
     .alert-panel.level-warn {
-      --glass-tint: rgba(251, 191, 36, 0.22);
-      background: linear-gradient(135deg, rgba(128, 60, 12, 0.88) 0%, rgba(46, 22, 10, 0.92) 100%);
+      --glass-tint: rgba(251, 191, 36, 0.18);
+      background: linear-gradient(135deg, rgba(128, 60, 12, 0.86) 0%, rgba(46, 22, 10, 0.9) 100%);
       border-color: rgba(251, 191, 36, 0.45);
       color: #fef3c7;
     }
 
     .alert-panel.level-cold {
-      --glass-tint: rgba(103, 232, 249, 0.22);
-      background: linear-gradient(135deg, rgba(14, 78, 112, 0.88) 0%, rgba(10, 30, 48, 0.92) 100%);
+      --glass-tint: rgba(103, 232, 249, 0.18);
+      background: linear-gradient(135deg, rgba(14, 78, 112, 0.86) 0%, rgba(10, 30, 48, 0.9) 100%);
       border-color: rgba(103, 232, 249, 0.45);
       color: #cffafe;
     }
@@ -319,6 +326,7 @@
       gap: 8px;
       cursor: pointer;
       user-select: none;
+      min-height: 28px;
     }
 
     .alert-title-wrap {
@@ -431,14 +439,14 @@
 
     /* Gradient màu từng cảm biến + trạng thái cảnh báo */
     .card-soil {
-      --glass-tint: rgba(52, 211, 153, 0.16);
-      background: linear-gradient(145deg, rgba(16, 54, 42, 0.82) 0%, rgba(12, 20, 22, 0.9) 65%, rgba(8, 12, 15, 0.94) 100%);
+      --glass-tint: rgba(52, 211, 153, 0.15);
+      background: linear-gradient(145deg, rgba(16, 54, 42, 0.8) 0%, rgba(12, 20, 22, 0.89) 65%, rgba(8, 12, 15, 0.93) 100%);
       border-color: rgba(52, 211, 153, 0.28);
     }
 
     .card-soil.is-warn {
-      --glass-tint: rgba(251, 146, 60, 0.22);
-      background: linear-gradient(145deg, rgba(86, 38, 14, 0.86) 0%, rgba(34, 16, 14, 0.92) 65%, rgba(15, 10, 11, 0.95) 100%);
+      --glass-tint: rgba(251, 146, 60, 0.2);
+      background: linear-gradient(145deg, rgba(86, 38, 14, 0.84) 0%, rgba(34, 16, 14, 0.91) 65%, rgba(15, 10, 11, 0.95) 100%);
       border-color: rgba(251, 146, 60, 0.5);
       box-shadow:
         0 14px 32px rgba(180, 60, 16, 0.26),
@@ -446,14 +454,14 @@
     }
 
     .card-temp {
-      --glass-tint: rgba(251, 191, 36, 0.16);
-      background: linear-gradient(145deg, rgba(64, 38, 16, 0.82) 0%, rgba(22, 17, 18, 0.9) 65%, rgba(12, 11, 14, 0.94) 100%);
+      --glass-tint: rgba(251, 191, 36, 0.15);
+      background: linear-gradient(145deg, rgba(64, 38, 16, 0.8) 0%, rgba(22, 17, 18, 0.89) 65%, rgba(12, 11, 14, 0.93) 100%);
       border-color: rgba(251, 191, 36, 0.28);
     }
 
     .card-temp.is-hot {
-      --glass-tint: rgba(251, 113, 133, 0.24);
-      background: linear-gradient(145deg, rgba(96, 22, 28, 0.88) 0%, rgba(36, 12, 16, 0.93) 65%, rgba(15, 9, 12, 0.96) 100%);
+      --glass-tint: rgba(251, 113, 133, 0.2);
+      background: linear-gradient(145deg, rgba(96, 22, 28, 0.86) 0%, rgba(36, 12, 16, 0.92) 65%, rgba(15, 9, 12, 0.95) 100%);
       border-color: rgba(251, 113, 133, 0.52);
       box-shadow:
         0 14px 32px rgba(190, 24, 60, 0.28),
@@ -461,26 +469,26 @@
     }
 
     .card-temp.is-cold {
-      --glass-tint: rgba(103, 232, 249, 0.22);
-      background: linear-gradient(145deg, rgba(14, 58, 86, 0.88) 0%, rgba(11, 24, 38, 0.93) 65%, rgba(8, 13, 20, 0.96) 100%);
+      --glass-tint: rgba(103, 232, 249, 0.18);
+      background: linear-gradient(145deg, rgba(14, 58, 86, 0.86) 0%, rgba(11, 24, 38, 0.92) 65%, rgba(8, 13, 20, 0.95) 100%);
       border-color: rgba(103, 232, 249, 0.5);
     }
 
     .card-humid {
-      --glass-tint: rgba(167, 139, 250, 0.18);
-      background: linear-gradient(145deg, rgba(46, 30, 78, 0.82) 0%, rgba(18, 15, 30, 0.9) 65%, rgba(10, 10, 16, 0.94) 100%);
+      --glass-tint: rgba(167, 139, 250, 0.16);
+      background: linear-gradient(145deg, rgba(46, 30, 78, 0.8) 0%, rgba(18, 15, 30, 0.89) 65%, rgba(10, 10, 16, 0.93) 100%);
       border-color: rgba(167, 139, 250, 0.3);
     }
 
     .card-water {
-      --glass-tint: rgba(56, 189, 248, 0.18);
-      background: linear-gradient(145deg, rgba(14, 46, 72, 0.82) 0%, rgba(11, 20, 32, 0.9) 60%, rgba(8, 12, 18, 0.94) 100%);
+      --glass-tint: rgba(56, 189, 248, 0.16);
+      background: linear-gradient(145deg, rgba(14, 46, 72, 0.8) 0%, rgba(11, 20, 32, 0.89) 60%, rgba(8, 12, 18, 0.93) 100%);
       border-color: rgba(56, 189, 248, 0.3);
     }
 
     .card-water.is-warn {
-      --glass-tint: rgba(251, 113, 133, 0.24);
-      background: linear-gradient(145deg, rgba(84, 20, 34, 0.88) 0%, rgba(30, 12, 18, 0.93) 65%, rgba(14, 10, 12, 0.96) 100%);
+      --glass-tint: rgba(251, 113, 133, 0.2);
+      background: linear-gradient(145deg, rgba(84, 20, 34, 0.86) 0%, rgba(30, 12, 18, 0.92) 65%, rgba(14, 10, 12, 0.95) 100%);
       border-color: rgba(251, 113, 133, 0.52);
       box-shadow:
         0 14px 32px rgba(190, 24, 60, 0.28),
@@ -659,24 +667,30 @@
     /* Khu vực điều khiển */
     .control-card {
       padding: 6px 10px;
-      background: linear-gradient(145deg, rgba(26, 33, 44, 0.82) 0%, rgba(12, 15, 22, 0.9) 100%);
+      background: linear-gradient(145deg, rgba(26, 33, 44, 0.8) 0%, rgba(12, 15, 22, 0.89) 100%);
     }
 
     .ctrl-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 13px 10px;
+      padding: 14px 10px;
+      min-height: 60px;
       gap: 12px;
-      border-radius: 14px;
+      border-radius: 15px;
       cursor: pointer;
       user-select: none;
       border: 1px solid transparent;
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
     }
 
     .ctrl-item:hover {
       background: rgba(255, 255, 255, 0.05);
+    }
+
+    .ctrl-item:active {
+      background: rgba(255, 255, 255, 0.09);
+      transform: scale(0.99);
     }
 
     .ctrl-item + .ctrl-item {
@@ -719,8 +733,8 @@
     }
 
     .toggle {
-      width: 52px;
-      height: 30px;
+      width: 54px;
+      height: 31px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
       border-radius: 999px;
       position: relative;
@@ -734,7 +748,7 @@
     .toggle::after {
       content: '';
       position: absolute;
-      top: 2px;
+      top: 2.5px;
       left: 3px;
       width: 24px;
       height: 24px;
@@ -756,7 +770,7 @@
 
     .toggle.on-auto::after,
     .toggle.on-pump::after {
-      transform: translateX(21px);
+      transform: translateX(22px);
     }
 
     /* ================= KHU VỰC BIỂU ĐỒ THEO DÕI ================= */
@@ -822,7 +836,7 @@
     /* Hoạt động gần đây */
     .history-card {
       padding: 14px 16px;
-      background: linear-gradient(145deg, rgba(22, 28, 36, 0.82) 0%, rgba(10, 12, 16, 0.9) 100%);
+      background: linear-gradient(145deg, rgba(22, 28, 36, 0.8) 0%, rgba(10, 12, 16, 0.89) 100%);
     }
 
     .history-list {
@@ -889,8 +903,8 @@
     }
 
     @media (max-width: 380px) {
-      body {
-        padding: max(16px, env(safe-area-inset-top)) 10px max(24px, env(safe-area-inset-bottom));
+      .scroll-viewport {
+        padding: max(16px, env(safe-area-inset-top)) 10px max(28px, env(safe-area-inset-bottom));
       }
 
       .app { gap: 12px; }
@@ -940,179 +954,184 @@
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div>
-        <h1>Vườn Thông Minh</h1>
-        <p>Hệ thống chăm sóc cây ESP32</p>
-        <p>Make by VNIxTuanPhatt</p>
-      </div>
-      <div id="connStatus" class="status-badge">
-        <span class="status-dot"></span>
-        <span id="connText">Đang kết nối</span>
-      </div>
-    </div>
+  <!-- Lớp nền gradient đứng yên tuyệt đối phía sau -->
+  <div class="bg-fixed" aria-hidden="true"></div>
 
-    <div class="section-title">Thông số hiện tại</div>
-    <div class="sensor-grid">
-      <div class="card card-soil liquid-glass" id="soilCard">
-        <div class="card-head">
-          <div class="card-label">
-            <span class="icon-box ic-soil" id="soilIcon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-            </span>
-            <span>Độ ẩm đất</span>
-          </div>
-          <span class="pin-note">D34</span>
-        </div>
-        <div class="card-value is-loading" id="soil">--%</div>
-        <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div></div>
-      </div>
-
-      <div class="card card-temp liquid-glass" id="tempCard">
-        <div class="card-head">
-          <div class="card-label">
-            <span class="icon-box ic-temp" id="tempIcon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-            </span>
-            <span>Nhiệt độ</span>
-          </div>
-          <span class="pin-note">DHT11</span>
-        </div>
-        <div class="card-value is-loading" id="temp">--°C</div>
-        <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
-      </div>
-
-      <div class="card card-humid liquid-glass" id="humidCard">
-        <div class="card-head">
-          <div class="card-label">
-            <span class="icon-box ic-humid">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
-            </span>
-            <span>Độ ẩm KK</span>
-          </div>
-          <span class="pin-note">DHT11</span>
-        </div>
-        <div class="card-value is-loading" id="humidity">--%</div>
-        <div class="progress"><div class="progress-bar bg-humid" id="humidityBar"></div></div>
-      </div>
-
-      <div class="card card-water liquid-glass" id="waterCard">
-        <div class="card-head">
-          <div class="card-label">
-            <span class="icon-box ic-water" id="waterIcon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
-            </span>
-            <span>Mực nước</span>
-          </div>
-          <span class="pin-note">D35</span>
-        </div>
-        <div class="water-row">
-          <div class="card-value is-loading" id="water">--%</div>
-          <span class="water-tag" id="waterNote">Đang đọc</span>
-        </div>
-        <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
-      </div>
-    </div>
-
-    <!-- Khu vực cảnh báo chung đặt ngay sau mục thông số hiện tại -->
-    <div id="alertPanel" class="card alert-panel liquid-glass">
-      <div class="alert-header" onclick="toggleAlertPanel()">
-        <div class="alert-title-wrap">
-          <span class="alert-led"></span>
-          <span class="alert-heading">Cảnh báo</span>
-          <span class="alert-count" id="alertCount">0</span>
-          <span class="alert-summary" id="alertSummary"></span>
-        </div>
-        <svg class="alert-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </div>
-      <ul class="alert-list" id="alertList"></ul>
-    </div>
-
-    <div class="section-title">Điều khiển tưới</div>
-    <div class="card control-card liquid-glass">
-      <div class="ctrl-item" onclick="toggleAuto()">
+  <!-- Lớp cuộn độc lập phía trên nền -->
+  <div class="scroll-viewport" id="scrollViewport">
+    <div class="app">
+      <div class="header">
         <div>
-          <div class="ctrl-title">Chế độ tự động</div>
-          <div class="ctrl-sub" id="autoSub">Tự bật bơm khi đất khô dưới 40%</div>
+          <h1>Vườn Thông Minh</h1>
+          <p>Hệ thống chăm sóc cây ESP32</p>
+          <p>Make by VNIxTuanPhatt</p>
         </div>
-        <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
+        <div id="connStatus" class="status-badge">
+          <span class="status-dot"></span>
+          <span id="connText">Đang kết nối</span>
+        </div>
       </div>
 
-      <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
-        <div>
-          <div class="ctrl-title">
-            <span>Máy bơm nước (Relay D26)</span>
-            <span class="pump-live-dot"></span>
+      <div class="section-title">Thông số hiện tại</div>
+      <div class="sensor-grid">
+        <div class="card card-soil liquid-glass" id="soilCard">
+          <div class="card-head">
+            <div class="card-label">
+              <span class="icon-box ic-soil" id="soilIcon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </span>
+              <span>Độ ẩm đất</span>
+            </div>
+            <span class="pin-note">D34</span>
           </div>
-          <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
+          <div class="card-value is-loading" id="soil">--%</div>
+          <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div></div>
         </div>
-        <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
-      </div>
-    </div>
 
-    <!-- Khu vực 3 biểu đồ đặt ngay phía dưới điều khiển tưới -->
-    <div class="section-title">Biểu đồ theo dõi</div>
-    <div class="charts-stack">
-      <div class="card card-water chart-card liquid-glass">
-        <div class="chart-head">
-          <div class="chart-title">
-            <span class="chart-dot water"></span>
-            <span>Biểu đồ lượng nước</span>
+        <div class="card card-temp liquid-glass" id="tempCard">
+          <div class="card-head">
+            <div class="card-label">
+              <span class="icon-box ic-temp" id="tempIcon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              </span>
+              <span>Nhiệt độ</span>
+            </div>
+            <span class="pin-note">DHT11</span>
           </div>
-          <span class="chart-pill water" id="chartWaterVal">--%</span>
+          <div class="card-value is-loading" id="temp">--°C</div>
+          <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
         </div>
-        <div class="chart-box"><canvas id="waterChart"></canvas></div>
-      </div>
 
-      <div class="card card-soil chart-card liquid-glass">
-        <div class="chart-head">
-          <div class="chart-title">
-            <span class="chart-dot soil"></span>
-            <span>Biểu đồ độ ẩm đất</span>
+        <div class="card card-humid liquid-glass" id="humidCard">
+          <div class="card-head">
+            <div class="card-label">
+              <span class="icon-box ic-humid">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+              </span>
+              <span>Độ ẩm KK</span>
+            </div>
+            <span class="pin-note">DHT11</span>
           </div>
-          <span class="chart-pill soil" id="chartSoilVal">--%</span>
+          <div class="card-value is-loading" id="humidity">--%</div>
+          <div class="progress"><div class="progress-bar bg-humid" id="humidityBar"></div></div>
         </div>
-        <div class="chart-box"><canvas id="soilChart"></canvas></div>
-      </div>
 
-      <div class="card card-temp chart-card liquid-glass">
-        <div class="chart-head">
-          <div class="chart-title">
-            <span class="chart-dot temp"></span>
-            <span>Biểu đồ nhiệt độ</span>
+        <div class="card card-water liquid-glass" id="waterCard">
+          <div class="card-head">
+            <div class="card-label">
+              <span class="icon-box ic-water" id="waterIcon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+              </span>
+              <span>Mực nước</span>
+            </div>
+            <span class="pin-note">D35</span>
           </div>
-          <span class="chart-pill temp" id="chartTempVal">--°C</span>
+          <div class="water-row">
+            <div class="card-value is-loading" id="water">--%</div>
+            <span class="water-tag" id="waterNote">Đang đọc</span>
+          </div>
+          <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
         </div>
-        <div class="chart-box"><canvas id="tempChart"></canvas></div>
       </div>
-    </div>
 
-    <div class="section-title">Hoạt động gần đây</div>
-    <div class="card history-card liquid-glass">
-      <ul class="history-list" id="historyList">
-        <li>
-          <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
-          <span class="history-time">--:--</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="footer">
-      <div class="footer-top">
-        <span id="lastUpdate">Cập nhật: --:--:--</span>
-        <span>VNIxTuanPhatt</span>
+      <!-- Khu vực cảnh báo chung ngay sau mục thông số hiện tại -->
+      <div id="alertPanel" class="card alert-panel liquid-glass">
+        <div class="alert-header" onclick="toggleAlertPanel()">
+          <div class="alert-title-wrap">
+            <span class="alert-led"></span>
+            <span class="alert-heading">Cảnh báo</span>
+            <span class="alert-count" id="alertCount">0</span>
+            <span class="alert-summary" id="alertSummary"></span>
+          </div>
+          <svg class="alert-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <ul class="alert-list" id="alertList"></ul>
       </div>
-      <p class="footer-note">nhow thuw.</p>
+
+      <div class="section-title">Điều khiển tưới</div>
+      <div class="card control-card liquid-glass">
+        <div class="ctrl-item" onclick="toggleAuto()">
+          <div>
+            <div class="ctrl-title">Chế độ tự động</div>
+            <div class="ctrl-sub" id="autoSub">Tự bật bơm khi đất khô dưới 40%</div>
+          </div>
+          <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
+        </div>
+
+        <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
+          <div>
+            <div class="ctrl-title">
+              <span>Máy bơm nước (Relay D26)</span>
+              <span class="pump-live-dot"></span>
+            </div>
+            <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
+          </div>
+          <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
+        </div>
+      </div>
+
+      <!-- Khu vực 3 biểu đồ ngay phía dưới điều khiển tưới -->
+      <div class="section-title">Biểu đồ theo dõi</div>
+      <div class="charts-stack">
+        <div class="card card-water chart-card liquid-glass">
+          <div class="chart-head">
+            <div class="chart-title">
+              <span class="chart-dot water"></span>
+              <span>Biểu đồ lượng nước</span>
+            </div>
+            <span class="chart-pill water" id="chartWaterVal">--%</span>
+          </div>
+          <div class="chart-box"><canvas id="waterChart"></canvas></div>
+        </div>
+
+        <div class="card card-soil chart-card liquid-glass">
+          <div class="chart-head">
+            <div class="chart-title">
+              <span class="chart-dot soil"></span>
+              <span>Biểu đồ độ ẩm đất</span>
+            </div>
+            <span class="chart-pill soil" id="chartSoilVal">--%</span>
+          </div>
+          <div class="chart-box"><canvas id="soilChart"></canvas></div>
+        </div>
+
+        <div class="card card-temp chart-card liquid-glass">
+          <div class="chart-head">
+            <div class="chart-title">
+              <span class="chart-dot temp"></span>
+              <span>Biểu đồ nhiệt độ</span>
+            </div>
+            <span class="chart-pill temp" id="chartTempVal">--°C</span>
+          </div>
+          <div class="chart-box"><canvas id="tempChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="section-title">Hoạt động gần đây</div>
+      <div class="card history-card liquid-glass">
+        <ul class="history-list" id="historyList">
+          <li>
+            <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
+            <span class="history-time">--:--</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer">
+        <div class="footer-top">
+          <span id="lastUpdate">Cập nhật: --:--:--</span>
+          <span>VNIxTuanPhatt</span>
+        </div>
+        <p class="footer-note">nhow thuw.</p>
+      </div>
     </div>
   </div>
 
   <script>
     const DB_URL = "https://smart-iot-fcbfb-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-    // Ngưỡng đồng bộ khớp với 3 đèn LED cảnh báo trên ESP32
     const TEMP_LOW  = 18.0;
     const TEMP_HIGH = 35.0;
     const WATER_LOW = 15;
@@ -1124,7 +1143,6 @@
     let historyItems = [];
     let alertCollapsed = false;
 
-    // Dữ liệu biểu đồ (lưu tối đa 20 mốc gần nhất trong phiên)
     const MAX_POINTS = 20;
     const chartStore = { labels: [], water: [], soil: [], temp: [] };
     let waterChart, soilChart, tempChart;
@@ -1351,7 +1369,6 @@
 
           document.querySelectorAll('.card-value.is-loading').forEach(el => el.classList.remove('is-loading'));
 
-          // 1. Độ ẩm đất + cảnh báo LED D16
           const soilCard = document.getElementById('soilCard');
           const soilBar = document.getElementById('soilBar');
           const soilIcon = document.getElementById('soilIcon');
@@ -1368,7 +1385,6 @@
             soilIcon.className = 'icon-box ic-soil';
           }
 
-          // 2. Nhiệt độ + cảnh báo LED D2
           const tempCard = document.getElementById('tempCard');
           const tempBar = document.getElementById('tempBar');
           const tempIcon = document.getElementById('tempIcon');
@@ -1389,11 +1405,9 @@
             tempIcon.className = 'icon-box ic-temp';
           }
 
-          // 3. Độ ẩm không khí
           document.getElementById('humidity').innerText = humidity + '%';
           document.getElementById('humidityBar').style.width = Math.min(100, Math.max(0, humidity)) + '%';
 
-          // 4. Mực nước + cảnh báo LED D15
           document.getElementById('water').innerText = water + '%';
           const waterCard = document.getElementById('waterCard');
           const waterBar = document.getElementById('waterBar');
@@ -1475,43 +1489,39 @@
       });
     }
 
+    // Hiệu ứng Liquid Glass khi rê chuột trên máy tính
     function initLiquidGlass() {
       const cards = document.querySelectorAll('.liquid-glass');
+
       cards.forEach(card => {
         const isChart = card.classList.contains('chart-card');
 
-        const updatePointer = (e) => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
 
           card.classList.add('is-hover');
-          card.style.setProperty('--mx', `${x}px`);
-          card.style.setProperty('--my', `${y}px`);
+          card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          card.style.setProperty('--my', `${y.toFixed(1)}px`);
           card.style.setProperty('--glow-opacity', '1');
 
           if (!isChart) {
             const px = x / rect.width;
             const py = y / rect.height;
-            const rotateY = (px - 0.5) * 6;
-            const rotateX = (0.5 - py) * 6;
-            card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
-            card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+            card.style.setProperty('--rx', `${((0.5 - py) * 5.5).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${((px - 0.5) * 5.5).toFixed(2)}deg`);
           }
-        };
+        });
 
-        const resetPointer = () => {
+        card.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
           card.classList.remove('is-hover');
           card.style.setProperty('--rx', '0deg');
           card.style.setProperty('--ry', '0deg');
           card.style.setProperty('--glow-opacity', '0');
-        };
-
-        card.addEventListener('pointermove', updatePointer);
-        card.addEventListener('pointerdown', updatePointer);
-        card.addEventListener('pointerleave', resetPointer);
-        card.addEventListener('pointerup', resetPointer);
-        card.addEventListener('pointercancel', resetPointer);
+        });
       });
     }
 
