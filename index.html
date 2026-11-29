@@ -84,25 +84,67 @@
       gap: 15px;
     }
 
+    .dashboard-body,
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+    }
+
     .header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       padding: 4px 2px;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Logo hiển thị trên cả điện thoại và máy tính */
+    .brand-logo {
+      display: block;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(18, 26, 22, 0.14);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
     .header h1 {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       color: #121a16;
+      line-height: 1.2;
     }
 
     .header p {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #3b4a43;
       margin-top: 2px;
       font-weight: 500;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cụm nút góc phải header (Trực tuyến + Liên hệ) */
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .status-badge {
@@ -135,6 +177,39 @@
       background: linear-gradient(135deg, rgba(58, 16, 26, 0.9), rgba(18, 10, 14, 0.92));
       border-color: rgba(251, 113, 133, 0.48);
       color: var(--red);
+    }
+
+    /* Nút chuyển sang trang liên hệ contact.html */
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #e2e8f0;
+      background: linear-gradient(135deg, rgba(28, 36, 46, 0.84), rgba(12, 16, 22, 0.9));
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-1px);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.38);
+      background: linear-gradient(135deg, rgba(38, 48, 62, 0.92), rgba(16, 22, 30, 0.95));
+    }
+
+    .contact-btn:active {
+      transform: scale(0.96);
     }
 
     .status-dot {
@@ -204,6 +279,7 @@
       position: relative;
       overflow: hidden;
       contain: layout style;
+      min-width: 0;
       background: linear-gradient(145deg, rgba(30, 38, 48, 0.78) 0%, rgba(12, 15, 20, 0.88) 100%);
       backdrop-filter: blur(20px) saturate(170%);
       -webkit-backdrop-filter: blur(20px) saturate(170%);
@@ -239,7 +315,6 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Quầng sáng thủy tinh mềm (ẩn khi đứng yên) */
     .card::before {
       content: '';
       position: absolute;
@@ -257,7 +332,6 @@
       z-index: 1;
     }
 
-    /* Viền sáng phản chiếu dịu nhẹ */
     .card::after {
       content: '';
       position: absolute;
@@ -778,6 +852,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .chart-card {
@@ -855,6 +930,11 @@
       gap: 10px;
     }
 
+    /* Điện thoại giữ gọn tối đa 3 dòng lịch sử như cũ */
+    .history-list li:nth-child(n + 4) {
+      display: none;
+    }
+
     .history-msg {
       display: flex;
       align-items: center;
@@ -902,14 +982,28 @@
       letter-spacing: 0.4px;
     }
 
+    /* ================= TỐI ƯU ĐIỆN THOẠI NHỎ ================= */
     @media (max-width: 380px) {
       .scroll-viewport {
         padding: max(16px, env(safe-area-inset-top)) 10px max(28px, env(safe-area-inset-bottom));
       }
 
-      .app { gap: 12px; }
-      .header h1 { font-size: 19px; }
-      .header p { font-size: 12px; }
+      .app,
+      .dashboard-body,
+      .section-block { gap: 12px; }
+
+      .brand-wrap { gap: 8px; }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+
+      .header h1 { font-size: 18px; }
+      .header p { font-size: 11.5px; }
+      .status-badge { font-size: 11px; padding: 5px 10px; }
+      .contact-btn { font-size: 10.5px; padding: 4px 9px; gap: 5px; }
       .sensor-grid { gap: 10px; }
 
       .card {
@@ -951,6 +1045,233 @@
         padding: 2px 5px;
       }
     }
+
+    /* ================= GIAO DIỆN MÁY TÍNH CHUYÊN NGHIỆP (DASHBOARD BENTO) ================= */
+    @media (min-width: 860px) {
+      .scroll-viewport {
+        padding: 28px 32px 44px;
+      }
+
+      .app {
+        max-width: 1160px;
+        gap: 20px;
+      }
+
+      /* 1. Thanh tiêu đề rộng rãi có logo nhận diện */
+      .header {
+        align-items: center;
+        padding: 6px 4px 10px;
+        border-bottom: 1px solid rgba(18, 26, 22, 0.1);
+      }
+
+      .brand-wrap {
+        gap: 14px;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      }
+
+      .header h1 {
+        font-size: 25px;
+        letter-spacing: -0.3px;
+      }
+
+      .header-meta {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        margin-top: 3px;
+      }
+
+      .header-meta p {
+        margin-top: 0;
+        font-size: 13px;
+      }
+
+      .header-meta p + p::before {
+        content: '•';
+        margin-right: 10px;
+        opacity: 0.45;
+      }
+
+      /* Trên máy tính xếp nút Liên hệ nằm ngang cạnh trạng thái Trực tuyến */
+      .header-actions {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .contact-btn {
+        order: -1;
+        font-size: 12.5px;
+        padding: 8px 15px;
+        gap: 7px;
+      }
+
+      .status-badge {
+        font-size: 12.5px;
+        padding: 8px 15px;
+      }
+
+      .section-title {
+        font-size: 12px;
+        padding: 5px 14px;
+        margin-bottom: -4px;
+      }
+
+      /* 2. Dải 4 thẻ cảm biến ngang hàng chuẩn dashboard */
+      .sensor-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .sensor-grid .card {
+        padding: 18px 20px;
+      }
+
+      .sensor-grid .card-value {
+        font-size: 34px;
+        margin: 16px 0 14px;
+      }
+
+      .sensor-grid .water-row {
+        margin: 16px 0 14px;
+      }
+
+      .sensor-grid .water-row .card-value {
+        margin: 0;
+      }
+
+      /* 3. Khung cảnh báo chung trải ngang gọn gàng */
+      .alert-panel {
+        padding: 12px 18px;
+      }
+
+      .alert-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 10px 18px;
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      .alert-row {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        padding: 7px 11px;
+        border-radius: 10px;
+        font-size: 12.5px;
+      }
+
+      /* 4. Bố cục chính 2 cột: Trái (Điều khiển + Hoạt động) | Phải (3 Biểu đồ Bento) */
+      .dashboard-body {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "control charts"
+          "history charts";
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .block-control {
+        grid-area: control;
+      }
+
+      .block-charts {
+        grid-area: charts;
+      }
+
+      .block-history {
+        grid-area: history;
+      }
+
+      .block-history .history-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 16px 18px;
+      }
+
+      .history-list {
+        gap: 11px;
+        font-size: 13px;
+      }
+
+      /* Trên máy tính hiện rộng rãi tối đa 6 dòng hoạt động */
+      .history-list li:nth-child(n + 4) {
+        display: flex;
+      }
+
+      .history-list li {
+        padding-bottom: 9px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .history-list li:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .control-card {
+        padding: 8px 12px;
+      }
+
+      .ctrl-item {
+        padding: 15px 12px;
+      }
+
+      /* 5. Cụm 3 biểu đồ Bento: 2 biểu đồ trên + 1 biểu đồ trải rộng dưới */
+      .charts-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        flex: 1;
+      }
+
+      .chart-card {
+        padding: 16px 18px 14px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chart-card.chart-wide {
+        grid-column: span 2;
+      }
+
+      .chart-box {
+        height: 175px;
+        flex: 1;
+        min-height: 165px;
+      }
+
+      .chart-card.chart-wide .chart-box {
+        height: 195px;
+      }
+
+      /* 6. Chân trang dạng thanh ngang chuẩn web desktop */
+      .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 6px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 12px;
+      }
+
+      .footer-top {
+        display: contents;
+      }
+
+      #lastUpdate { order: 1; }
+      .footer-note { order: 2; font-size: 12px; }
+      .footer-brand { order: 3; font-weight: 600; color: rgba(255, 255, 255, 0.72); }
+    }
   </style>
 </head>
 <body>
@@ -961,14 +1282,30 @@
   <div class="scroll-viewport" id="scrollViewport">
     <div class="app">
       <div class="header">
-        <div>
-          <h1>Vườn Thông Minh</h1>
-          <p>Hệ thống chăm sóc cây ESP32</p>
-          <p>Make by VNIxTuanPhatt</p>
+        <div class="brand-wrap">
+          <img
+            src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png"
+            alt="Logo Vườn Thông Minh"
+            class="brand-logo"
+            onerror="this.style.display='none'"
+          >
+          <div>
+            <h1>Vườn Thông Minh</h1>
+            <div class="header-meta">
+              <p>Hệ thống chăm sóc cây ESP32</p>
+              <p>Make by VNIxTuanPhatt</p>
+            </div>
+          </div>
         </div>
-        <div id="connStatus" class="status-badge">
-          <span class="status-dot"></span>
-          <span id="connText">Đang kết nối</span>
+        <div class="header-actions">
+          <div id="connStatus" class="status-badge">
+            <span class="status-dot"></span>
+            <span id="connText">Đang kết nối</span>
+          </div>
+          <a href="contact.html" class="contact-btn" aria-label="Chuyển tới trang liên hệ">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Liên hệ</span>
+          </a>
         </div>
       </div>
 
@@ -1050,81 +1387,89 @@
         <ul class="alert-list" id="alertList"></ul>
       </div>
 
-      <div class="section-title">Điều khiển tưới</div>
-      <div class="card control-card liquid-glass">
-        <div class="ctrl-item" onclick="toggleAuto()">
-          <div>
-            <div class="ctrl-title">Chế độ tự động</div>
-            <div class="ctrl-sub" id="autoSub">Tự bật bơm khi đất khô dưới 40%</div>
-          </div>
-          <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
-        </div>
-
-        <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
-          <div>
-            <div class="ctrl-title">
-              <span>Máy bơm nước (Relay D26)</span>
-              <span class="pump-live-dot"></span>
+      <!-- Nội dung chính: trên điện thoại xếp dọc nguyên bản, trên máy tính chia 2 cột chuyên nghiệp -->
+      <div class="dashboard-body">
+        <div class="section-block block-control">
+          <div class="section-title">Điều khiển tưới</div>
+          <div class="card control-card liquid-glass">
+            <div class="ctrl-item" onclick="toggleAuto()">
+              <div>
+                <div class="ctrl-title">Chế độ tự động</div>
+                <div class="ctrl-sub" id="autoSub">Tự bật bơm khi đất khô dưới 40%</div>
+              </div>
+              <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
             </div>
-            <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
-          </div>
-          <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
-        </div>
-      </div>
 
-      <!-- Khu vực 3 biểu đồ ngay phía dưới điều khiển tưới -->
-      <div class="section-title">Biểu đồ theo dõi</div>
-      <div class="charts-stack">
-        <div class="card card-water chart-card liquid-glass">
-          <div class="chart-head">
-            <div class="chart-title">
-              <span class="chart-dot water"></span>
-              <span>Biểu đồ lượng nước</span>
+            <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
+              <div>
+                <div class="ctrl-title">
+                  <span>Máy bơm nước (Relay D26)</span>
+                  <span class="pump-live-dot"></span>
+                </div>
+                <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
+              </div>
+              <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
             </div>
-            <span class="chart-pill water" id="chartWaterVal">--%</span>
           </div>
-          <div class="chart-box"><canvas id="waterChart"></canvas></div>
         </div>
 
-        <div class="card card-soil chart-card liquid-glass">
-          <div class="chart-head">
-            <div class="chart-title">
-              <span class="chart-dot soil"></span>
-              <span>Biểu đồ độ ẩm đất</span>
+        <div class="section-block block-charts">
+          <div class="section-title">Biểu đồ theo dõi</div>
+          <div class="charts-stack">
+            <div class="card card-water chart-card liquid-glass">
+              <div class="chart-head">
+                <div class="chart-title">
+                  <span class="chart-dot water"></span>
+                  <span>Biểu đồ lượng nước</span>
+                </div>
+                <span class="chart-pill water" id="chartWaterVal">--%</span>
+              </div>
+              <div class="chart-box"><canvas id="waterChart"></canvas></div>
             </div>
-            <span class="chart-pill soil" id="chartSoilVal">--%</span>
-          </div>
-          <div class="chart-box"><canvas id="soilChart"></canvas></div>
-        </div>
 
-        <div class="card card-temp chart-card liquid-glass">
-          <div class="chart-head">
-            <div class="chart-title">
-              <span class="chart-dot temp"></span>
-              <span>Biểu đồ nhiệt độ</span>
+            <div class="card card-soil chart-card liquid-glass">
+              <div class="chart-head">
+                <div class="chart-title">
+                  <span class="chart-dot soil"></span>
+                  <span>Biểu đồ độ ẩm đất</span>
+                </div>
+                <span class="chart-pill soil" id="chartSoilVal">--%</span>
+              </div>
+              <div class="chart-box"><canvas id="soilChart"></canvas></div>
             </div>
-            <span class="chart-pill temp" id="chartTempVal">--°C</span>
-          </div>
-          <div class="chart-box"><canvas id="tempChart"></canvas></div>
-        </div>
-      </div>
 
-      <div class="section-title">Hoạt động gần đây</div>
-      <div class="card history-card liquid-glass">
-        <ul class="history-list" id="historyList">
-          <li>
-            <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
-            <span class="history-time">--:--</span>
-          </li>
-        </ul>
+            <div class="card card-temp chart-card chart-wide liquid-glass">
+              <div class="chart-head">
+                <div class="chart-title">
+                  <span class="chart-dot temp"></span>
+                  <span>Biểu đồ nhiệt độ</span>
+                </div>
+                <span class="chart-pill temp" id="chartTempVal">--°C</span>
+              </div>
+              <div class="chart-box"><canvas id="tempChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block block-history">
+          <div class="section-title">Hoạt động gần đây</div>
+          <div class="card history-card liquid-glass">
+            <ul class="history-list" id="historyList">
+              <li>
+                <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
+                <span class="history-time">--:--</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <div class="footer">
         <div class="footer-top">
           <span id="lastUpdate">Cập nhật: --:--:--</span>
-          <span>VNIxTuanPhatt</span>
+          <span class="footer-brand">VNIxTuanPhatt</span>
         </div>
-        <p class="footer-note">done with all one's heart.</p>
+        <p class="footer-note">nhow thuw.</p>
       </div>
     </div>
   </div>
@@ -1167,7 +1512,7 @@
 
     function createAreaChart(canvasId, colorHex, rgbaTop, rgbaBottom, unit, yMin, yMax) {
       const ctx = document.getElementById(canvasId).getContext('2d');
-      const gradient = ctx.createLinearGradient(0, 0, 0, 130);
+      const gradient = ctx.createLinearGradient(0, 0, 0, 180);
       gradient.addColorStop(0, rgbaTop);
       gradient.addColorStop(1, rgbaBottom);
 
@@ -1295,7 +1640,7 @@
     function addHistory(text, type = 'blue') {
       const time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       historyItems.unshift({ text, time, type });
-      if (historyItems.length > 3) historyItems.pop();
+      if (historyItems.length > 6) historyItems.pop();
       document.getElementById('historyList').innerHTML = historyItems
         .map(item => `<li><span class="history-msg"><span class="log-dot log-${item.type}"></span><span>${item.text}</span></span><span class="history-time">${item.time}</span></li>`)
         .join('');
