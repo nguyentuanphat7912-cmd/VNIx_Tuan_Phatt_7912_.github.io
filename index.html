@@ -25,30 +25,20 @@
       --red: #fb7185;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      overscroll-behavior: none;
+      width: 100%; height: 100%;
+      overflow: hidden; overscroll-behavior: none;
       background-color: #000000;
       -webkit-text-size-adjust: 100%;
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-card);
     }
 
-    /* Lớp nền cố định tuyệt đối phía dưới */
+    /* Nền chuyển sắc trắng -> xám -> đen cố định */
     .bg-fixed {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background-color: #000000;
       background-image: linear-gradient(
         165deg,
@@ -62,1212 +52,562 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Lớp cuộn độc lập phía trên nền */
+    /* Vùng cuộn chính chừa khoảng trống cho thanh điều hướng nổi */
     .scroll-viewport {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
+      position: fixed; inset: 0; z-index: 1;
+      overflow-y: auto; overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: max(20px, env(safe-area-inset-top)) 14px max(38px, env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom));
       touch-action: pan-y manipulation;
     }
 
-    .app {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
+    .app { width: 100%; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+    .dashboard-body, .section-block { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
 
-    .dashboard-body,
-    .section-block {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      min-width: 0;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 4px 2px;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    /* Logo hiển thị trên cả điện thoại và máy tính */
+    /* ================= HEADER ================= */
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 2px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      display: block;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      object-fit: cover;
+      display: block; width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
       border: 1px solid rgba(18, 26, 22, 0.14);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16); flex-shrink: 0;
     }
-
-    .header h1 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #121a16;
-      line-height: 1.2;
-    }
-
-    .header p {
-      font-size: 12px;
-      color: #3b4a43;
-      margin-top: 2px;
-      font-weight: 500;
-    }
-
-    .header-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Cụm nút góc phải header (Trực tuyến + Liên hệ) */
-    .header-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .header h1 { font-size: 20px; font-weight: 700; color: #121a16; line-height: 1.2; }
+    .header p { font-size: 12px; color: #3b4a43; margin-top: 2px; font-weight: 500; }
 
     .status-badge {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
+      position: relative; display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
       background: linear-gradient(135deg, rgba(16, 40, 32, 0.88), rgba(10, 15, 18, 0.9));
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(52, 211, 153, 0.42);
-      color: var(--green);
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(52, 211, 153, 0.42); color: var(--green);
+      white-space: nowrap; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .status-badge:hover {
-      transform: translateY(-1px);
-    }
-
+    .status-badge:hover { transform: translateY(-1px); }
     .status-badge.offline {
       background: linear-gradient(135deg, rgba(58, 16, 26, 0.9), rgba(18, 10, 14, 0.92));
-      border-color: rgba(251, 113, 133, 0.48);
-      color: var(--red);
+      border-color: rgba(251, 113, 133, 0.48); color: var(--red);
     }
-
-    /* Nút chuyển sang trang liên hệ contact.html */
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      color: #e2e8f0;
-      background: linear-gradient(135deg, rgba(28, 36, 46, 0.84), rgba(12, 16, 22, 0.9));
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      white-space: nowrap;
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
-    }
-
-    .contact-btn:hover {
-      transform: translateY(-1px);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.38);
-      background: linear-gradient(135deg, rgba(38, 48, 62, 0.92), rgba(16, 22, 30, 0.95));
-    }
-
-    .contact-btn:active {
-      transform: scale(0.96);
-    }
-
-    .status-dot {
-      position: relative;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 8px currentColor;
-    }
-
+    .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
     .status-badge.online .status-dot::after {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      border: 1.5px solid currentColor;
+      content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid currentColor;
       animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.8); opacity: 0.9; }
-      75%, 100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    @keyframes ledBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.9; } 75%, 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes ledBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes valueShimmer { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.95; } }
+    @keyframes dockIconPop {
+      0%   { transform: scale(0.82) translateY(1px); }
+      55%  { transform: scale(1.16) translateY(-2px); }
+      100% { transform: scale(1) translateY(-1px); }
     }
 
     .section-title {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #e2e8f0;
-      background: linear-gradient(135deg, rgba(28, 36, 46, 0.72), rgba(12, 16, 22, 0.76));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: -6px;
-      backdrop-filter: blur(12px) saturate(150%);
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 600; color: #e2e8f0;
+      background: linear-gradient(135deg, rgba(28, 36, 46, 0.72), rgba(12, 16, 22, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.16); padding: 4px 12px; border-radius: 999px; margin-bottom: -6px;
+      backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .sensor-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .tab-view { display: none; flex-direction: column; gap: 15px; animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-view.active { display: flex; }
+
+    .sensor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     /* ================= LIQUID GLASS CARD ================= */
     .card {
-      --mx: 50%;
-      --my: 0%;
-      --rx: 0deg;
-      --ry: 0deg;
-      --glow-opacity: 0;
-      --glass-tint: rgba(255, 255, 255, 0.18);
-
-      position: relative;
-      overflow: hidden;
-      contain: layout style;
-      min-width: 0;
+      --mx: 50%; --my: 0%; --rx: 0deg; --ry: 0deg; --glow-opacity: 0; --glass-tint: rgba(255, 255, 255, 0.18);
+      position: relative; overflow: hidden; contain: layout style; min-width: 0;
       background: linear-gradient(145deg, rgba(30, 38, 48, 0.78) 0%, rgba(12, 15, 20, 0.88) 100%);
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.17);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.34),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.25),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.17); border-radius: 22px; padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1.5px 1px rgba(255, 255, 255, 0.25), inset 0 -1px 1px rgba(255, 255, 255, 0.06);
       transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, 0, 0);
-      transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.3s ease,
-        box-shadow 0.35s ease,
-        background 0.4s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease, background 0.4s ease;
       will-change: transform;
     }
-
     .card.is-hover {
-      transition:
-        transform 0.08s linear,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.4s ease;
-      box-shadow:
-        0 18px 38px rgba(0, 0, 0, 0.42),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.38),
-        inset 0 -1px 1.5px rgba(255, 255, 255, 0.1);
+      transition: transform 0.08s linear, border-color 0.25s ease, box-shadow 0.25s ease, background 0.4s ease;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.38), inset 0 -1px 1.5px rgba(255, 255, 255, 0.1);
     }
-
-    .card.chart-card {
-      transform: translate3d(0, 0, 0);
-    }
-
+    .card.chart-card { transform: translate3d(0, 0, 0); }
     .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        250px circle at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.18) 0%,
-        var(--glass-tint) 34%,
-        transparent 74%
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(250px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.18) 0%, var(--glass-tint) 34%, transparent 74%);
+      opacity: var(--glow-opacity); transition: opacity 0.35s ease; pointer-events: none; z-index: 1;
+    }
+    .card::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px;
+      background: radial-gradient(210px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.16) 46%, transparent 76%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: var(--glow-opacity); transition: opacity 0.35s ease; pointer-events: none; z-index: 2;
+    }
+    .card > * { position: relative; z-index: 3; }
+
+    /* ================= THẺ THỜI TIẾT ĐÀ NẴNG ================= */
+    .weather-card {
+      --glass-tint: rgba(56, 189, 248, 0.18);
+      background: linear-gradient(140deg, rgba(18, 48, 72, 0.84) 0%, rgba(15, 23, 34, 0.9) 62%, rgba(9, 13, 20, 0.94) 100%);
+      border-color: rgba(56, 189, 248, 0.34);
+      padding: 15px 16px;
+    }
+    .weather-card.is-extreme {
+      --glass-tint: rgba(251, 113, 133, 0.24);
+      background: linear-gradient(140deg, rgba(122, 22, 38, 0.88) 0%, rgba(44, 14, 24, 0.92) 60%, rgba(16, 10, 14, 0.96) 100%);
+      border-color: rgba(251, 113, 133, 0.58);
+      box-shadow: 0 16px 34px rgba(190, 24, 60, 0.32), inset 0 1.5px 1px rgba(255, 200, 210, 0.34);
+    }
+
+    .weather-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .weather-loc { display: flex; align-items: center; gap: 8px; }
+    .weather-icon-wrap {
+      width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.36); color: #7dd3fc;
+    }
+    .weather-card.is-extreme .weather-icon-wrap {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.32), rgba(225, 29, 72, 0.14));
+      border-color: rgba(251, 113, 133, 0.48); color: #fda4af;
+    }
+    .weather-city { font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.2; }
+    .weather-desc { font-size: 12px; color: #bae6fd; margin-top: 2px; }
+    .weather-card.is-extreme .weather-desc { color: #fecdd3; font-weight: 600; }
+
+    .weather-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+      background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.38); color: #6ee7b7;
+    }
+    .weather-badge.danger {
+      background: rgba(251, 113, 133, 0.24); border-color: rgba(251, 113, 133, 0.52); color: #ffe4e6;
+      animation: ledBlink 1.5s ease-in-out infinite;
+    }
+
+    .weather-metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .w-metric {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
+    }
+    .w-metric-label { font-size: 10px; color: #94a3b8; margin-bottom: 3px; }
+    .w-metric-val { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f8fafc; }
+
+    .weather-action {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(251, 113, 133, 0.42);
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .weather-action.show { display: flex; }
+    .weather-action-text { font-size: 12px; line-height: 1.4; color: #ffe4e6; flex: 1; min-width: 180px; }
+    .btn-close-roof {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+      color: #ffffff; font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 8px 13px; border-radius: 11px; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.4);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+    .btn-close-roof:hover { filter: brightness(1.08); }
+    .btn-close-roof:active { transform: scale(0.96); }
+    .btn-close-roof.done {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(52, 211, 153, 0.16));
+      border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; box-shadow: none; cursor: default;
+    }
+
+    /* ================= THÔNG BÁO NỔI (TOAST) ================= */
+    .weather-toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -140%);
+      z-index: 90;
+      width: calc(100% - 24px);
+      max-width: 440px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.94), rgba(38, 12, 20, 0.96));
+      backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .weather-toast.show { transform: translate(-50%, 0); }
+    .toast-body { font-size: 12.5px; line-height: 1.38; color: #ffe4e6; }
+    .toast-body strong { display: block; font-size: 13px; color: #ffffff; margin-bottom: 2px; }
+    .toast-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .toast-close {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; cursor: pointer; font-size: 14px;
+    }
+
+    /* ================= CẢNH BÁO CHUNG ================= */
+    .alert-panel { display: none; padding: 10px 13px; border-radius: 18px; animation: fadeSlideIn 0.25s ease; }
+    .alert-panel.show { display: block; }
+    .alert-panel.level-danger { --glass-tint: rgba(251, 113, 133, 0.2); background: linear-gradient(135deg, rgba(136, 22, 38, 0.86) 0%, rgba(44, 12, 20, 0.9) 100%); border-color: rgba(251, 113, 133, 0.48); color: #ffe4e6; }
+    .alert-panel.level-warn   { --glass-tint: rgba(251, 191, 36, 0.18); background: linear-gradient(135deg, rgba(128, 60, 12, 0.86) 0%, rgba(46, 22, 10, 0.9) 100%); border-color: rgba(251, 191, 36, 0.45); color: #fef3c7; }
+    .alert-panel.level-cold   { --glass-tint: rgba(103, 232, 249, 0.18); background: linear-gradient(135deg, rgba(14, 78, 112, 0.86) 0%, rgba(10, 30, 48, 0.9) 100%); border-color: rgba(103, 232, 249, 0.45); color: #cffafe; }
+    .alert-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 28px; }
+    .alert-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .alert-led { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: currentColor; box-shadow: 0 0 9px currentColor; animation: ledBlink 1.4s ease-in-out infinite; }
+    .alert-heading { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .alert-count { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+    .alert-summary { display: none; font-size: 11.5px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .alert-panel.collapsed .alert-summary { display: inline; }
+    .alert-chevron { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.8; transition: transform 0.22s ease; }
+    .alert-panel.collapsed .alert-chevron { transform: rotate(-90deg); }
+    .alert-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .alert-panel.collapsed .alert-list { display: none; }
+    .alert-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.35; }
+    .alert-row-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .alert-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .alert-dot.danger { background: var(--red); box-shadow: 0 0 6px var(--red); }
+    .alert-dot.warn   { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+    .alert-dot.cold   { background: var(--ice); box-shadow: 0 0 6px var(--ice); }
+    .alert-pin { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); white-space: nowrap; flex-shrink: 0; }
+
+    /* ================= THẺ CẢM BIẾN ================= */
+    .card-soil { --glass-tint: rgba(52, 211, 153, 0.15); background: linear-gradient(145deg, rgba(16, 54, 42, 0.8) 0%, rgba(12, 20, 22, 0.89) 65%, rgba(8, 12, 15, 0.93) 100%); border-color: rgba(52, 211, 153, 0.28); }
+    .card-soil.is-warn { --glass-tint: rgba(251, 146, 60, 0.2); background: linear-gradient(145deg, rgba(86, 38, 14, 0.84) 0%, rgba(34, 16, 14, 0.91) 65%, rgba(15, 10, 11, 0.95) 100%); border-color: rgba(251, 146, 60, 0.5); box-shadow: 0 14px 32px rgba(180, 60, 16, 0.26), inset 0 1.5px 1px rgba(255, 220, 180, 0.3); }
+    .card-temp { --glass-tint: rgba(251, 191, 36, 0.15); background: linear-gradient(145deg, rgba(64, 38, 16, 0.8) 0%, rgba(22, 17, 18, 0.89) 65%, rgba(12, 11, 14, 0.93) 100%); border-color: rgba(251, 191, 36, 0.28); }
+    .card-temp.is-hot { --glass-tint: rgba(251, 113, 133, 0.2); background: linear-gradient(145deg, rgba(96, 22, 28, 0.86) 0%, rgba(36, 12, 16, 0.92) 65%, rgba(15, 9, 12, 0.95) 100%); border-color: rgba(251, 113, 133, 0.52); box-shadow: 0 14px 32px rgba(190, 24, 60, 0.28), inset 0 1.5px 1px rgba(255, 200, 210, 0.3); }
+    .card-temp.is-cold { --glass-tint: rgba(103, 232, 249, 0.18); background: linear-gradient(145deg, rgba(14, 58, 86, 0.86) 0%, rgba(11, 24, 38, 0.92) 65%, rgba(8, 13, 20, 0.95) 100%); border-color: rgba(103, 232, 249, 0.5); }
+    .card-humid { --glass-tint: rgba(167, 139, 250, 0.16); background: linear-gradient(145deg, rgba(46, 30, 78, 0.8) 0%, rgba(18, 15, 30, 0.89) 65%, rgba(10, 10, 16, 0.93) 100%); border-color: rgba(167, 139, 250, 0.3); }
+    .card-water { --glass-tint: rgba(56, 189, 248, 0.16); background: linear-gradient(145deg, rgba(14, 46, 72, 0.8) 0%, rgba(11, 20, 32, 0.89) 60%, rgba(8, 12, 18, 0.93) 100%); border-color: rgba(56, 189, 248, 0.3); }
+    .card-water.is-warn { --glass-tint: rgba(251, 113, 133, 0.2); background: linear-gradient(145deg, rgba(84, 20, 34, 0.86) 0%, rgba(30, 12, 18, 0.92) 65%, rgba(14, 10, 12, 0.95) 100%); border-color: rgba(251, 113, 133, 0.52); box-shadow: 0 14px 32px rgba(190, 24, 60, 0.28), inset 0 1.5px 1px rgba(255, 200, 210, 0.3); }
+
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .card-label { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #dbe4ee; min-width: 0; }
+    .icon-box { width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    .ic-soil  { background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.1)); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.28); }
+    .ic-temp  { background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.1)); color: var(--orange); border: 1px solid rgba(251, 191, 36, 0.28); }
+    .ic-humid { background: linear-gradient(135deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.1)); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.28); }
+    .ic-water { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.1)); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.28); }
+    .ic-cold  { background: linear-gradient(135deg, rgba(103, 232, 249, 0.3), rgba(6, 182, 212, 0.12)); color: var(--ice); border: 1px solid rgba(103, 232, 249, 0.38); }
+    .ic-warn  { background: linear-gradient(135deg, rgba(251, 113, 133, 0.3), rgba(225, 29, 72, 0.12)); color: var(--red); border: 1px solid rgba(251, 113, 133, 0.38); }
+
+    .pin-note { font-size: 10px; color: #cbd5e1; font-weight: 600; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.12); padding: 3px 6px; border-radius: 7px; flex-shrink: 0; }
+    .card-value { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 14px 0 12px; line-height: 1; background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .card-value.is-loading { animation: valueShimmer 1.3s ease-in-out infinite; }
+    .water-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 14px 0 12px; }
+    .water-row .card-value { margin: 0; }
+    .water-tag { font-size: 11px; font-weight: 600; color: #7dd3fc; background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1)); border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .water-tag.warn { color: #fda4af; background: linear-gradient(135deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.14)); border-color: rgba(251, 113, 133, 0.42); }
+
+    .progress { width: 100%; height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease; }
+    .bg-soil  { background: linear-gradient(90deg, #059669 0%, #34d399 60%, #a7f3d0 100%); box-shadow: 0 0 10px rgba(52, 211, 153, 0.4); }
+    .bg-temp  { background: linear-gradient(90deg, #ea580c 0%, #f59e0b 60%, #fde047 100%); box-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
+    .bg-cold  { background: linear-gradient(90deg, #0284c7 0%, #22d3ee 60%, #cffafe 100%) !important; box-shadow: 0 0 10px rgba(103, 232, 249, 0.45) !important; }
+    .bg-humid { background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 60%, #ddd6fe 100%); box-shadow: 0 0 10px rgba(167, 139, 250, 0.4); }
+    .bg-water { background: linear-gradient(90deg, #0284c7 0%, #38bdf8 60%, #bae6fd 100%); box-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+    .bg-warn  { background: linear-gradient(90deg, #be123c 0%, #f43f5e 60%, #fda4af 100%) !important; box-shadow: 0 0 10px rgba(251, 113, 133, 0.5) !important; }
+
+    /* ================= KHU VỰC ĐIỀU KHIỂN ================= */
+    .control-card { padding: 6px 10px; background: linear-gradient(145deg, rgba(26, 33, 44, 0.8) 0%, rgba(12, 15, 22, 0.89) 100%); }
+    .ctrl-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 10px; min-height: 58px; gap: 12px; border-radius: 15px;
+      cursor: pointer; user-select: none; border: 1px solid transparent;
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
+    }
+    .ctrl-item:hover { background: rgba(255, 255, 255, 0.05); }
+    .ctrl-item:active { background: rgba(255, 255, 255, 0.09); transform: scale(0.99); }
+    .ctrl-item + .ctrl-item { margin-top: 4px; }
+
+    .ctrl-item.pump-running { background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(52, 211, 153, 0.05)); border-color: rgba(52, 211, 153, 0.35); box-shadow: 0 0 18px rgba(52, 211, 153, 0.14); }
+    .ctrl-item.shade-active { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(251, 191, 36, 0.05)); border-color: rgba(251, 191, 36, 0.35); box-shadow: 0 0 18px rgba(251, 191, 36, 0.12); }
+    .ctrl-item.test-running { background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(167, 139, 250, 0.06)); border-color: rgba(167, 139, 250, 0.42); box-shadow: 0 0 18px rgba(167, 139, 250, 0.16); }
+
+    .ctrl-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
+    .ctrl-sub { font-size: 12px; color: var(--muted-card); margin-top: 3px; line-height: 1.35; }
+
+    .live-dot { display: none; width: 7px; height: 7px; border-radius: 50%; animation: ledBlink 1s ease-in-out infinite; flex-shrink: 0; }
+    .ctrl-item.pump-running .live-dot.green  { display: inline-block; background: var(--green);  box-shadow: 0 0 8px var(--green); }
+    .ctrl-item.shade-active .live-dot.orange { display: inline-block; background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+    .ctrl-item.test-running .live-dot.purple { display: inline-block; background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+
+    .toggle {
+      width: 54px; height: 31px; border-radius: 999px; position: relative; flex-shrink: 0; cursor: pointer;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .toggle::after {
+      content: ''; position: absolute; top: 2.5px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .toggle.on-auto  { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); box-shadow: 0 0 14px rgba(56, 189, 248, 0.4); }
+    .toggle.on-pump  { background: linear-gradient(135deg, #059669 0%, #34d399 100%); box-shadow: 0 0 14px rgba(52, 211, 153, 0.45); }
+    .toggle.on-shade { background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); box-shadow: 0 0 14px rgba(251, 191, 36, 0.42); }
+    .toggle.on-test  { background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
+    .toggle.on-auto::after, .toggle.on-pump::after, .toggle.on-shade::after, .toggle.on-test::after { transform: translateX(22px); }
+
+    /* ================= BIỂU ĐỒ ================= */
+    .charts-stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .chart-card { padding: 14px 15px 12px; }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .chart-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #e2e8f0; }
+    .chart-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .chart-dot.soil  { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .chart-dot.temp  { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+    .chart-dot.water { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+    .chart-dot.humid { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+    .chart-pill { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc; }
+    .chart-pill.soil  { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.32); background: rgba(52, 211, 153, 0.12); }
+    .chart-pill.temp  { color: #fde68a; border-color: rgba(251, 191, 36, 0.32); background: rgba(251, 191, 36, 0.12); }
+    .chart-pill.water { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32); background: rgba(56, 189, 248, 0.12); }
+    .chart-box { position: relative; height: 135px; width: 100%; }
+
+    /* ================= HOẠT ĐỘNG GẦN ĐÂY ================= */
+    .history-card { padding: 14px 16px; background: linear-gradient(145deg, rgba(22, 28, 36, 0.8) 0%, rgba(10, 12, 16, 0.89) 100%); }
+    .history-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: #cbd5e1; }
+    .history-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .history-list li:nth-child(n + 4) { display: none; }
+    .history-msg { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .log-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .log-blue   { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+    .log-green  { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .log-orange { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+    .log-purple { background: var(--purple); box-shadow: 0 0 6px var(--purple); }
+    .log-red    { background: var(--red); box-shadow: 0 0 6px var(--red); }
+    .history-time { color: var(--muted-card); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+    /* ================= TAB THỐNG KÊ & TÓM TẮT ================= */
+    .range-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 5px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(22, 28, 36, 0.82), rgba(12, 15, 20, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .range-btn {
+      border: none; background: transparent; color: #94a3b8;
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 9px 6px; border-radius: 12px; cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .range-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.3), rgba(16, 185, 129, 0.14));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(16, 185, 129, 0.18);
+    }
+
+    .summary-box { padding: 15px 16px; border-color: rgba(52, 211, 153, 0.3); }
+    .summary-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .summary-title { font-size: 13.5px; font-weight: 700; color: #6ee7b7; }
+    .summary-meta { font-size: 11px; color: #94a3b8; }
+    .summary-text { font-size: 13px; line-height: 1.55; color: #e2e8f0; }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .stat-card { padding: 14px 16px; }
+    .stat-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; gap: 8px; }
+    .stat-main { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stat-minmax { font-size: 11.5px; color: #94a3b8; text-align: right; line-height: 1.45; }
+    .stat-minmax strong { color: #e2e8f0; font-weight: 600; }
+    .stats-chart-box { position: relative; height: 210px; width: 100%; }
+
+    .footer { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: rgba(255, 255, 255, 0.55); padding: 4px 4px 0; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; }
+    .footer-note { text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.42); letter-spacing: 0.4px; }
+
+    /* ================= THANH ĐIỀU HƯỚNG LIQUID GLASS + HIỆU ỨNG TRƯỢT ĐỘNG ================= */
+    .glass-dock-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 26px);
+      max-width: 416px;
+      pointer-events: none;
+    }
+
+    .glass-dock {
+      --mx: 50%; --my: 50%;
+      pointer-events: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.28fr 0.86fr 0.86fr;
+      align-items: center;
+      padding: 6px;
+      border-radius: 30px;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(26, 34, 42, 0.55) 45%,
+        rgba(10, 14, 18, 0.72) 100%
       );
-      opacity: var(--glow-opacity);
-      transition: opacity 0.35s ease;
+      backdrop-filter: blur(26px) saturate(210%);
+      -webkit-backdrop-filter: blur(26px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.62),
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .glass-dock::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: inherit;
+      background:
+        radial-gradient(160px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 100%);
       pointer-events: none;
       z-index: 1;
     }
 
-    .card::after {
-      content: '';
+    .dock-indicator {
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.2px;
-      background: radial-gradient(
-        210px circle at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.68),
-        rgba(255, 255, 255, 0.16) 46%,
-        transparent 76%
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: 120px;
+      border-radius: 24px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 255, 255, 0.1) 55%,
+        rgba(52, 211, 153, 0.2) 100%
       );
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: var(--glow-opacity);
-      transition: opacity 0.35s ease;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 2px rgba(52, 211, 153, 0.25);
+      transition:
+        transform 0.42s cubic-bezier(0.34, 1.32, 0.64, 1),
+        width 0.38s cubic-bezier(0.34, 1.32, 0.64, 1);
+      will-change: transform, width;
       pointer-events: none;
       z-index: 2;
     }
 
-    .card > * {
+    .dock-item {
       position: relative;
       z-index: 3;
-    }
-
-    /* ================= KHU VỰC CẢNH BÁO CHUNG ================= */
-    .alert-panel {
-      display: none;
-      padding: 10px 13px;
-      border-radius: 18px;
-      animation: fadeSlideIn 0.25s ease;
-    }
-
-    .alert-panel.show {
-      display: block;
-    }
-
-    .alert-panel.level-danger {
-      --glass-tint: rgba(251, 113, 133, 0.2);
-      background: linear-gradient(135deg, rgba(136, 22, 38, 0.86) 0%, rgba(44, 12, 20, 0.9) 100%);
-      border-color: rgba(251, 113, 133, 0.48);
-      color: #ffe4e6;
-    }
-
-    .alert-panel.level-warn {
-      --glass-tint: rgba(251, 191, 36, 0.18);
-      background: linear-gradient(135deg, rgba(128, 60, 12, 0.86) 0%, rgba(46, 22, 10, 0.9) 100%);
-      border-color: rgba(251, 191, 36, 0.45);
-      color: #fef3c7;
-    }
-
-    .alert-panel.level-cold {
-      --glass-tint: rgba(103, 232, 249, 0.18);
-      background: linear-gradient(135deg, rgba(14, 78, 112, 0.86) 0%, rgba(10, 30, 48, 0.9) 100%);
-      border-color: rgba(103, 232, 249, 0.45);
-      color: #cffafe;
-    }
-
-    .alert-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      user-select: none;
-      min-height: 28px;
-    }
-
-    .alert-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .alert-led {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: currentColor;
-      box-shadow: 0 0 9px currentColor;
-      animation: ledBlink 1.4s ease-in-out infinite;
-    }
-
-    .alert-heading {
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .alert-count {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      flex-shrink: 0;
-    }
-
-    .alert-summary {
-      display: none;
-      font-size: 11.5px;
-      opacity: 0.88;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .alert-panel.collapsed .alert-summary {
-      display: inline;
-    }
-
-    .alert-chevron {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      opacity: 0.8;
-      transition: transform 0.22s ease;
-    }
-
-    .alert-panel.collapsed .alert-chevron {
-      transform: rotate(-90deg);
-    }
-
-    .alert-list {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .alert-panel.collapsed .alert-list {
-      display: none;
-    }
-
-    .alert-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      line-height: 1.35;
-    }
-
-    .alert-row-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .alert-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .alert-dot.danger { background: var(--red);    box-shadow: 0 0 6px var(--red); }
-    .alert-dot.warn   { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
-    .alert-dot.cold   { background: var(--ice);    box-shadow: 0 0 6px var(--ice); }
-
-    .alert-pin {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Gradient màu từng cảm biến + trạng thái cảnh báo */
-    .card-soil {
-      --glass-tint: rgba(52, 211, 153, 0.15);
-      background: linear-gradient(145deg, rgba(16, 54, 42, 0.8) 0%, rgba(12, 20, 22, 0.89) 65%, rgba(8, 12, 15, 0.93) 100%);
-      border-color: rgba(52, 211, 153, 0.28);
-    }
-
-    .card-soil.is-warn {
-      --glass-tint: rgba(251, 146, 60, 0.2);
-      background: linear-gradient(145deg, rgba(86, 38, 14, 0.84) 0%, rgba(34, 16, 14, 0.91) 65%, rgba(15, 10, 11, 0.95) 100%);
-      border-color: rgba(251, 146, 60, 0.5);
-      box-shadow:
-        0 14px 32px rgba(180, 60, 16, 0.26),
-        inset 0 1.5px 1px rgba(255, 220, 180, 0.3);
-    }
-
-    .card-temp {
-      --glass-tint: rgba(251, 191, 36, 0.15);
-      background: linear-gradient(145deg, rgba(64, 38, 16, 0.8) 0%, rgba(22, 17, 18, 0.89) 65%, rgba(12, 11, 14, 0.93) 100%);
-      border-color: rgba(251, 191, 36, 0.28);
-    }
-
-    .card-temp.is-hot {
-      --glass-tint: rgba(251, 113, 133, 0.2);
-      background: linear-gradient(145deg, rgba(96, 22, 28, 0.86) 0%, rgba(36, 12, 16, 0.92) 65%, rgba(15, 9, 12, 0.95) 100%);
-      border-color: rgba(251, 113, 133, 0.52);
-      box-shadow:
-        0 14px 32px rgba(190, 24, 60, 0.28),
-        inset 0 1.5px 1px rgba(255, 200, 210, 0.3);
-    }
-
-    .card-temp.is-cold {
-      --glass-tint: rgba(103, 232, 249, 0.18);
-      background: linear-gradient(145deg, rgba(14, 58, 86, 0.86) 0%, rgba(11, 24, 38, 0.92) 65%, rgba(8, 13, 20, 0.95) 100%);
-      border-color: rgba(103, 232, 249, 0.5);
-    }
-
-    .card-humid {
-      --glass-tint: rgba(167, 139, 250, 0.16);
-      background: linear-gradient(145deg, rgba(46, 30, 78, 0.8) 0%, rgba(18, 15, 30, 0.89) 65%, rgba(10, 10, 16, 0.93) 100%);
-      border-color: rgba(167, 139, 250, 0.3);
-    }
-
-    .card-water {
-      --glass-tint: rgba(56, 189, 248, 0.16);
-      background: linear-gradient(145deg, rgba(14, 46, 72, 0.8) 0%, rgba(11, 20, 32, 0.89) 60%, rgba(8, 12, 18, 0.93) 100%);
-      border-color: rgba(56, 189, 248, 0.3);
-    }
-
-    .card-water.is-warn {
-      --glass-tint: rgba(251, 113, 133, 0.2);
-      background: linear-gradient(145deg, rgba(84, 20, 34, 0.86) 0%, rgba(30, 12, 18, 0.92) 65%, rgba(14, 10, 12, 0.95) 100%);
-      border-color: rgba(251, 113, 133, 0.52);
-      box-shadow:
-        0 14px 32px rgba(190, 24, 60, 0.28),
-        inset 0 1.5px 1px rgba(255, 200, 210, 0.3);
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #dbe4ee;
-      min-width: 0;
-    }
-
-    .icon-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .ic-soil {
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.1));
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-    }
-
-    .ic-temp {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.1));
-      color: var(--orange);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-    }
-
-    .ic-humid {
-      background: linear-gradient(135deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.1));
-      color: var(--purple);
-      border: 1px solid rgba(167, 139, 250, 0.28);
-    }
-
-    .ic-water {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.1));
-      color: var(--blue);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-
-    .ic-cold {
-      background: linear-gradient(135deg, rgba(103, 232, 249, 0.3), rgba(6, 182, 212, 0.12));
-      color: var(--ice);
-      border: 1px solid rgba(103, 232, 249, 0.38);
-    }
-
-    .ic-warn {
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.3), rgba(225, 29, 72, 0.12));
-      color: var(--red);
-      border: 1px solid rgba(251, 113, 133, 0.38);
-    }
-
-    .pin-note {
-      font-size: 10px;
-      color: #cbd5e1;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 3px 6px;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-
-    .card-value {
-      font-size: 30px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      margin: 14px 0 12px;
-      line-height: 1;
-      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .card-value.is-loading {
-      animation: valueShimmer 1.3s ease-in-out infinite;
-    }
-
-    @keyframes valueShimmer {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 0.95; }
-    }
-
-    .water-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin: 14px 0 12px;
-    }
-
-    .water-row .card-value {
-      margin: 0;
-    }
-
-    .water-tag {
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 24px;
+      border: none;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.68);
+      text-decoration: none;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 600;
-      color: #7dd3fc;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 8px;
-      border-radius: 999px;
+      line-height: 1.1;
       white-space: nowrap;
-    }
-
-    .water-tag.warn {
-      color: #fda4af;
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.14));
-      border-color: rgba(251, 113, 133, 0.42);
-    }
-
-    .progress {
-      width: 100%;
-      height: 8px;
-      background: var(--track);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
-    }
-
-    .bg-soil {
-      background: linear-gradient(90deg, #059669 0%, #34d399 60%, #a7f3d0 100%);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
-    }
-
-    .bg-temp {
-      background: linear-gradient(90deg, #ea580c 0%, #f59e0b 60%, #fde047 100%);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
-    }
-
-    .bg-cold {
-      background: linear-gradient(90deg, #0284c7 0%, #22d3ee 60%, #cffafe 100%) !important;
-      box-shadow: 0 0 10px rgba(103, 232, 249, 0.45) !important;
-    }
-
-    .bg-humid {
-      background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 60%, #ddd6fe 100%);
-      box-shadow: 0 0 10px rgba(167, 139, 250, 0.4);
-    }
-
-    .bg-water {
-      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 60%, #bae6fd 100%);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
-    }
-
-    .bg-warn {
-      background: linear-gradient(90deg, #be123c 0%, #f43f5e 60%, #fda4af 100%) !important;
-      box-shadow: 0 0 10px rgba(251, 113, 133, 0.5) !important;
-    }
-
-    /* Khu vực điều khiển */
-    .control-card {
-      padding: 6px 10px;
-      background: linear-gradient(145deg, rgba(26, 33, 44, 0.8) 0%, rgba(12, 15, 22, 0.89) 100%);
-    }
-
-    .ctrl-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 10px;
-      min-height: 60px;
-      gap: 12px;
-      border-radius: 15px;
       cursor: pointer;
-      user-select: none;
-      border: 1px solid transparent;
-      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
+      transition: color 0.24s ease, transform 0.16s ease;
     }
 
-    .ctrl-item:hover {
-      background: rgba(255, 255, 255, 0.05);
+    .dock-item svg {
+      width: 19px; height: 19px; flex-shrink: 0;
+      transition: transform 0.24s ease, color 0.24s ease, filter 0.24s ease;
     }
 
-    .ctrl-item:active {
-      background: rgba(255, 255, 255, 0.09);
-      transform: scale(0.99);
+    .dock-item:hover { color: #ffffff; }
+    .dock-item:active { transform: scale(0.92); }
+    .dock-item.active { color: #ffffff; }
+    .dock-item.active svg {
+      color: #6ee7b7;
+      animation: dockIconPop 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.6));
     }
 
-    .ctrl-item + .ctrl-item {
-      margin-top: 4px;
-    }
-
-    .ctrl-item.pump-running {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(52, 211, 153, 0.05));
-      border-color: rgba(52, 211, 153, 0.35);
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.14);
-    }
-
-    .ctrl-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-
-    .pump-live-dot {
-      display: none;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: ledBlink 1s ease-in-out infinite;
-    }
-
-    .ctrl-item.pump-running .pump-live-dot {
-      display: inline-block;
-    }
-
-    .ctrl-sub {
-      font-size: 12px;
-      color: var(--muted-card);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    .toggle {
-      width: 54px;
-      height: 31px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
-      border-radius: 999px;
-      position: relative;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      cursor: pointer;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
-    }
-
-    .toggle::after {
-      content: '';
-      position: absolute;
-      top: 2.5px;
-      left: 3px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
-      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
-    }
-
-    .toggle.on-auto {
-      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
-    }
-
-    .toggle.on-pump {
-      background: linear-gradient(135deg, #059669 0%, #34d399 100%);
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
-    }
-
-    .toggle.on-auto::after,
-    .toggle.on-pump::after {
-      transform: translateX(22px);
-    }
-
-    /* ================= KHU VỰC BIỂU ĐỒ THEO DÕI ================= */
-    .charts-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .chart-card {
-      padding: 14px 15px 12px;
-    }
-
-    .chart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .chart-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .chart-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .chart-dot.soil  { background: var(--green);  box-shadow: 0 0 8px var(--green); }
-    .chart-dot.temp  { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
-    .chart-dot.water { background: var(--blue);   box-shadow: 0 0 8px var(--blue); }
-
-    .chart-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
-    }
-
-    .chart-pill.soil  { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.32); background: rgba(52, 211, 153, 0.12); }
-    .chart-pill.temp  { color: #fde68a; border-color: rgba(251, 191, 36, 0.32); background: rgba(251, 191, 36, 0.12); }
-    .chart-pill.water { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32); background: rgba(56, 189, 248, 0.12); }
-
-    .chart-box {
-      position: relative;
-      height: 135px;
-      width: 100%;
-    }
-
-    /* Hoạt động gần đây */
-    .history-card {
-      padding: 14px 16px;
-      background: linear-gradient(145deg, rgba(22, 28, 36, 0.8) 0%, rgba(10, 12, 16, 0.89) 100%);
-    }
-
-    .history-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 12.5px;
-      color: #cbd5e1;
-    }
-
-    .history-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Điện thoại giữ gọn tối đa 3 dòng lịch sử như cũ */
-    .history-list li:nth-child(n + 4) {
-      display: none;
-    }
-
-    .history-msg {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .log-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .log-blue   { background: var(--blue);   box-shadow: 0 0 6px var(--blue); }
-    .log-green  { background: var(--green);  box-shadow: 0 0 6px var(--green); }
-    .log-orange { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
-    .log-red    { background: var(--red);    box-shadow: 0 0 6px var(--red); }
-
-    .history-time {
-      color: var(--muted-card);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .footer {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.55);
-      padding: 4px 4px 0;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.42);
-      letter-spacing: 0.4px;
-    }
-
-    /* ================= TỐI ƯU ĐIỆN THOẠI NHỎ ================= */
     @media (max-width: 380px) {
-      .scroll-viewport {
-        padding: max(16px, env(safe-area-inset-top)) 10px max(28px, env(safe-area-inset-bottom));
-      }
-
-      .app,
-      .dashboard-body,
-      .section-block { gap: 12px; }
-
-      .brand-wrap { gap: 8px; }
-
-      .brand-logo {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-      }
-
+      .scroll-viewport { padding: max(16px, env(safe-area-inset-top)) 10px calc(104px + env(safe-area-inset-bottom)); }
+      .app, .dashboard-body, .section-block { gap: 12px; }
+      .brand-logo { width: 36px; height: 36px; border-radius: 10px; }
       .header h1 { font-size: 18px; }
       .header p { font-size: 11.5px; }
       .status-badge { font-size: 11px; padding: 5px 10px; }
-      .contact-btn { font-size: 10.5px; padding: 4px 9px; gap: 5px; }
       .sensor-grid { gap: 10px; }
-
-      .card {
-        padding: 13px;
-        border-radius: 18px;
-      }
-
-      .alert-panel {
-        padding: 9px 11px;
-        border-radius: 16px;
-      }
-
-      .chart-box {
-        height: 122px;
-      }
-
-      .card-label {
-        font-size: 12px;
-        gap: 5px;
-      }
-
-      .icon-box {
-        width: 25px;
-        height: 25px;
-      }
-
-      .card-value {
-        font-size: 25px;
-        margin: 12px 0 10px;
-      }
-
-      .water-tag {
-        font-size: 10px;
-        padding: 2px 6px;
-      }
-
-      .pin-note {
-        font-size: 9.5px;
-        padding: 2px 5px;
-      }
+      .card { padding: 13px; border-radius: 18px; }
+      .card-value { font-size: 25px; margin: 12px 0 10px; }
+      .weather-metrics { gap: 6px; }
+      .w-metric-val { font-size: 12.5px; }
+      .dock-item { font-size: 10px; padding: 7px 4px; }
+      .dock-item svg { width: 18px; height: 18px; }
     }
 
-    /* ================= GIAO DIỆN MÁY TÍNH CHUYÊN NGHIỆP (DASHBOARD BENTO) ================= */
+    /* ================= GIAO DIỆN MÁY TÍNH BENTO 2 CỘT ================= */
     @media (min-width: 860px) {
-      .scroll-viewport {
-        padding: 28px 32px 44px;
-      }
+      .scroll-viewport { padding: 28px 32px 118px; }
+      .app { max-width: 1160px; gap: 20px; }
+      .header { padding: 6px 4px 10px; border-bottom: 1px solid rgba(18, 26, 22, 0.1); }
+      .brand-wrap { gap: 14px; }
+      .brand-logo { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16); }
+      .header h1 { font-size: 25px; letter-spacing: -0.3px; }
+      .header p { font-size: 13px; }
+      .status-badge { font-size: 12.5px; padding: 8px 15px; }
+      .section-title { font-size: 12px; padding: 5px 14px; margin-bottom: -4px; }
 
-      .app {
-        max-width: 1160px;
-        gap: 20px;
-      }
+      .sensor-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .sensor-grid .card { padding: 18px 20px; }
+      .sensor-grid .card-value { font-size: 34px; margin: 16px 0 14px; }
+      .sensor-grid .water-row { margin: 16px 0 14px; }
+      .sensor-grid .water-row .card-value { margin: 0; }
 
-      /* 1. Thanh tiêu đề rộng rãi có logo nhận diện */
-      .header {
-        align-items: center;
-        padding: 6px 4px 10px;
-        border-bottom: 1px solid rgba(18, 26, 22, 0.1);
-      }
+      .weather-card { padding: 18px 22px; }
+      .weather-metrics { grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 12px; }
+      .w-metric { padding: 10px 12px; }
+      .w-metric-label { font-size: 11px; }
+      .w-metric-val { font-size: 16px; }
 
-      .brand-wrap {
-        gap: 14px;
-      }
+      .alert-panel { padding: 12px 18px; }
+      .alert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 18px; margin-top: 10px; padding-top: 10px; }
+      .alert-row { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.09); padding: 7px 11px; border-radius: 10px; font-size: 12.5px; }
 
-      .brand-logo {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-      }
-
-      .header h1 {
-        font-size: 25px;
-        letter-spacing: -0.3px;
-      }
-
-      .header-meta {
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-        margin-top: 3px;
-      }
-
-      .header-meta p {
-        margin-top: 0;
-        font-size: 13px;
-      }
-
-      .header-meta p + p::before {
-        content: '•';
-        margin-right: 10px;
-        opacity: 0.45;
-      }
-
-      /* Trên máy tính xếp nút Liên hệ nằm ngang cạnh trạng thái Trực tuyến */
-      .header-actions {
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .contact-btn {
-        order: -1;
-        font-size: 12.5px;
-        padding: 8px 15px;
-        gap: 7px;
-      }
-
-      .status-badge {
-        font-size: 12.5px;
-        padding: 8px 15px;
-      }
-
-      .section-title {
-        font-size: 12px;
-        padding: 5px 14px;
-        margin-bottom: -4px;
-      }
-
-      /* 2. Dải 4 thẻ cảm biến ngang hàng chuẩn dashboard */
-      .sensor-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-      }
-
-      .sensor-grid .card {
-        padding: 18px 20px;
-      }
-
-      .sensor-grid .card-value {
-        font-size: 34px;
-        margin: 16px 0 14px;
-      }
-
-      .sensor-grid .water-row {
-        margin: 16px 0 14px;
-      }
-
-      .sensor-grid .water-row .card-value {
-        margin: 0;
-      }
-
-      /* 3. Khung cảnh báo chung trải ngang gọn gàng */
-      .alert-panel {
-        padding: 12px 18px;
-      }
-
-      .alert-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 10px 18px;
-        margin-top: 10px;
-        padding-top: 10px;
-      }
-
-      .alert-row {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        padding: 7px 11px;
-        border-radius: 10px;
-        font-size: 12.5px;
-      }
-
-      /* 4. Bố cục chính 2 cột: Trái (Điều khiển + Hoạt động) | Phải (3 Biểu đồ Bento) */
       .dashboard-body {
-        display: grid;
-        grid-template-columns: 360px 1fr;
-        grid-template-rows: auto 1fr;
-        grid-template-areas:
-          "control charts"
-          "history charts";
-        gap: 20px;
-        align-items: stretch;
+        display: grid; grid-template-columns: 380px 1fr; grid-template-rows: auto 1fr;
+        grid-template-areas: "control charts" "history charts";
+        gap: 20px; align-items: stretch;
       }
+      .block-control { grid-area: control; }
+      .block-charts  { grid-area: charts; }
+      .block-history { grid-area: history; }
+      .block-history .history-card { flex: 1; display: flex; flex-direction: column; padding: 16px 18px; }
+      .history-list { gap: 11px; font-size: 13px; }
+      .history-list li:nth-child(n + 4) { display: flex; }
+      .history-list li { padding-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+      .history-list li:last-child { padding-bottom: 0; border-bottom: none; }
+      .control-card { padding: 8px 12px; }
+      .ctrl-item { padding: 14px 12px; }
 
-      .block-control {
-        grid-area: control;
-      }
+      .charts-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+      .chart-card { padding: 16px 18px 14px; display: flex; flex-direction: column; }
+      .chart-card.chart-wide { grid-column: span 2; }
+      .chart-box { height: 175px; flex: 1; min-height: 165px; }
+      .chart-card.chart-wide .chart-box { height: 195px; }
 
-      .block-charts {
-        grid-area: charts;
-      }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .stats-chart-box { height: 290px; }
 
-      .block-history {
-        grid-area: history;
-      }
+      .glass-dock-wrap { max-width: 500px; bottom: 20px; }
+      .glass-dock { grid-template-columns: auto auto auto; justify-content: center; gap: 6px; padding: 6px 8px; border-radius: 999px; }
+      .dock-indicator { border-radius: 999px; }
+      .dock-item { flex-direction: row; gap: 8px; font-size: 13px; padding: 10px 18px; border-radius: 999px; }
+      .dock-item svg { width: 17px; height: 17px; }
 
-      .block-history .history-card {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        padding: 16px 18px;
-      }
-
-      .history-list {
-        gap: 11px;
-        font-size: 13px;
-      }
-
-      /* Trên máy tính hiện rộng rãi tối đa 6 dòng hoạt động */
-      .history-list li:nth-child(n + 4) {
-        display: flex;
-      }
-
-      .history-list li {
-        padding-bottom: 9px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      .history-list li:last-child {
-        padding-bottom: 0;
-        border-bottom: none;
-      }
-
-      .control-card {
-        padding: 8px 12px;
-      }
-
-      .ctrl-item {
-        padding: 15px 12px;
-      }
-
-      /* 5. Cụm 3 biểu đồ Bento: 2 biểu đồ trên + 1 biểu đồ trải rộng dưới */
-      .charts-stack {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        flex: 1;
-      }
-
-      .chart-card {
-        padding: 16px 18px 14px;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .chart-card.chart-wide {
-        grid-column: span 2;
-      }
-
-      .chart-box {
-        height: 175px;
-        flex: 1;
-        min-height: 165px;
-      }
-
-      .chart-card.chart-wide .chart-box {
-        height: 195px;
-      }
-
-      /* 6. Chân trang dạng thanh ngang chuẩn web desktop */
-      .footer {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 14px 6px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.09);
-        font-size: 12px;
-      }
-
-      .footer-top {
-        display: contents;
-      }
-
+      .footer { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: 12px; }
+      .footer-top { display: contents; }
       #lastUpdate { order: 1; }
       .footer-note { order: 2; font-size: 12px; }
       .footer-brand { order: 3; font-weight: 600; color: rgba(255, 255, 255, 0.72); }
@@ -1275,207 +615,362 @@
   </style>
 </head>
 <body>
-  <!-- Lớp nền gradient đứng yên tuyệt đối phía sau -->
   <div class="bg-fixed" aria-hidden="true"></div>
 
-  <!-- Lớp cuộn độc lập phía trên nền -->
+  <!-- THÔNG BÁO NỔI KHI CÓ MƯA LỚN / THỜI TIẾT CỰC ĐOAN -->
+  <div class="weather-toast" id="weatherToast" role="alert">
+    <div class="toast-body">
+      <strong id="toastTitle">Cảnh báo thời tiết Đà Nẵng</strong>
+      <span id="toastMsg">Phát hiện mưa lớn / thời tiết cực đoan.</span>
+    </div>
+    <div class="toast-actions">
+      <button type="button" class="btn-close-roof" id="toastRoofBtn" onclick="closeRoofNow()">Đóng mái che</button>
+      <button type="button" class="toast-close" onclick="hideWeatherToast()" aria-label="Đóng thông báo">×</button>
+    </div>
+  </div>
+
   <div class="scroll-viewport" id="scrollViewport">
     <div class="app">
       <div class="header">
         <div class="brand-wrap">
-          <img
-            src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png"
-            alt="Logo Vườn Thông Minh"
-            class="brand-logo"
-            onerror="this.style.display='none'"
-          >
+          <img src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png" alt="Logo Vườn Thông Minh" class="brand-logo" onerror="this.style.display='none'">
           <div>
             <h1>Vườn Thông Minh</h1>
-            <div class="header-meta">
-              <p>Hệ thống chăm sóc cây ESP32</p>
-              <p>Make by VNIxTuanPhatt</p>
-            </div>
+            <p>Hệ thống chăm sóc cây ESP32 • VNIxTuanPhatt</p>
           </div>
         </div>
-        <div class="header-actions">
-          <div id="connStatus" class="status-badge">
-            <span class="status-dot"></span>
-            <span id="connText">Đang kết nối</span>
-          </div>
-          <a href="contact.html" class="contact-btn" aria-label="Chuyển tới trang liên hệ">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>Liên hệ</span>
-          </a>
+        <div id="connStatus" class="status-badge">
+          <span class="status-dot"></span>
+          <span id="connText">Đang kết nối</span>
         </div>
       </div>
 
-      <div class="section-title">Thông số hiện tại</div>
-      <div class="sensor-grid">
-        <div class="card card-soil liquid-glass" id="soilCard">
-          <div class="card-head">
-            <div class="card-label">
-              <span class="icon-box ic-soil" id="soilIcon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-              </span>
-              <span>Độ ẩm đất</span>
+      <!-- ================= MỤC 1: THÔNG SỐ TRỰC TIẾP ================= -->
+      <section id="viewLive" class="tab-view active">
+        <div class="section-title">Thông số hiện tại</div>
+        <div class="sensor-grid">
+          <div class="card card-soil liquid-glass" id="soilCard">
+            <div class="card-head">
+              <div class="card-label">
+                <span class="icon-box ic-soil" id="soilIcon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </span>
+                <span>Độ ẩm đất</span>
+              </div>
+              <span class="pin-note">D34</span>
             </div>
-            <span class="pin-note">D34</span>
+            <div class="card-value is-loading" id="soil">--%</div>
+            <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div></div>
           </div>
-          <div class="card-value is-loading" id="soil">--%</div>
-          <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div></div>
-        </div>
 
-        <div class="card card-temp liquid-glass" id="tempCard">
-          <div class="card-head">
-            <div class="card-label">
-              <span class="icon-box ic-temp" id="tempIcon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-              </span>
-              <span>Nhiệt độ</span>
+          <div class="card card-temp liquid-glass" id="tempCard">
+            <div class="card-head">
+              <div class="card-label">
+                <span class="icon-box ic-temp" id="tempIcon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                </span>
+                <span>Nhiệt độ</span>
+              </div>
+              <span class="pin-note">DHT11</span>
             </div>
-            <span class="pin-note">DHT11</span>
+            <div class="card-value is-loading" id="temp">--°C</div>
+            <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
           </div>
-          <div class="card-value is-loading" id="temp">--°C</div>
-          <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
-        </div>
 
-        <div class="card card-humid liquid-glass" id="humidCard">
-          <div class="card-head">
-            <div class="card-label">
-              <span class="icon-box ic-humid">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
-              </span>
-              <span>Độ ẩm KK</span>
+          <div class="card card-humid liquid-glass" id="humidCard">
+            <div class="card-head">
+              <div class="card-label">
+                <span class="icon-box ic-humid">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+                </span>
+                <span>Độ ẩm KK</span>
+              </div>
+              <span class="pin-note">DHT11</span>
             </div>
-            <span class="pin-note">DHT11</span>
+            <div class="card-value is-loading" id="humidity">--%</div>
+            <div class="progress"><div class="progress-bar bg-humid" id="humidityBar"></div></div>
           </div>
-          <div class="card-value is-loading" id="humidity">--%</div>
-          <div class="progress"><div class="progress-bar bg-humid" id="humidityBar"></div></div>
-        </div>
 
-        <div class="card card-water liquid-glass" id="waterCard">
-          <div class="card-head">
-            <div class="card-label">
-              <span class="icon-box ic-water" id="waterIcon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
-              </span>
-              <span>Mực nước</span>
+          <div class="card card-water liquid-glass" id="waterCard">
+            <div class="card-head">
+              <div class="card-label">
+                <span class="icon-box ic-water" id="waterIcon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+                </span>
+                <span>Mực nước</span>
+              </div>
+              <span class="pin-note">D35</span>
             </div>
-            <span class="pin-note">D35</span>
+            <div class="water-row">
+              <div class="card-value is-loading" id="water">--%</div>
+              <span class="water-tag" id="waterNote">Đang đọc</span>
+            </div>
+            <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
           </div>
-          <div class="water-row">
-            <div class="card-value is-loading" id="water">--%</div>
-            <span class="water-tag" id="waterNote">Đang đọc</span>
-          </div>
-          <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
         </div>
-      </div>
 
-      <!-- Khu vực cảnh báo chung ngay sau mục thông số hiện tại -->
-      <div id="alertPanel" class="card alert-panel liquid-glass">
-        <div class="alert-header" onclick="toggleAlertPanel()">
-          <div class="alert-title-wrap">
-            <span class="alert-led"></span>
-            <span class="alert-heading">Cảnh báo</span>
-            <span class="alert-count" id="alertCount">0</span>
-            <span class="alert-summary" id="alertSummary"></span>
-          </div>
-          <svg class="alert-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </div>
-        <ul class="alert-list" id="alertList"></ul>
-      </div>
-
-      <!-- Nội dung chính: trên điện thoại xếp dọc nguyên bản, trên máy tính chia 2 cột chuyên nghiệp -->
-      <div class="dashboard-body">
-        <div class="section-block block-control">
-          <div class="section-title">Điều khiển tưới</div>
-          <div class="card control-card liquid-glass">
-            <div class="ctrl-item" onclick="toggleAuto()">
+        <!-- Ô THỜI TIẾT ĐÀ NẴNG HIỆN TẠI -->
+        <div class="section-title">Thời tiết khu vực Đà Nẵng</div>
+        <div class="card weather-card liquid-glass" id="weatherCard">
+          <div class="weather-top">
+            <div class="weather-loc">
+              <span class="weather-icon-wrap" id="weatherIconWrap">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+              </span>
               <div>
-                <div class="ctrl-title">Chế độ tự động</div>
-                <div class="ctrl-sub" id="autoSub">Tự bật bơm khi đất khô dưới 40%</div>
+                <div class="weather-city">Đà Nẵng, Việt Nam</div>
+                <div class="weather-desc" id="wDesc">Đang tải dữ liệu thời tiết...</div>
               </div>
-              <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
             </div>
+            <span class="weather-badge" id="wStatusTag">Đang cập nhật</span>
+          </div>
 
-            <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
-              <div>
-                <div class="ctrl-title">
-                  <span>Máy bơm nước (Relay D26)</span>
-                  <span class="pump-live-dot"></span>
+          <div class="weather-metrics">
+            <div class="w-metric">
+              <div class="w-metric-label">Ngoài trời</div>
+              <div class="w-metric-val" id="wTemp">--°C</div>
+            </div>
+            <div class="w-metric">
+              <div class="w-metric-label">Lượng mưa</div>
+              <div class="w-metric-val" id="wRain">-- mm</div>
+            </div>
+            <div class="w-metric">
+              <div class="w-metric-label">Tốc độ gió</div>
+              <div class="w-metric-val" id="wWind">-- km/h</div>
+            </div>
+            <div class="w-metric">
+              <div class="w-metric-label">Độ ẩm</div>
+              <div class="w-metric-val" id="wHumid">--%</div>
+            </div>
+          </div>
+
+          <div class="weather-action" id="weatherAction">
+            <div class="weather-action-text" id="weatherActionText">
+              Phát hiện thời tiết cực đoan — cần đóng mái che để bảo vệ cây.
+            </div>
+            <button type="button" class="btn-close-roof" id="btnWeatherRoof" onclick="closeRoofNow()">
+              Đóng mái che ngay
+            </button>
+          </div>
+        </div>
+
+        <div id="alertPanel" class="card alert-panel liquid-glass">
+          <div class="alert-header" onclick="toggleAlertPanel()">
+            <div class="alert-title-wrap">
+              <span class="alert-led"></span>
+              <span class="alert-heading">Cảnh báo</span>
+              <span class="alert-count" id="alertCount">0</span>
+              <span class="alert-summary" id="alertSummary"></span>
+            </div>
+            <svg class="alert-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <ul class="alert-list" id="alertList"></ul>
+        </div>
+
+        <div class="dashboard-body">
+          <div class="section-block block-control">
+            <div class="section-title">Điều khiển thiết bị</div>
+            <div class="card control-card liquid-glass">
+              <div class="ctrl-item" onclick="toggleAuto()">
+                <div>
+                  <div class="ctrl-title">Chế độ tự động</div>
+                  <div class="ctrl-sub" id="autoSub">Tự tưới & đóng mái che khi mưa lớn / nóng >35°C</div>
                 </div>
-                <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
+                <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
               </div>
-              <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
+
+              <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
+                <div>
+                  <div class="ctrl-title">
+                    <span>Máy bơm nước (Relay D26)</span>
+                    <span class="live-dot green"></span>
+                  </div>
+                  <div class="ctrl-sub" id="pumpSub">Máy bơm đang tắt</div>
+                </div>
+                <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
+              </div>
+
+              <div class="ctrl-item" id="shadeRow" onclick="toggleShade()">
+                <div>
+                  <div class="ctrl-title">
+                    <span>Mái che bảo vệ (Servo D19)</span>
+                    <span class="live-dot orange"></span>
+                  </div>
+                  <div class="ctrl-sub" id="shadeSub">Mái che đang mở đón nắng (0°)</div>
+                </div>
+                <button id="btnShade" class="toggle" type="button" aria-label="Đóng mở mái che"></button>
+              </div>
+
+              <div class="ctrl-item" id="servoTestRow" onclick="toggleServoTest()">
+                <div>
+                  <div class="ctrl-title">
+                    <span>Thử nghiệm Servo (D19)</span>
+                    <span class="live-dot purple"></span>
+                  </div>
+                  <div class="ctrl-sub" id="servoTestSub">Quay qua quay lại (15° ↔ 165°) để test</div>
+                </div>
+                <button id="btnServoTest" class="toggle" type="button" aria-label="Bật tắt thử nghiệm Servo"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block block-charts">
+            <div class="section-title">Biểu đồ trực tiếp</div>
+            <div class="charts-stack">
+              <div class="card card-water chart-card liquid-glass">
+                <div class="chart-head">
+                  <div class="chart-title"><span class="chart-dot water"></span><span>Biểu đồ lượng nước</span></div>
+                  <span class="chart-pill water" id="chartWaterVal">--%</span>
+                </div>
+                <div class="chart-box"><canvas id="waterChart"></canvas></div>
+              </div>
+
+              <div class="card card-soil chart-card liquid-glass">
+                <div class="chart-head">
+                  <div class="chart-title"><span class="chart-dot soil"></span><span>Biểu đồ độ ẩm đất</span></div>
+                  <span class="chart-pill soil" id="chartSoilVal">--%</span>
+                </div>
+                <div class="chart-box"><canvas id="soilChart"></canvas></div>
+              </div>
+
+              <div class="card card-temp chart-card chart-wide liquid-glass">
+                <div class="chart-head">
+                  <div class="chart-title"><span class="chart-dot temp"></span><span>Biểu đồ nhiệt độ</span></div>
+                  <span class="chart-pill temp" id="chartTempVal">--°C</span>
+                </div>
+                <div class="chart-box"><canvas id="tempChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block block-history">
+            <div class="section-title">Hoạt động gần đây</div>
+            <div class="card history-card liquid-glass">
+              <ul class="history-list" id="historyList">
+                <li>
+                  <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
+                  <span class="history-time">--:--</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MỤC 2: THỐNG KÊ & TÓM TẮT ================= -->
+      <section id="viewStats" class="tab-view">
+        <div class="range-bar">
+          <button class="range-btn active" type="button" data-range="1" onclick="selectStatsRange(1, this)">1 Ngày</button>
+          <button class="range-btn" type="button" data-range="7" onclick="selectStatsRange(7, this)">1 Tuần</button>
+          <button class="range-btn" type="button" data-range="30" onclick="selectStatsRange(30, this)">1 Tháng</button>
+        </div>
+
+        <div class="card summary-box liquid-glass">
+          <div class="summary-head">
+            <span class="summary-title" id="summaryTitle">Tóm tắt 1 ngày qua</span>
+            <span class="summary-meta" id="summaryCount">Đang tải...</span>
+          </div>
+          <p class="summary-text" id="summaryText">Đang đọc dữ liệu lịch sử từ Firebase (/plant/history)...</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card card-temp stat-card liquid-glass">
+            <div class="card-head">
+              <div class="card-label"><span class="chart-dot temp"></span><span>Nhiệt độ trung bình</span></div>
+              <span class="pin-note">°C</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-main" id="statTempAvg">--°C</div>
+              <div class="stat-minmax">Cao: <strong id="statTempMax">--</strong><br>Thấp: <strong id="statTempMin">--</strong></div>
+            </div>
+          </div>
+
+          <div class="card card-humid stat-card liquid-glass">
+            <div class="card-head">
+              <div class="card-label"><span class="chart-dot humid"></span><span>Độ ẩm không khí TB</span></div>
+              <span class="pin-note">%</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-main" id="statHumidAvg">--%</div>
+              <div class="stat-minmax">Cao: <strong id="statHumidMax">--</strong><br>Thấp: <strong id="statHumidMin">--</strong></div>
+            </div>
+          </div>
+
+          <div class="card card-soil stat-card liquid-glass">
+            <div class="card-head">
+              <div class="card-label"><span class="chart-dot soil"></span><span>Độ ẩm đất trung bình</span></div>
+              <span class="pin-note">%</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-main" id="statSoilAvg">--%</div>
+              <div class="stat-minmax">Cao: <strong id="statSoilMax">--</strong><br>Thấp: <strong id="statSoilMin">--</strong></div>
             </div>
           </div>
         </div>
 
-        <div class="section-block block-charts">
-          <div class="section-title">Biểu đồ theo dõi</div>
-          <div class="charts-stack">
-            <div class="card card-water chart-card liquid-glass">
-              <div class="chart-head">
-                <div class="chart-title">
-                  <span class="chart-dot water"></span>
-                  <span>Biểu đồ lượng nước</span>
-                </div>
-                <span class="chart-pill water" id="chartWaterVal">--%</span>
-              </div>
-              <div class="chart-box"><canvas id="waterChart"></canvas></div>
-            </div>
-
-            <div class="card card-soil chart-card liquid-glass">
-              <div class="chart-head">
-                <div class="chart-title">
-                  <span class="chart-dot soil"></span>
-                  <span>Biểu đồ độ ẩm đất</span>
-                </div>
-                <span class="chart-pill soil" id="chartSoilVal">--%</span>
-              </div>
-              <div class="chart-box"><canvas id="soilChart"></canvas></div>
-            </div>
-
-            <div class="card card-temp chart-card chart-wide liquid-glass">
-              <div class="chart-head">
-                <div class="chart-title">
-                  <span class="chart-dot temp"></span>
-                  <span>Biểu đồ nhiệt độ</span>
-                </div>
-                <span class="chart-pill temp" id="chartTempVal">--°C</span>
-              </div>
-              <div class="chart-box"><canvas id="tempChart"></canvas></div>
-            </div>
+        <div class="card chart-card liquid-glass">
+          <div class="chart-head">
+            <div class="chart-title"><span class="chart-dot soil"></span><span>Biểu đồ lịch sử tổng hợp</span></div>
+            <span class="chart-pill" id="historyChartSub">Firebase</span>
           </div>
+          <div class="stats-chart-box"><canvas id="historyChart"></canvas></div>
         </div>
-
-        <div class="section-block block-history">
-          <div class="section-title">Hoạt động gần đây</div>
-          <div class="card history-card liquid-glass">
-            <ul class="history-list" id="historyList">
-              <li>
-                <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
-                <span class="history-time">--:--</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      </section>
 
       <div class="footer">
         <div class="footer-top">
           <span id="lastUpdate">Cập nhật: --:--:--</span>
           <span class="footer-brand">VNIxTuanPhatt</span>
         </div>
-        <p class="footer-note">done with all one's heart.</p>
+        <p class="footer-note">nhow thuw.</p>
       </div>
     </div>
   </div>
 
+  <!-- ================= THANH ĐIỀU HƯỚNG NỔI LIQUID GLASS ================= -->
+  <nav class="glass-dock-wrap" aria-label="Điều hướng chính">
+    <div class="glass-dock" id="glassDock">
+      <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
+
+      <button type="button" class="dock-item active" id="navLive" onclick="switchTab('live')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.8"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.8"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.8"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.8"/>
+        </svg>
+        <span>Thông số trực tiếp</span>
+      </button>
+
+      <button type="button" class="dock-item" id="navStats" onclick="switchTab('stats')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Thống kê</span>
+      </button>
+
+      <a href="contact.html" class="dock-item" id="navContact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <span>Liên hệ</span>
+      </a>
+    </div>
+  </nav>
+
   <script>
     const DB_URL = "https://smart-iot-fcbfb-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const OPEN_METEO_DN =
+      "https://api.open-meteo.com/v1/forecast?latitude=16.0544&longitude=108.2022" +
+      "&current=temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m" +
+      "&timezone=Asia%2FHo_Chi_Minh";
 
     const TEMP_LOW  = 18.0;
     const TEMP_HIGH = 35.0;
@@ -1484,14 +979,188 @@
 
     let isAuto = true;
     let isPump = false;
+    let isShade = false;
+    let isServoTest = false;
     let lastClickTime = 0;
     let historyItems = [];
     let alertCollapsed = false;
+    let currentStatsDays = 1;
+
+    // Trạng thái thời tiết Đà Nẵng
+    let latestWeather = { temp: null, humidity: null, rain: 0, wind: 0, code: 0, extreme: false, reason: 'Đang tải...' };
+    let lastExtremeNotified = false;
+    let latestSensors = { soil: 50, temp: 25, water: 50 };
 
     const MAX_POINTS = 20;
     const chartStore = { labels: [], water: [], soil: [], temp: [] };
-    let waterChart, soilChart, tempChart;
+    let waterChart, soilChart, tempChart, historyChart;
 
+    /* ================= DI CHUYỂN VIÊN THUỐC KÍNH TRƯỢT ĐỘNG ================= */
+    function updateDockIndicator(targetEl) {
+      const indicator = document.getElementById('dockIndicator');
+      const activeEl = targetEl || document.querySelector('.dock-item.active');
+      if (!indicator || !activeEl) return;
+      indicator.style.width = `${activeEl.offsetWidth}px`;
+      indicator.style.transform = `translate3d(${activeEl.offsetLeft - 6}px, 0, 0)`;
+    }
+
+    function switchTab(tab) {
+      const isLive = tab === 'live';
+      const navLive = document.getElementById('navLive');
+      const navStats = document.getElementById('navStats');
+
+      document.getElementById('viewLive').classList.toggle('active', isLive);
+      document.getElementById('viewStats').classList.toggle('active', !isLive);
+      navLive.classList.toggle('active', isLive);
+      navStats.classList.toggle('active', !isLive);
+
+      updateDockIndicator(isLive ? navLive : navStats);
+      document.getElementById('scrollViewport').scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (!isLive) loadFirebaseHistory(currentStatsDays);
+    }
+
+    function selectStatsRange(days, btn) {
+      currentStatsDays = days;
+      document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      loadFirebaseHistory(days);
+    }
+
+    /* ================= GIẢI MÃ MÃ THỜI TIẾT WMO ĐÀ NẴNG ================= */
+    function decodeWMO(code) {
+      const c = Number(code);
+      if (c === 0) return 'Trời quang đãng, nắng đẹp';
+      if (c <= 2)  return 'Ít mây, nắng nhẹ';
+      if (c === 3) return 'Trời nhiều mây';
+      if (c === 45 || c === 48) return 'Có sương mù';
+      if (c >= 51 && c <= 55)   return 'Mưa phùn nhẹ';
+      if (c === 61 || c === 80) return 'Mưa nhỏ rải rác';
+      if (c === 63 || c === 81) return 'Mưa vừa';
+      if (c === 65 || c === 82) return 'Mưa lớn / Mưa rào rất to';
+      if (c >= 95)              return 'Giông bão / Mưa lớn cực đoan';
+      return 'Thời tiết biến đổi';
+    }
+
+    function updateWeatherUI(w) {
+      if (!w) return;
+      const wTemp  = Number(w.temp);
+      const wHumid = Math.round(Number(w.humidity) || 0);
+      const wRain  = Number(w.rain) || 0;
+      const wWind  = Number(w.wind) || 0;
+      const wCode  = Number(w.code) || 0;
+
+      const isStorm     = wCode >= 95;
+      const isHeavyRain = (wCode === 65 || wCode === 82 || wRain >= 5.0);
+      const isWindy     = wWind >= 40.0;
+      const isHeatWave  = !Number.isNaN(wTemp) && wTemp >= 37.0;
+      const isExtreme   = Boolean(w.extreme) || isStorm || isHeavyRain || isWindy || isHeatWave;
+
+      let reasonVi = decodeWMO(wCode);
+      if (isStorm)          reasonVi = 'Giông bão / Mưa lớn cực đoan';
+      else if (isHeavyRain) reasonVi = `Mưa lớn (${wRain.toFixed(1)} mm/h)`;
+      else if (isWindy)     reasonVi = `Gió giật mạnh (${wWind.toFixed(1)} km/h)`;
+      else if (isHeatWave)  reasonVi = `Nắng nóng cực đoan (${wTemp.toFixed(1)}°C)`;
+
+      latestWeather = { temp: wTemp, humidity: wHumid, rain: wRain, wind: wWind, code: wCode, extreme: isExtreme, reason: reasonVi };
+
+      const card = document.getElementById('weatherCard');
+      const badge = document.getElementById('wStatusTag');
+      const actionBox = document.getElementById('weatherAction');
+      const actionText = document.getElementById('weatherActionText');
+      const roofBtn = document.getElementById('btnWeatherRoof');
+
+      document.getElementById('wTemp').innerText  = Number.isNaN(wTemp) ? '--°C' : `${wTemp.toFixed(1)}°C`;
+      document.getElementById('wRain').innerText  = `${wRain.toFixed(1)} mm`;
+      document.getElementById('wWind').innerText  = `${wWind.toFixed(1)} km/h`;
+      document.getElementById('wHumid').innerText = `${wHumid}%`;
+      document.getElementById('wDesc').innerText  = reasonVi;
+
+      card.classList.toggle('is-extreme', isExtreme);
+
+      if (isExtreme) {
+        badge.className = 'weather-badge danger';
+        badge.innerText = 'Cực đoan';
+        actionBox.classList.add('show');
+
+        if (isShade) {
+          actionText.innerText = isAuto
+            ? `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Hệ thống đã tự động đóng mái che (90°).`
+            : `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Mái che hiện đang đóng bảo vệ cây.`;
+          roofBtn.className = 'btn-close-roof done';
+          roofBtn.innerText = 'Đã đóng mái che';
+          roofBtn.disabled = true;
+        } else {
+          actionText.innerText = `Cảnh báo ${reasonVi.toLowerCase()} tại Đà Nẵng! Hãy đóng mái che ngay để bảo vệ cây.`;
+          roofBtn.className = 'btn-close-roof';
+          roofBtn.innerText = 'Đóng mái che ngay';
+          roofBtn.disabled = false;
+        }
+
+        if (!lastExtremeNotified) {
+          lastExtremeNotified = true;
+          addHistory(`Thời tiết cực đoan Đà Nẵng: ${reasonVi}`, 'red');
+          showWeatherToast(reasonVi);
+        }
+      } else {
+        badge.className = 'weather-badge';
+        badge.innerText = 'Ổn định';
+        actionBox.classList.remove('show');
+        lastExtremeNotified = false;
+        hideWeatherToast();
+      }
+
+      updateAlerts(latestSensors.soil, latestSensors.temp, latestSensors.water);
+    }
+
+    function showWeatherToast(reasonText) {
+      const toast = document.getElementById('weatherToast');
+      const btn = document.getElementById('toastRoofBtn');
+      document.getElementById('toastMsg').innerText = isShade
+        ? `${reasonText} — Mái che đang đóng bảo vệ.`
+        : `${reasonText} — Nhấn để đóng mái che ngay!`;
+      btn.style.display = isShade ? 'none' : 'inline-block';
+      toast.classList.add('show');
+    }
+
+    function hideWeatherToast() {
+      document.getElementById('weatherToast').classList.remove('show');
+    }
+
+    async function closeRoofNow() {
+      lastClickTime = Date.now();
+      isAuto = false;
+      isServoTest = false;
+      isShade = true;
+      renderControls();
+      updateWeatherUI(latestWeather);
+      hideWeatherToast();
+      addHistory('Đã đóng mái che khẩn cấp (90°) do thời tiết cực đoan', 'red');
+      await fetch(`${DB_URL}/plant/control.json`, {
+        method: 'PATCH',
+        body: JSON.stringify({ auto: false, shade: true, servoTest: false })
+      });
+    }
+
+    // Dự phòng gọi thẳng Open-Meteo trên trình duyệt khi ESP32 chưa kịp cập nhật
+    async function fetchDirectDaNangWeather() {
+      try {
+        const res = await fetch(OPEN_METEO_DN);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json || !json.current) return;
+        const cur = json.current;
+        updateWeatherUI({
+          temp: cur.temperature_2m,
+          humidity: cur.relative_humidity_2m,
+          rain: Math.max(Number(cur.rain) || 0, Number(cur.precipitation) || 0),
+          wind: cur.wind_speed_10m,
+          code: cur.weather_code
+        });
+      } catch (e) {}
+    }
+
+    /* ================= BIỂU ĐỒ TRỰC TIẾP ================= */
     function loadChartSession() {
       try {
         const saved = JSON.parse(sessionStorage.getItem('smartGardenCharts'));
@@ -1505,9 +1174,7 @@
     }
 
     function saveChartSession() {
-      try {
-        sessionStorage.setItem('smartGardenCharts', JSON.stringify(chartStore));
-      } catch (e) {}
+      try { sessionStorage.setItem('smartGardenCharts', JSON.stringify(chartStore)); } catch (e) {}
     }
 
     function createAreaChart(canvasId, colorHex, rgbaTop, rgbaBottom, unit, yMin, yMax) {
@@ -1521,63 +1188,35 @@
         data: {
           labels: [...chartStore.labels],
           datasets: [{
-            data: [],
-            borderColor: colorHex,
-            backgroundColor: gradient,
-            borderWidth: 2.2,
-            fill: true,
-            tension: 0.38,
-            pointRadius: 2.5,
-            pointHoverRadius: 5,
-            pointBackgroundColor: colorHex,
-            pointBorderColor: '#0b1016',
-            pointBorderWidth: 1.2
+            data: [], borderColor: colorHex, backgroundColor: gradient,
+            borderWidth: 2.2, fill: true, tension: 0.38,
+            pointRadius: 2.5, pointHoverRadius: 5,
+            pointBackgroundColor: colorHex, pointBorderColor: '#0b1016', pointBorderWidth: 1.2
           }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: { duration: 280 },
+          responsive: true, maintainAspectRatio: false,
+          animation: { duration: 260 },
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: 'rgba(12, 16, 22, 0.92)',
-              borderColor: 'rgba(255, 255, 255, 0.16)',
-              borderWidth: 1,
-              titleColor: '#94a3b8',
-              bodyColor: '#ffffff',
-              padding: 8,
-              displayColors: false,
-              callbacks: {
-                label: (ctx) => `${ctx.parsed.y}${unit}`
-              }
+              backgroundColor: 'rgba(12, 16, 22, 0.92)', borderColor: 'rgba(255, 255, 255, 0.16)',
+              borderWidth: 1, titleColor: '#94a3b8', bodyColor: '#ffffff', padding: 8, displayColors: false,
+              callbacks: { label: (ctx) => `${ctx.parsed.y}${unit}` }
             }
           },
           scales: {
             x: {
-              grid: { display: false },
-              ticks: {
-                color: 'rgba(203, 213, 225, 0.65)',
-                font: { family: 'Be Vietnam Pro', size: 10 },
-                maxTicksLimit: 5,
-                maxRotation: 0
-              },
-              border: { display: false }
+              grid: { display: false }, border: { display: false },
+              ticks: { color: 'rgba(203, 213, 225, 0.65)', font: { family: 'Be Vietnam Pro', size: 10 }, maxTicksLimit: 5, maxRotation: 0 }
             },
             y: {
-              min: yMin,
-              max: yMax,
+              min: yMin, max: yMax,
               suggestedMin: yMin === undefined ? 15 : undefined,
               suggestedMax: yMax === undefined ? 45 : undefined,
-              grid: { color: 'rgba(255, 255, 255, 0.07)' },
-              ticks: {
-                color: 'rgba(203, 213, 225, 0.65)',
-                font: { family: 'Be Vietnam Pro', size: 10 },
-                maxTicksLimit: 4,
-                callback: (val) => `${val}${unit}`
-              },
-              border: { display: false }
+              grid: { color: 'rgba(255, 255, 255, 0.07)' }, border: { display: false },
+              ticks: { color: 'rgba(203, 213, 225, 0.65)', font: { family: 'Be Vietnam Pro', size: 10 }, maxTicksLimit: 4, callback: (val) => `${val}${unit}` }
             }
           }
         }
@@ -1594,10 +1233,33 @@
         waterChart.data.datasets[0].data = [...chartStore.water];
         soilChart.data.datasets[0].data  = [...chartStore.soil];
         tempChart.data.datasets[0].data  = [...chartStore.temp];
-        waterChart.update('none');
-        soilChart.update('none');
-        tempChart.update('none');
+        waterChart.update('none'); soilChart.update('none'); tempChart.update('none');
       }
+
+      const hCtx = document.getElementById('historyChart').getContext('2d');
+      historyChart = new Chart(hCtx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            { label: 'Nhiệt độ (°C)', data: [], borderColor: '#fbbf24', backgroundColor: 'rgba(251, 191, 36, 0.12)', borderWidth: 2, tension: 0.35, pointRadius: 2.5 },
+            { label: 'Độ ẩm KK (%)',  data: [], borderColor: '#a78bfa', backgroundColor: 'rgba(167, 139, 250, 0.12)', borderWidth: 2, tension: 0.35, pointRadius: 2.5 },
+            { label: 'Độ ẩm đất (%)', data: [], borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.12)', borderWidth: 2, tension: 0.35, pointRadius: 2.5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', boxWidth: 10, font: { family: 'Be Vietnam Pro', size: 11 } } },
+            tooltip: { backgroundColor: 'rgba(10, 15, 20, 0.94)', borderColor: 'rgba(255, 255, 255, 0.16)', borderWidth: 1 }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: 'rgba(203, 213, 225, 0.65)', font: { size: 10 }, maxTicksLimit: 7 } },
+            y: { grid: { color: 'rgba(255, 255, 255, 0.07)' }, ticks: { color: 'rgba(203, 213, 225, 0.65)', font: { size: 10 } } }
+          }
+        }
+      });
     }
 
     function pushChartPoint(water, soil, temp) {
@@ -1608,28 +1270,122 @@
       chartStore.temp.push(Number(temp.toFixed(1)));
 
       if (chartStore.labels.length > MAX_POINTS) {
-        chartStore.labels.shift();
-        chartStore.water.shift();
-        chartStore.soil.shift();
-        chartStore.temp.shift();
+        chartStore.labels.shift(); chartStore.water.shift(); chartStore.soil.shift(); chartStore.temp.shift();
       }
       saveChartSession();
 
-      waterChart.data.labels = [...chartStore.labels];
-      waterChart.data.datasets[0].data = [...chartStore.water];
-      waterChart.update('none');
-
-      soilChart.data.labels = [...chartStore.labels];
-      soilChart.data.datasets[0].data = [...chartStore.soil];
-      soilChart.update('none');
-
-      tempChart.data.labels = [...chartStore.labels];
-      tempChart.data.datasets[0].data = [...chartStore.temp];
-      tempChart.update('none');
+      waterChart.data.labels = [...chartStore.labels]; waterChart.data.datasets[0].data = [...chartStore.water]; waterChart.update('none');
+      soilChart.data.labels  = [...chartStore.labels]; soilChart.data.datasets[0].data  = [...chartStore.soil];  soilChart.update('none');
+      tempChart.data.labels  = [...chartStore.labels]; tempChart.data.datasets[0].data  = [...chartStore.temp];  tempChart.update('none');
 
       document.getElementById('chartWaterVal').innerText = water + '%';
       document.getElementById('chartSoilVal').innerText  = soil + '%';
       document.getElementById('chartTempVal').innerText  = temp.toFixed(1) + '°C';
+    }
+
+    /* ================= TẢI & TÓM TẮT LỊCH SỬ FIREBASE ================= */
+    async function loadFirebaseHistory(days) {
+      const titleMap = { 1: 'Tóm tắt 1 ngày qua', 7: 'Tóm tắt 1 tuần qua', 30: 'Tóm tắt 1 tháng qua' };
+      document.getElementById('summaryTitle').innerText = titleMap[days] || 'Tóm tắt dữ liệu';
+      document.getElementById('summaryCount').innerText = 'Đang tải...';
+
+      try {
+        const res = await fetch(`${DB_URL}/plant/history.json`);
+        const raw = await res.json();
+
+        const now = new Date();
+        const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1));
+
+        const records = [];
+        const byDay = {};
+
+        if (raw && typeof raw === 'object') {
+          Object.keys(raw).sort().forEach(dateKey => {
+            const parts = dateKey.split('-');
+            if (parts.length !== 3) return;
+            const dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (dObj < cutoff) return;
+
+            const times = raw[dateKey];
+            if (!times || typeof times !== 'object') return;
+            Object.keys(times).sort().forEach(timeKey => {
+              const item = times[timeKey];
+              if (!item) return;
+              const t = Number(item.t), h = Number(item.h), s = Number(item.s);
+              if (Number.isNaN(t) || Number.isNaN(h) || Number.isNaN(s)) return;
+              records.push({ dateKey, timeKey: timeKey.replace('-', ':'), t, h, s });
+              if (!byDay[dateKey]) byDay[dateKey] = [];
+              byDay[dateKey].push({ t, h, s });
+            });
+          });
+        }
+
+        if (records.length === 0) {
+          document.getElementById('summaryCount').innerText = '0 bản ghi';
+          document.getElementById('summaryText').innerText =
+            'Chưa có dữ liệu lưu trong /plant/history cho khoảng thời gian này. Khi ESP32 chạy sẽ tự lưu định kỳ mỗi 30 phút và hiển thị tóm tắt tại đây.';
+          ['statTempAvg','statTempMax','statTempMin','statHumidAvg','statHumidMax','statHumidMin','statSoilAvg','statSoilMax','statSoilMin']
+            .forEach(id => document.getElementById(id).innerText = '--');
+          historyChart.data.labels = [];
+          historyChart.data.datasets.forEach(ds => ds.data = []);
+          historyChart.update();
+          return;
+        }
+
+        const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+        const temps = records.map(r => r.t), humids = records.map(r => r.h), soils = records.map(r => r.s);
+        const tAvg = avg(temps), tMax = Math.max(...temps), tMin = Math.min(...temps);
+        const hAvg = avg(humids), hMax = Math.max(...humids), hMin = Math.min(...humids);
+        const sAvg = avg(soils), sMax = Math.max(...soils), sMin = Math.min(...soils);
+
+        const dryCount = records.filter(r => r.s < SOIL_LOW).length;
+        const hotCount = records.filter(r => r.t > TEMP_HIGH).length;
+
+        document.getElementById('summaryCount').innerText = `${records.length} mẫu đo`;
+        document.getElementById('statTempAvg').innerText  = `${tAvg.toFixed(1)}°C`;
+        document.getElementById('statTempMax').innerText  = `${tMax.toFixed(1)}°C`;
+        document.getElementById('statTempMin').innerText  = `${tMin.toFixed(1)}°C`;
+        document.getElementById('statHumidAvg').innerText = `${Math.round(hAvg)}%`;
+        document.getElementById('statHumidMax').innerText = `${Math.round(hMax)}%`;
+        document.getElementById('statHumidMin').innerText = `${Math.round(hMin)}%`;
+        document.getElementById('statSoilAvg').innerText  = `${Math.round(sAvg)}%`;
+        document.getElementById('statSoilMax').innerText  = `${Math.round(sMax)}%`;
+        document.getElementById('statSoilMin').innerText  = `${Math.round(sMin)}%`;
+
+        let statusNote = 'Môi trường ổn định, cây sinh trưởng tốt.';
+        if (dryCount > 0 || hotCount > 0) {
+          statusNote = `Ghi nhận ${dryCount} lần đất khô (<${SOIL_LOW}%) và ${hotCount} lần nhiệt độ cao (>${TEMP_HIGH}°C).`;
+        }
+        document.getElementById('summaryText').innerText =
+          `Trong ${days} ngày qua, nhiệt độ trung bình đạt ${tAvg.toFixed(1)}°C (${tMin.toFixed(1)}°C – ${tMax.toFixed(1)}°C), độ ẩm không khí ${Math.round(hAvg)}% và độ ẩm đất ${Math.round(sAvg)}%. ${statusNote}`;
+
+        let labels = [], tSeries = [], hSeries = [], sSeries = [];
+        if (days === 1) {
+          labels  = records.map(r => r.timeKey);
+          tSeries = records.map(r => Number(r.t.toFixed(1)));
+          hSeries = records.map(r => Math.round(r.h));
+          sSeries = records.map(r => Math.round(r.s));
+          document.getElementById('historyChartSub').innerText = 'Chi tiết theo giờ';
+        } else {
+          Object.keys(byDay).sort().forEach(d => {
+            const arr = byDay[d];
+            labels.push(d.slice(5));
+            tSeries.push(Number(avg(arr.map(x => x.t)).toFixed(1)));
+            hSeries.push(Math.round(avg(arr.map(x => x.h))));
+            sSeries.push(Math.round(avg(arr.map(x => x.s))));
+          });
+          document.getElementById('historyChartSub').innerText = 'Trung bình mỗi ngày';
+        }
+
+        historyChart.data.labels = labels;
+        historyChart.data.datasets[0].data = tSeries;
+        historyChart.data.datasets[1].data = hSeries;
+        historyChart.data.datasets[2].data = sSeries;
+        historyChart.update();
+      } catch (err) {
+        document.getElementById('summaryCount').innerText = 'Lỗi tải';
+        document.getElementById('summaryText').innerText = 'Không thể tải dữ liệu lịch sử từ Firebase lúc này.';
+      }
     }
 
     function toggleAlertPanel() {
@@ -1648,22 +1404,22 @@
 
     function updateAlerts(soil, temp, water) {
       const panel = document.getElementById('alertPanel');
-      const countEl = document.getElementById('alertCount');
-      const summaryEl = document.getElementById('alertSummary');
-      const listEl = document.getElementById('alertList');
       const alerts = [];
 
-      if (water <= WATER_LOW) {
-        alerts.push({ level: 'danger', short: 'Cạn nước', pin: 'D15', text: `Bình sắp cạn (${water}%) — Cần châm nước` });
+      if (latestWeather.extreme) {
+        alerts.push({
+          level: 'danger',
+          short: 'Thời tiết cực đoan',
+          pin: 'D19',
+          text: isShade
+            ? `Đà Nẵng: ${latestWeather.reason} — Đã đóng mái che bảo vệ`
+            : `Đà Nẵng: ${latestWeather.reason} — Cần đóng mái che ngay`
+        });
       }
-      if (temp > TEMP_HIGH) {
-        alerts.push({ level: 'danger', short: 'Quá nóng', pin: 'D2', text: `Nhiệt độ cao (${temp.toFixed(1)}°C) — Cần che nắng` });
-      } else if (temp > 0 && temp < TEMP_LOW) {
-        alerts.push({ level: 'cold', short: 'Quá lạnh', pin: 'D2', text: `Nhiệt độ thấp (${temp.toFixed(1)}°C) — Lưu ý giữ ấm` });
-      }
-      if (soil < SOIL_LOW) {
-        alerts.push({ level: 'warn', short: 'Đất khô', pin: 'D16', text: `Độ ẩm đất thấp (${soil}%) — Cần tưới nước` });
-      }
+      if (water <= WATER_LOW) alerts.push({ level: 'danger', short: 'Cạn nước', pin: 'D15', text: `Bình sắp cạn (${water}%) — Cần châm nước` });
+      if (temp > TEMP_HIGH)   alerts.push({ level: 'danger', short: 'Quá nóng', pin: 'D2',  text: `Nhiệt độ tại chậu cao (${temp.toFixed(1)}°C) — Cần đóng mái che` });
+      else if (temp > 0 && temp < TEMP_LOW) alerts.push({ level: 'cold', short: 'Quá lạnh', pin: 'D2', text: `Nhiệt độ thấp (${temp.toFixed(1)}°C) — Lưu ý giữ ấm` });
+      if (soil < SOIL_LOW)    alerts.push({ level: 'warn',   short: 'Đất khô',  pin: 'D16', text: `Độ ẩm đất thấp (${soil}%) — Cần tưới nước` });
 
       panel.classList.remove('level-danger', 'level-warn', 'level-cold');
 
@@ -1671,17 +1427,15 @@
         const hasDanger = alerts.some(a => a.level === 'danger');
         const hasWarn = alerts.some(a => a.level === 'warn');
         panel.classList.add(hasDanger ? 'level-danger' : (hasWarn ? 'level-warn' : 'level-cold'));
-
-        countEl.innerText = alerts.length;
-        summaryEl.innerText = alerts.map(a => a.short).join(' • ');
-        listEl.innerHTML = alerts
+        document.getElementById('alertCount').innerText = alerts.length;
+        document.getElementById('alertSummary').innerText = alerts.map(a => a.short).join(' • ');
+        document.getElementById('alertList').innerHTML = alerts
           .map(a => `<li class="alert-row"><span class="alert-row-left"><span class="alert-dot ${a.level}"></span><span>${a.text}</span></span><span class="alert-pin">${a.pin}</span></li>`)
           .join('');
-
         panel.classList.add('show');
         panel.classList.toggle('collapsed', alertCollapsed);
       } else {
-        listEl.innerHTML = '';
+        document.getElementById('alertList').innerHTML = '';
         panel.classList.remove('show');
       }
     }
@@ -1701,9 +1455,7 @@
         badgeText.innerText = 'Trực tuyến';
         document.getElementById('lastUpdate').innerText = 'Cập nhật: ' + new Date().toLocaleTimeString('vi-VN');
 
-        if (wasOffline || historyItems.length === 0) {
-          addHistory('Đã đồng bộ dữ liệu với thiết bị', 'blue');
-        }
+        if (wasOffline || historyItems.length === 0) addHistory('Đã đồng bộ dữ liệu với thiết bị', 'blue');
         if (!data) return;
 
         if (data.sensors) {
@@ -1711,6 +1463,7 @@
           const temp = Number(data.sensors.temp) || 0;
           const humidity = Math.round(Number(data.sensors.humidity) || 0);
           const water = Number(data.sensors.water) || 0;
+          latestSensors = { soil, temp, water };
 
           document.querySelectorAll('.card-value.is-loading').forEach(el => el.classList.remove('is-loading'));
 
@@ -1719,36 +1472,18 @@
           const soilIcon = document.getElementById('soilIcon');
           document.getElementById('soil').innerText = soil + '%';
           soilBar.style.width = Math.min(100, Math.max(0, soil)) + '%';
-
-          if (soil < SOIL_LOW) {
-            soilCard.classList.add('is-warn');
-            soilBar.className = 'progress-bar bg-warn';
-            soilIcon.className = 'icon-box ic-warn';
-          } else {
-            soilCard.classList.remove('is-warn');
-            soilBar.className = 'progress-bar bg-soil';
-            soilIcon.className = 'icon-box ic-soil';
-          }
+          if (soil < SOIL_LOW) { soilCard.classList.add('is-warn'); soilBar.className = 'progress-bar bg-warn'; soilIcon.className = 'icon-box ic-warn'; }
+          else { soilCard.classList.remove('is-warn'); soilBar.className = 'progress-bar bg-soil'; soilIcon.className = 'icon-box ic-soil'; }
 
           const tempCard = document.getElementById('tempCard');
           const tempBar = document.getElementById('tempBar');
           const tempIcon = document.getElementById('tempIcon');
           document.getElementById('temp').innerText = temp.toFixed(1) + '°C';
           tempBar.style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + '%';
-
           tempCard.classList.remove('is-hot', 'is-cold');
-          if (temp > TEMP_HIGH) {
-            tempCard.classList.add('is-hot');
-            tempBar.className = 'progress-bar bg-warn';
-            tempIcon.className = 'icon-box ic-warn';
-          } else if (temp > 0 && temp < TEMP_LOW) {
-            tempCard.classList.add('is-cold');
-            tempBar.className = 'progress-bar bg-cold';
-            tempIcon.className = 'icon-box ic-cold';
-          } else {
-            tempBar.className = 'progress-bar bg-temp';
-            tempIcon.className = 'icon-box ic-temp';
-          }
+          if (temp > TEMP_HIGH) { tempCard.classList.add('is-hot'); tempBar.className = 'progress-bar bg-warn'; tempIcon.className = 'icon-box ic-warn'; }
+          else if (temp > 0 && temp < TEMP_LOW) { tempCard.classList.add('is-cold'); tempBar.className = 'progress-bar bg-cold'; tempIcon.className = 'icon-box ic-cold'; }
+          else { tempBar.className = 'progress-bar bg-temp'; tempIcon.className = 'icon-box ic-temp'; }
 
           document.getElementById('humidity').innerText = humidity + '%';
           document.getElementById('humidityBar').style.width = Math.min(100, Math.max(0, humidity)) + '%';
@@ -1758,39 +1493,33 @@
           const waterBar = document.getElementById('waterBar');
           const waterNote = document.getElementById('waterNote');
           const waterIcon = document.getElementById('waterIcon');
-
           waterBar.style.width = Math.min(100, Math.max(0, water)) + '%';
+          if (water <= WATER_LOW) { waterCard.classList.add('is-warn'); waterBar.className = 'progress-bar bg-warn'; waterNote.className = 'water-tag warn'; waterNote.innerText = 'Sắp cạn'; waterIcon.className = 'icon-box ic-warn'; }
+          else { waterCard.classList.remove('is-warn'); waterBar.className = 'progress-bar bg-water'; waterNote.className = 'water-tag'; waterNote.innerText = 'Đủ nước'; waterIcon.className = 'icon-box ic-water'; }
 
-          if (water <= WATER_LOW) {
-            waterCard.classList.add('is-warn');
-            waterBar.className = 'progress-bar bg-warn';
-            waterNote.className = 'water-tag warn';
-            waterNote.innerText = 'Sắp cạn';
-            waterIcon.className = 'icon-box ic-warn';
-          } else {
-            waterCard.classList.remove('is-warn');
-            waterBar.className = 'progress-bar bg-water';
-            waterNote.className = 'water-tag';
-            waterNote.innerText = 'Đủ nước';
-            waterIcon.className = 'icon-box ic-water';
-          }
-
-          updateAlerts(soil, temp, water);
           pushChartPoint(water, soil, temp);
 
           if (Date.now() - lastClickTime > 2500) {
             isPump = Boolean(data.sensors.pump);
+            if (data.sensors.shade !== undefined) isShade = Boolean(data.sensors.shade);
+            if (data.sensors.servoTest !== undefined) isServoTest = Boolean(data.sensors.servoTest);
           }
         }
 
-        if (Date.now() - lastClickTime > 2500 && data.control && data.control.auto !== undefined) {
-          isAuto = Boolean(data.control.auto);
+        if (Date.now() - lastClickTime > 2500 && data.control) {
+          if (data.control.auto !== undefined) isAuto = Boolean(data.control.auto);
+          if (data.control.servoTest !== undefined) isServoTest = Boolean(data.control.servoTest);
         }
+
         renderControls();
-      } catch (err) {
-        if (!badge.classList.contains('offline')) {
-          addHistory('Mất kết nối tới máy chủ Firebase', 'red');
+
+        if (data.weather) {
+          updateWeatherUI(data.weather);
+        } else {
+          updateAlerts(latestSensors.soil, latestSensors.temp, latestSensors.water);
         }
+      } catch (err) {
+        if (!badge.classList.contains('offline')) addHistory('Mất kết nối tới máy chủ Firebase', 'red');
         badge.classList.remove('online');
         badge.classList.add('offline');
         badgeText.innerText = 'Mất kết nối';
@@ -1798,27 +1527,37 @@
     }
 
     function renderControls() {
-      const btnAuto = document.getElementById('btnAuto');
-      const autoSub = document.getElementById('autoSub');
-      btnAuto.className = isAuto ? 'toggle on-auto' : 'toggle';
-      autoSub.innerText = isAuto ? 'Tự bật bơm khi đất khô dưới 40%' : 'Đang chuyển sang bật/tắt thủ công';
+      document.getElementById('btnAuto').className = isAuto ? 'toggle on-auto' : 'toggle';
+      document.getElementById('autoSub').innerText = isAuto
+        ? 'Tự tưới & đóng mái che khi mưa lớn / nóng >35°C'
+        : 'Đang chuyển sang điều khiển thủ công';
 
-      const btnPump = document.getElementById('btnPump');
-      const pumpSub = document.getElementById('pumpSub');
-      const pumpRow = document.getElementById('pumpRow');
-      btnPump.className = isPump ? 'toggle on-pump' : 'toggle';
-      pumpSub.innerText = isPump ? 'Máy bơm đang tưới nước' : 'Máy bơm đang tắt';
-      pumpRow.classList.toggle('pump-running', isPump);
+      document.getElementById('btnPump').className = isPump ? 'toggle on-pump' : 'toggle';
+      document.getElementById('pumpSub').innerText = isPump ? 'Máy bơm đang tưới nước' : 'Máy bơm đang tắt';
+      document.getElementById('pumpRow').classList.toggle('pump-running', isPump);
+
+      document.getElementById('btnShade').className = isShade ? 'toggle on-shade' : 'toggle';
+      document.getElementById('shadeSub').innerText = isShade
+        ? 'Mái che đang đóng bảo vệ (90°)'
+        : 'Mái che đang mở đón nắng (0°)';
+      document.getElementById('shadeRow').classList.toggle('shade-active', isShade);
+
+      document.getElementById('btnServoTest').className = isServoTest ? 'toggle on-test' : 'toggle';
+      document.getElementById('servoTestSub').innerText = isServoTest
+        ? 'Đang quay qua lại liên tục (15° ↔ 165°)...'
+        : 'Quay qua quay lại (15° ↔ 165°) để test';
+      document.getElementById('servoTestRow').classList.toggle('test-running', isServoTest);
     }
 
     async function toggleAuto() {
       lastClickTime = Date.now();
       isAuto = !isAuto;
+      if (isAuto) isServoTest = false;
       renderControls();
-      addHistory(isAuto ? 'Đã bật chế độ tưới tự động' : 'Đã tắt chế độ tự động', isAuto ? 'blue' : 'orange');
+      addHistory(isAuto ? 'Đã bật chế độ tự động' : 'Đã tắt chế độ tự động', isAuto ? 'blue' : 'orange');
       await fetch(`${DB_URL}/plant/control.json`, {
         method: 'PATCH',
-        body: JSON.stringify({ auto: isAuto })
+        body: JSON.stringify({ auto: isAuto, servoTest: isServoTest })
       });
     }
 
@@ -1834,32 +1573,49 @@
       });
     }
 
-    // Hiệu ứng Liquid Glass khi rê chuột trên máy tính
+    async function toggleShade() {
+      lastClickTime = Date.now();
+      isAuto = false;
+      isServoTest = false;
+      isShade = !isShade;
+      renderControls();
+      updateWeatherUI(latestWeather);
+      addHistory(isShade ? 'Đóng mái che bảo vệ (90°)' : 'Mở mái che đón nắng (0°)', 'orange');
+      await fetch(`${DB_URL}/plant/control.json`, {
+        method: 'PATCH',
+        body: JSON.stringify({ auto: false, shade: isShade, servoTest: false })
+      });
+    }
+
+    async function toggleServoTest() {
+      lastClickTime = Date.now();
+      isServoTest = !isServoTest;
+      renderControls();
+      addHistory(isServoTest ? 'Bật thử nghiệm quay Servo D19' : 'Dừng thử nghiệm Servo D19', isServoTest ? 'purple' : 'orange');
+      await fetch(`${DB_URL}/plant/control.json`, {
+        method: 'PATCH',
+        body: JSON.stringify({ servoTest: isServoTest })
+      });
+    }
+
+    /* ================= HIỆU ỨNG LIQUID GLASS TRÊN PC ================= */
     function initLiquidGlass() {
-      const cards = document.querySelectorAll('.liquid-glass');
-
-      cards.forEach(card => {
+      document.querySelectorAll('.liquid-glass').forEach(card => {
         const isChart = card.classList.contains('chart-card');
-
         card.addEventListener('pointermove', (e) => {
           if (e.pointerType !== 'mouse') return;
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
-
           card.classList.add('is-hover');
           card.style.setProperty('--mx', `${x.toFixed(1)}px`);
           card.style.setProperty('--my', `${y.toFixed(1)}px`);
           card.style.setProperty('--glow-opacity', '1');
-
           if (!isChart) {
-            const px = x / rect.width;
-            const py = y / rect.height;
-            card.style.setProperty('--rx', `${((0.5 - py) * 5.5).toFixed(2)}deg`);
-            card.style.setProperty('--ry', `${((px - 0.5) * 5.5).toFixed(2)}deg`);
+            card.style.setProperty('--rx', `${((0.5 - y / rect.height) * 5.5).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${((x / rect.width - 0.5) * 5.5).toFixed(2)}deg`);
           }
         });
-
         card.addEventListener('pointerleave', (e) => {
           if (e.pointerType !== 'mouse') return;
           card.classList.remove('is-hover');
@@ -1868,12 +1624,29 @@
           card.style.setProperty('--glow-opacity', '0');
         });
       });
+
+      const dock = document.getElementById('glassDock');
+      dock.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const rect = dock.getBoundingClientRect();
+        dock.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        dock.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      });
     }
 
     initLiquidGlass();
     initCharts();
+    fetchDirectDaNangWeather();
     fetchData();
     setInterval(fetchData, 2000);
+    setInterval(fetchDirectDaNangWeather, 10 * 60 * 1000);
+
+    window.addEventListener('load', () => updateDockIndicator());
+    window.addEventListener('resize', () => updateDockIndicator());
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateDockIndicator());
+    }
+    requestAnimationFrame(() => updateDockIndicator());
   </script>
 </body>
 </html>
