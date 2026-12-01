@@ -79,17 +79,21 @@
     .status-badge {
       position: relative; display: inline-flex; align-items: center; gap: 7px;
       font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
-      background: linear-gradient(135deg, rgba(16, 40, 32, 0.88), rgba(10, 15, 18, 0.9));
+      background: linear-gradient(135deg, rgba(28, 36, 46, 0.88), rgba(10, 15, 18, 0.92));
       backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(52, 211, 153, 0.42); color: var(--green);
+      border: 1px solid rgba(148, 163, 184, 0.4); color: #cbd5e1;
       white-space: nowrap; flex-shrink: 0;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
     .status-badge:hover { transform: translateY(-1px); }
+    .status-badge.online {
+      background: linear-gradient(135deg, rgba(16, 40, 32, 0.88), rgba(10, 15, 18, 0.9));
+      border-color: rgba(52, 211, 153, 0.45); color: var(--green);
+    }
     .status-badge.offline {
       background: linear-gradient(135deg, rgba(58, 16, 26, 0.9), rgba(18, 10, 14, 0.92));
-      border-color: rgba(251, 113, 133, 0.48); color: var(--red);
+      border-color: rgba(251, 113, 133, 0.5); color: var(--red);
     }
     .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
     .status-badge.online .status-dot::after {
@@ -641,7 +645,7 @@
         </div>
         <div id="connStatus" class="status-badge">
           <span class="status-dot"></span>
-          <span id="connText">Đang kết nối</span>
+          <span id="connText">Đang kiểm tra</span>
         </div>
       </div>
 
@@ -800,7 +804,7 @@
                     <span>Mái che bảo vệ (Servo D19)</span>
                     <span class="live-dot orange"></span>
                   </div>
-                  <div class="ctrl-sub" id="shadeSub">Mái che đang mở đón nắng (0°)</div>
+                  <div class="ctrl-sub" id="shadeSub">Mái che đang mở đón nắng (15°)</div>
                 </div>
                 <button id="btnShade" class="toggle" type="button" aria-label="Đóng mở mái che"></button>
               </div>
@@ -811,7 +815,7 @@
                     <span>Thử nghiệm Servo (D19)</span>
                     <span class="live-dot purple"></span>
                   </div>
-                  <div class="ctrl-sub" id="servoTestSub">Quay qua quay lại (15° ↔ 165°) để test</div>
+                  <div class="ctrl-sub" id="servoTestSub">Quay qua quay lại (30° ↔ 150°) để test</div>
                 </div>
                 <button id="btnServoTest" class="toggle" type="button" aria-label="Bật tắt thử nghiệm Servo"></button>
               </div>
@@ -852,7 +856,7 @@
             <div class="card history-card liquid-glass">
               <ul class="history-list" id="historyList">
                 <li>
-                  <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang tải dữ liệu từ ESP32...</span></span>
+                  <span class="history-msg"><span class="log-dot log-blue"></span><span>Đang kiểm tra kết nối tới ESP32...</span></span>
                   <span class="history-time">--:--</span>
                 </li>
               </ul>
@@ -972,10 +976,12 @@
       "&current=temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m" +
       "&timezone=Asia%2FHo_Chi_Minh";
 
-    const TEMP_LOW  = 18.0;
-    const TEMP_HIGH = 35.0;
-    const WATER_LOW = 15;
-    const SOIL_LOW  = 40;
+    const TEMP_LOW        = 18.0;
+    const TEMP_HIGH       = 35.0;
+    const WATER_LOW       = 15;
+    const SOIL_LOW        = 40;
+    const OFFLINE_TIMEOUT = 10000; // Quá 10 giây không thấy nhịp tim mới từ ESP32 -> Ngoại tuyến
+    const CLICK_HOLD_MS   = 4000;  // Giữ trạng thái công tắc 4 giây chờ ESP32 đồng bộ xong
 
     let isAuto = true;
     let isPump = false;
@@ -985,6 +991,13 @@
     let historyItems = [];
     let alertCollapsed = false;
     let currentStatsDays = 1;
+
+    // Biến theo dõi trạng thái Trực tuyến / Ngoại tuyến thực tế của ESP32
+    let deviceOnline = null;
+    let lastHb = null;
+    let lastSeenVal = null;
+    let lastAliveAt = 0;
+    let firstFetchDone = false;
 
     // Trạng thái thời tiết Đà Nẵng
     let latestWeather = { temp: null, humidity: null, rain: 0, wind: 0, code: 0, extreme: false, reason: 'Đang tải...' };
@@ -1025,6 +1038,18 @@
       document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       loadFirebaseHistory(days);
+    }
+
+    /* ================= CẬP NHẬT TRẠNG THÁI TRỰC TUYẾN / NGOẠI TUYẾN ================= */
+    function setConnectionBadge(online, text, footerText) {
+      const badge = document.getElementById('connStatus');
+      const badgeText = document.getElementById('connText');
+      badge.classList.toggle('online', online);
+      badge.classList.toggle('offline', !online);
+      badgeText.innerText = text;
+      if (footerText) {
+        document.getElementById('lastUpdate').innerText = footerText;
+      }
     }
 
     /* ================= GIẢI MÃ MÃ THỜI TIẾT WMO ĐÀ NẴNG ================= */
@@ -1085,7 +1110,7 @@
 
         if (isShade) {
           actionText.innerText = isAuto
-            ? `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Hệ thống đã tự động đóng mái che (90°).`
+            ? `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Hệ thống đã tự động đóng mái che (105°).`
             : `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Mái che hiện đang đóng bảo vệ cây.`;
           roofBtn.className = 'btn-close-roof done';
           roofBtn.innerText = 'Đã đóng mái che';
@@ -1127,6 +1152,18 @@
       document.getElementById('weatherToast').classList.remove('show');
     }
 
+    async function patchControl(payloadObj) {
+      try {
+        await fetch(`${DB_URL}/plant/control.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payloadObj)
+        });
+      } catch (e) {
+        addHistory('Gửi lệnh thất bại — kiểm tra mạng', 'red');
+      }
+    }
+
     async function closeRoofNow() {
       lastClickTime = Date.now();
       isAuto = false;
@@ -1135,14 +1172,10 @@
       renderControls();
       updateWeatherUI(latestWeather);
       hideWeatherToast();
-      addHistory('Đã đóng mái che khẩn cấp (90°) do thời tiết cực đoan', 'red');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ auto: false, shade: true, servoTest: false })
-      });
+      addHistory('Đã gửi lệnh đóng mái che khẩn cấp (105°)', 'red');
+      await patchControl({ auto: false, shade: true, servoTest: false });
     }
 
-    // Dự phòng gọi thẳng Open-Meteo trên trình duyệt khi ESP32 chưa kịp cập nhật
     async function fetchDirectDaNangWeather() {
       try {
         const res = await fetch(OPEN_METEO_DN);
@@ -1406,6 +1439,14 @@
       const panel = document.getElementById('alertPanel');
       const alerts = [];
 
+      if (deviceOnline === false) {
+        alerts.push({
+          level: 'danger',
+          short: 'ESP32 ngoại tuyến',
+          pin: 'WiFi',
+          text: 'Thiết bị ESP32 đang mất kết nối hoặc tắt nguồn — hiển thị dữ liệu cũ'
+        });
+      }
       if (latestWeather.extreme) {
         alerts.push({
           level: 'danger',
@@ -1441,74 +1482,119 @@
     }
 
     async function fetchData() {
-      const badge = document.getElementById('connStatus');
-      const badgeText = document.getElementById('connText');
-
       try {
-        const res = await fetch(`${DB_URL}/plant.json`);
+        const res = await fetch(`${DB_URL}/plant.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
-        const wasOffline = badge.classList.contains('offline');
-        badge.classList.remove('offline');
-        badge.classList.add('online');
-        badgeText.innerText = 'Trực tuyến';
-        document.getElementById('lastUpdate').innerText = 'Cập nhật: ' + new Date().toLocaleTimeString('vi-VN');
+        if (!data || !data.sensors) {
+          setConnectionBadge(false, 'Ngoại tuyến', 'Chưa có dữ liệu từ ESP32');
+          return;
+        }
 
-        if (wasOffline || historyItems.length === 0) addHistory('Đã đồng bộ dữ liệu với thiết bị', 'blue');
-        if (!data) return;
+        const sensors = data.sensors;
+        const hb = sensors.hb;
+        const seen = typeof sensors.lastSeen === 'number' ? sensors.lastSeen : null;
+        let hasNewTick = false;
+        let isNowOnline = false;
 
-        if (data.sensors) {
-          const soil = Number(data.sensors.soil) || 0;
-          const temp = Number(data.sensors.temp) || 0;
-          const humidity = Math.round(Number(data.sensors.humidity) || 0);
-          const water = Number(data.sensors.water) || 0;
-          latestSensors = { soil, temp, water };
-
-          document.querySelectorAll('.card-value.is-loading').forEach(el => el.classList.remove('is-loading'));
-
-          const soilCard = document.getElementById('soilCard');
-          const soilBar = document.getElementById('soilBar');
-          const soilIcon = document.getElementById('soilIcon');
-          document.getElementById('soil').innerText = soil + '%';
-          soilBar.style.width = Math.min(100, Math.max(0, soil)) + '%';
-          if (soil < SOIL_LOW) { soilCard.classList.add('is-warn'); soilBar.className = 'progress-bar bg-warn'; soilIcon.className = 'icon-box ic-warn'; }
-          else { soilCard.classList.remove('is-warn'); soilBar.className = 'progress-bar bg-soil'; soilIcon.className = 'icon-box ic-soil'; }
-
-          const tempCard = document.getElementById('tempCard');
-          const tempBar = document.getElementById('tempBar');
-          const tempIcon = document.getElementById('tempIcon');
-          document.getElementById('temp').innerText = temp.toFixed(1) + '°C';
-          tempBar.style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + '%';
-          tempCard.classList.remove('is-hot', 'is-cold');
-          if (temp > TEMP_HIGH) { tempCard.classList.add('is-hot'); tempBar.className = 'progress-bar bg-warn'; tempIcon.className = 'icon-box ic-warn'; }
-          else if (temp > 0 && temp < TEMP_LOW) { tempCard.classList.add('is-cold'); tempBar.className = 'progress-bar bg-cold'; tempIcon.className = 'icon-box ic-cold'; }
-          else { tempBar.className = 'progress-bar bg-temp'; tempIcon.className = 'icon-box ic-temp'; }
-
-          document.getElementById('humidity').innerText = humidity + '%';
-          document.getElementById('humidityBar').style.width = Math.min(100, Math.max(0, humidity)) + '%';
-
-          document.getElementById('water').innerText = water + '%';
-          const waterCard = document.getElementById('waterCard');
-          const waterBar = document.getElementById('waterBar');
-          const waterNote = document.getElementById('waterNote');
-          const waterIcon = document.getElementById('waterIcon');
-          waterBar.style.width = Math.min(100, Math.max(0, water)) + '%';
-          if (water <= WATER_LOW) { waterCard.classList.add('is-warn'); waterBar.className = 'progress-bar bg-warn'; waterNote.className = 'water-tag warn'; waterNote.innerText = 'Sắp cạn'; waterIcon.className = 'icon-box ic-warn'; }
-          else { waterCard.classList.remove('is-warn'); waterBar.className = 'progress-bar bg-water'; waterNote.className = 'water-tag'; waterNote.innerText = 'Đủ nước'; waterIcon.className = 'icon-box ic-water'; }
-
-          pushChartPoint(water, soil, temp);
-
-          if (Date.now() - lastClickTime > 2500) {
-            isPump = Boolean(data.sensors.pump);
-            if (data.sensors.shade !== undefined) isShade = Boolean(data.sensors.shade);
-            if (data.sensors.servoTest !== undefined) isServoTest = Boolean(data.sensors.servoTest);
+        // Xác định chính xác ESP32 có đang hoạt động thật hay không dựa trên nhịp tim (hb) & lastSeen
+        if (!firstFetchDone) {
+          firstFetchDone = true;
+          lastHb = hb;
+          lastSeenVal = seen;
+          if (seen !== null) {
+            const ageMs = Date.now() - seen;
+            if (ageMs <= 15000 && ageMs >= -60000) {
+              lastAliveAt = Date.now();
+              isNowOnline = true;
+              hasNewTick = true;
+            }
+          }
+        } else {
+          if ((hb !== undefined && hb !== lastHb) || (seen !== null && seen !== lastSeenVal)) {
+            lastHb = hb;
+            lastSeenVal = seen;
+            lastAliveAt = Date.now();
+            isNowOnline = true;
+            hasNewTick = true;
+          } else {
+            isNowOnline = (lastAliveAt > 0 && (Date.now() - lastAliveAt) <= OFFLINE_TIMEOUT);
           }
         }
 
-        if (Date.now() - lastClickTime > 2500 && data.control) {
-          if (data.control.auto !== undefined) isAuto = Boolean(data.control.auto);
-          if (data.control.servoTest !== undefined) isServoTest = Boolean(data.control.servoTest);
+        if (isNowOnline) {
+          setConnectionBadge(true, 'Trực tuyến', 'Cập nhật: ' + new Date().toLocaleTimeString('vi-VN'));
+          if (deviceOnline !== true) addHistory('ESP32 đang trực tuyến', 'green');
+        } else {
+          const lastSeenText = seen
+            ? 'Ngoại tuyến • Lần cuối: ' + new Date(seen).toLocaleTimeString('vi-VN')
+            : 'Thiết bị ESP32 ngoại tuyến';
+          setConnectionBadge(false, 'Ngoại tuyến', lastSeenText);
+          if (deviceOnline !== false) addHistory('ESP32 đã ngắt kết nối (Ngoại tuyến)', 'red');
+        }
+        deviceOnline = isNowOnline;
+
+        const soil = Number(sensors.soil) || 0;
+        const temp = Number(sensors.temp) || 0;
+        const humidity = Math.round(Number(sensors.humidity) || 0);
+        const water = Number(sensors.water) || 0;
+        latestSensors = { soil, temp, water };
+
+        document.querySelectorAll('.card-value.is-loading').forEach(el => el.classList.remove('is-loading'));
+
+        const soilCard = document.getElementById('soilCard');
+        const soilBar = document.getElementById('soilBar');
+        const soilIcon = document.getElementById('soilIcon');
+        document.getElementById('soil').innerText = soil + '%';
+        soilBar.style.width = Math.min(100, Math.max(0, soil)) + '%';
+        if (soil < SOIL_LOW) { soilCard.classList.add('is-warn'); soilBar.className = 'progress-bar bg-warn'; soilIcon.className = 'icon-box ic-warn'; }
+        else { soilCard.classList.remove('is-warn'); soilBar.className = 'progress-bar bg-soil'; soilIcon.className = 'icon-box ic-soil'; }
+
+        const tempCard = document.getElementById('tempCard');
+        const tempBar = document.getElementById('tempBar');
+        const tempIcon = document.getElementById('tempIcon');
+        document.getElementById('temp').innerText = temp.toFixed(1) + '°C';
+        tempBar.style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + '%';
+        tempCard.classList.remove('is-hot', 'is-cold');
+        if (temp > TEMP_HIGH) { tempCard.classList.add('is-hot'); tempBar.className = 'progress-bar bg-warn'; tempIcon.className = 'icon-box ic-warn'; }
+        else if (temp > 0 && temp < TEMP_LOW) { tempCard.classList.add('is-cold'); tempBar.className = 'progress-bar bg-cold'; tempIcon.className = 'icon-box ic-cold'; }
+        else { tempBar.className = 'progress-bar bg-temp'; tempIcon.className = 'icon-box ic-temp'; }
+
+        document.getElementById('humidity').innerText = humidity + '%';
+        document.getElementById('humidityBar').style.width = Math.min(100, Math.max(0, humidity)) + '%';
+
+        document.getElementById('water').innerText = water + '%';
+        const waterCard = document.getElementById('waterCard');
+        const waterBar = document.getElementById('waterBar');
+        const waterNote = document.getElementById('waterNote');
+        const waterIcon = document.getElementById('waterIcon');
+        waterBar.style.width = Math.min(100, Math.max(0, water)) + '%';
+        if (water <= WATER_LOW) { waterCard.classList.add('is-warn'); waterBar.className = 'progress-bar bg-warn'; waterNote.className = 'water-tag warn'; waterNote.innerText = 'Sắp cạn'; waterIcon.className = 'icon-box ic-warn'; }
+        else { waterCard.classList.remove('is-warn'); waterBar.className = 'progress-bar bg-water'; waterNote.className = 'water-tag'; waterNote.innerText = 'Đủ nước'; waterIcon.className = 'icon-box ic-water'; }
+
+        // Chỉ cập nhật thêm điểm biểu đồ khi ESP32 đang trực tuyến có dữ liệu mới
+        if (hasNewTick || chartStore.labels.length === 0) {
+          pushChartPoint(water, soil, temp);
+        } else {
+          document.getElementById('chartWaterVal').innerText = water + '%';
+          document.getElementById('chartSoilVal').innerText  = soil + '%';
+          document.getElementById('chartTempVal').innerText  = temp.toFixed(1) + '°C';
+        }
+
+        if (Date.now() - lastClickTime > CLICK_HOLD_MS) {
+          if (data.control && data.control.auto !== undefined) {
+            isAuto = Boolean(data.control.auto);
+          }
+          if (isNowOnline) {
+            isPump = Boolean(sensors.pump);
+            if (sensors.shade !== undefined) isShade = Boolean(sensors.shade);
+            if (sensors.servoTest !== undefined) isServoTest = Boolean(sensors.servoTest);
+          } else if (data.control) {
+            if (data.control.pump !== undefined) isPump = Boolean(data.control.pump);
+            if (data.control.shade !== undefined) isShade = Boolean(data.control.shade);
+            if (data.control.servoTest !== undefined) isServoTest = Boolean(data.control.servoTest);
+          }
         }
 
         renderControls();
@@ -1519,10 +1605,10 @@
           updateAlerts(latestSensors.soil, latestSensors.temp, latestSensors.water);
         }
       } catch (err) {
-        if (!badge.classList.contains('offline')) addHistory('Mất kết nối tới máy chủ Firebase', 'red');
-        badge.classList.remove('online');
-        badge.classList.add('offline');
-        badgeText.innerText = 'Mất kết nối';
+        if (deviceOnline !== false) addHistory('Mất kết nối mạng tới máy chủ Firebase', 'red');
+        deviceOnline = false;
+        setConnectionBadge(false, 'Mất mạng', 'Không thể kết nối Firebase');
+        updateAlerts(latestSensors.soil, latestSensors.temp, latestSensors.water);
       }
     }
 
@@ -1538,14 +1624,14 @@
 
       document.getElementById('btnShade').className = isShade ? 'toggle on-shade' : 'toggle';
       document.getElementById('shadeSub').innerText = isShade
-        ? 'Mái che đang đóng bảo vệ (90°)'
-        : 'Mái che đang mở đón nắng (0°)';
+        ? 'Mái che đang đóng bảo vệ (105°)'
+        : 'Mái che đang mở đón nắng (15°)';
       document.getElementById('shadeRow').classList.toggle('shade-active', isShade);
 
       document.getElementById('btnServoTest').className = isServoTest ? 'toggle on-test' : 'toggle';
       document.getElementById('servoTestSub').innerText = isServoTest
-        ? 'Đang quay qua lại liên tục (15° ↔ 165°)...'
-        : 'Quay qua quay lại (15° ↔ 165°) để test';
+        ? 'Đang quay qua lại liên tục (30° ↔ 150°)...'
+        : 'Quay qua quay lại (30° ↔ 150°) để test';
       document.getElementById('servoTestRow').classList.toggle('test-running', isServoTest);
     }
 
@@ -1555,10 +1641,7 @@
       if (isAuto) isServoTest = false;
       renderControls();
       addHistory(isAuto ? 'Đã bật chế độ tự động' : 'Đã tắt chế độ tự động', isAuto ? 'blue' : 'orange');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ auto: isAuto, servoTest: isServoTest })
-      });
+      await patchControl({ auto: isAuto, servoTest: isServoTest });
     }
 
     async function togglePump() {
@@ -1566,11 +1649,9 @@
       isAuto = false;
       isPump = !isPump;
       renderControls();
-      addHistory(isPump ? 'Bật máy bơm thủ công' : 'Tắt máy bơm thủ công', isPump ? 'green' : 'orange');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ auto: false, pump: isPump })
-      });
+      const suffix = deviceOnline === false ? ' (ESP32 đang ngoại tuyến)' : '';
+      addHistory((isPump ? 'Bật máy bơm thủ công' : 'Tắt máy bơm thủ công') + suffix, isPump ? 'green' : 'orange');
+      await patchControl({ auto: false, pump: isPump });
     }
 
     async function toggleShade() {
@@ -1580,11 +1661,8 @@
       isShade = !isShade;
       renderControls();
       updateWeatherUI(latestWeather);
-      addHistory(isShade ? 'Đóng mái che bảo vệ (90°)' : 'Mở mái che đón nắng (0°)', 'orange');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ auto: false, shade: isShade, servoTest: false })
-      });
+      addHistory(isShade ? 'Đóng mái che bảo vệ (105°)' : 'Mở mái che đón nắng (15°)', 'orange');
+      await patchControl({ auto: false, shade: isShade, servoTest: false });
     }
 
     async function toggleServoTest() {
@@ -1592,10 +1670,7 @@
       isServoTest = !isServoTest;
       renderControls();
       addHistory(isServoTest ? 'Bật thử nghiệm quay Servo D19' : 'Dừng thử nghiệm Servo D19', isServoTest ? 'purple' : 'orange');
-      await fetch(`${DB_URL}/plant/control.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ servoTest: isServoTest })
-      });
+      await patchControl({ servoTest: isServoTest });
     }
 
     /* ================= HIỆU ỨNG LIQUID GLASS TRÊN PC ================= */
