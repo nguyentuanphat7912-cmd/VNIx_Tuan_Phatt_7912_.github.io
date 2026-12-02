@@ -111,6 +111,41 @@
       100% { transform: scale(1) translateY(-1px); }
     }
 
+    /* ================= ANIMATION ICON THỜI TIẾT ================= */
+    @keyframes wxSunSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes wxCloudFloat {
+      0%, 100% { transform: translateX(0px); }
+      50%      { transform: translateX(1.8px); }
+    }
+    @keyframes wxRainDrop {
+      0%   { transform: translateY(-2px); opacity: 0; }
+      35%  { opacity: 1; }
+      100% { transform: translateY(4.5px); opacity: 0; }
+    }
+    @keyframes wxBoltFlash {
+      0%, 55%, 100% { opacity: 1; }
+      65%           { opacity: 0.2; }
+      75%           { opacity: 1; }
+      84%           { opacity: 0.25; }
+    }
+    @keyframes wxFogSlide {
+      0%, 100% { transform: translateX(-1.2px); opacity: 0.55; }
+      50%      { transform: translateX(1.2px); opacity: 1; }
+    }
+
+    .wx-sun-rays { transform-origin: 12px 12px; animation: wxSunSpin 14s linear infinite; }
+    .wx-sun-mini { transform-origin: 15.5px 8px; animation: wxSunSpin 16s linear infinite; }
+    .wx-cloud    { animation: wxCloudFloat 3.6s ease-in-out infinite; }
+    .wx-drop-1   { animation: wxRainDrop 1.05s ease-in infinite; }
+    .wx-drop-2   { animation: wxRainDrop 1.05s ease-in 0.35s infinite; }
+    .wx-drop-3   { animation: wxRainDrop 1.05s ease-in 0.7s infinite; }
+    .wx-bolt     { animation: wxBoltFlash 1.8s ease-in-out infinite; }
+    .wx-fog-1    { animation: wxFogSlide 2.6s ease-in-out infinite; }
+    .wx-fog-2    { animation: wxFogSlide 2.6s ease-in-out 0.9s infinite; }
+
     .section-title {
       display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 600; color: #e2e8f0;
       background: linear-gradient(135deg, rgba(28, 36, 46, 0.72), rgba(12, 16, 22, 0.78));
@@ -175,6 +210,7 @@
       width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.1));
       border: 1px solid rgba(56, 189, 248, 0.36); color: #7dd3fc;
+      overflow: hidden;
     }
     .weather-card.is-extreme .weather-icon-wrap {
       background: linear-gradient(135deg, rgba(251, 113, 133, 0.32), rgba(225, 29, 72, 0.14));
@@ -424,7 +460,7 @@
     .footer-top { display: flex; justify-content: space-between; align-items: center; }
     .footer-note { text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.42); letter-spacing: 0.4px; }
 
-    /* ================= THANH ĐIỀU HƯỚNG LIQUID GLASS + HIỆU ỨNG TRƯỢT ĐỘNG ================= */
+    /* ================= THANH ĐIỀU HƯỚNG LIQUID GLASS (TRONG SUỐT & CÂN ĐỀU 3 NÚT) ================= */
     .glass-dock-wrap {
       position: fixed;
       left: 50%;
@@ -432,7 +468,7 @@
       transform: translateX(-50%);
       z-index: 60;
       width: calc(100% - 26px);
-      max-width: 416px;
+      max-width: 400px;
       pointer-events: none;
     }
 
@@ -441,24 +477,24 @@
       pointer-events: auto;
       position: relative;
       display: grid;
-      grid-template-columns: 1.28fr 0.86fr 0.86fr;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
       padding: 6px;
       border-radius: 30px;
       background: linear-gradient(
         160deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(26, 34, 42, 0.55) 45%,
-        rgba(10, 14, 18, 0.72) 100%
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(22, 30, 38, 0.22) 48%,
+        rgba(8, 12, 16, 0.34) 100%
       );
-      backdrop-filter: blur(26px) saturate(210%);
-      -webkit-backdrop-filter: blur(26px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(22px) saturate(195%);
+      -webkit-backdrop-filter: blur(22px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.62),
-        0 4px 12px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 1.5px rgba(255, 255, 255, 0.1);
+        0 16px 36px rgba(0, 0, 0, 0.4),
+        0 4px 10px rgba(0, 0, 0, 0.22),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
@@ -466,8 +502,8 @@
       content: '';
       position: absolute; inset: 0; border-radius: inherit;
       background:
-        radial-gradient(160px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 72%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 100%);
+        radial-gradient(160px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.01) 45%, transparent 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -481,15 +517,15 @@
       border-radius: 24px;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.26) 0%,
-        rgba(255, 255, 255, 0.1) 55%,
-        rgba(52, 211, 153, 0.2) 100%
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.07) 55%,
+        rgba(52, 211, 153, 0.16) 100%
       );
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.28),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-        inset 0 -1px 2px rgba(52, 211, 153, 0.25);
+        0 4px 16px rgba(0, 0, 0, 0.18),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 2px rgba(52, 211, 153, 0.2);
       transition:
         transform 0.42s cubic-bezier(0.34, 1.32, 0.64, 1),
         width 0.38s cubic-bezier(0.34, 1.32, 0.64, 1);
@@ -510,7 +546,8 @@
       border-radius: 24px;
       border: none;
       background: transparent;
-      color: rgba(226, 232, 240, 0.68);
+      color: rgba(241, 245, 249, 0.78);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
       text-decoration: none;
       font-family: inherit;
       font-size: 11px;
@@ -532,7 +569,7 @@
     .dock-item.active svg {
       color: #6ee7b7;
       animation: dockIconPop 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
-      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.6));
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.65));
     }
 
     @media (max-width: 380px) {
@@ -547,7 +584,7 @@
       .card-value { font-size: 25px; margin: 12px 0 10px; }
       .weather-metrics { gap: 6px; }
       .w-metric-val { font-size: 12.5px; }
-      .dock-item { font-size: 10px; padding: 7px 4px; }
+      .dock-item { font-size: 10.5px; padding: 7px 4px; }
       .dock-item svg { width: 18px; height: 18px; }
     }
 
@@ -604,10 +641,10 @@
       .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .stats-chart-box { height: 290px; }
 
-      .glass-dock-wrap { max-width: 500px; bottom: 20px; }
-      .glass-dock { grid-template-columns: auto auto auto; justify-content: center; gap: 6px; padding: 6px 8px; border-radius: 999px; }
+      .glass-dock-wrap { max-width: 440px; bottom: 20px; }
+      .glass-dock { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 999px; }
       .dock-indicator { border-radius: 999px; }
-      .dock-item { flex-direction: row; gap: 8px; font-size: 13px; padding: 10px 18px; border-radius: 999px; }
+      .dock-item { flex-direction: row; gap: 8px; font-size: 13px; padding: 10px 14px; border-radius: 999px; }
       .dock-item svg { width: 17px; height: 17px; }
 
       .footer { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: 12px; }
@@ -713,13 +750,13 @@
           </div>
         </div>
 
-        <!-- Ô THỜI TIẾT ĐÀ NẴNG HIỆN TẠI -->
+        <!-- Ô THỜI TIẾT ĐÀ NẴNG HIỆN TẠI (ICON CÓ ANIMATION ĐỔI THEO THỜI TIẾT) -->
         <div class="section-title">Thời tiết khu vực Đà Nẵng</div>
         <div class="card weather-card liquid-glass" id="weatherCard">
           <div class="weather-top">
             <div class="weather-loc">
               <span class="weather-icon-wrap" id="weatherIconWrap">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="wx-cloud" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
                 </svg>
               </span>
@@ -930,7 +967,7 @@
           <span id="lastUpdate">Cập nhật: --:--:--</span>
           <span class="footer-brand">VNIxTuanPhatt</span>
         </div>
-        <p class="footer-note">done with all one's heart</p>
+        <p class="footer-note">nhow thuw.</p>
       </div>
     </div>
   </div>
@@ -947,7 +984,7 @@
           <rect x="14" y="14" width="7" height="7" rx="1.8"/>
           <rect x="3" y="14" width="7" height="7" rx="1.8"/>
         </svg>
-        <span>Thông số trực tiếp</span>
+        <span>Trực tiếp</span>
       </button>
 
       <button type="button" class="dock-item" id="navStats" onclick="switchTab('stats')">
@@ -980,8 +1017,8 @@
     const TEMP_HIGH       = 35.0;
     const WATER_LOW       = 15;
     const SOIL_LOW        = 40;
-    const OFFLINE_TIMEOUT = 10000; // Quá 10 giây không thấy nhịp tim mới từ ESP32 -> Ngoại tuyến
-    const CLICK_HOLD_MS   = 4000;  // Giữ trạng thái công tắc 4 giây chờ ESP32 đồng bộ xong
+    const OFFLINE_TIMEOUT = 10000;
+    const CLICK_HOLD_MS   = 4000;
 
     let isAuto = true;
     let isPump = false;
@@ -992,7 +1029,7 @@
     let alertCollapsed = false;
     let currentStatsDays = 1;
 
-    // Biến theo dõi trạng thái Trực tuyến / Ngoại tuyến thực tế của ESP32
+    // Theo dõi trạng thái Trực tuyến / Ngoại tuyến thực tế của ESP32
     let deviceOnline = null;
     let lastHb = null;
     let lastSeenVal = null;
@@ -1002,11 +1039,61 @@
     // Trạng thái thời tiết Đà Nẵng
     let latestWeather = { temp: null, humidity: null, rain: 0, wind: 0, code: 0, extreme: false, reason: 'Đang tải...' };
     let lastExtremeNotified = false;
+    let lastWeatherIconKey = '';
     let latestSensors = { soil: 50, temp: 25, water: 50 };
 
     const MAX_POINTS = 20;
     const chartStore = { labels: [], water: [], soil: [], temp: [] };
     let waterChart, soilChart, tempChart, historyChart;
+
+    /* ================= PLUGIN KẺ ĐƯỜNG NGƯỠNG CẢNH BÁO NÉT ĐỨT ================= */
+    const thresholdLinePlugin = {
+      id: 'thresholdLine',
+      afterDatasetsDraw(chart, args, opts) {
+        if (!opts || opts.value === undefined) return;
+        const { ctx, chartArea: { left, right, top, bottom }, scales: { y } } = chart;
+        if (!y) return;
+
+        const yPos = y.getPixelForValue(opts.value);
+        if (yPos < top - 2 || yPos > bottom + 2) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = opts.color || 'rgba(251, 113, 133, 0.85)';
+        ctx.moveTo(left, yPos);
+        ctx.lineTo(right, yPos);
+        ctx.stroke();
+
+        if (opts.label) {
+          ctx.setLineDash([]);
+          ctx.font = '600 9.5px "Be Vietnam Pro", sans-serif';
+          const text = opts.label;
+          const padX = 6;
+          const boxW = ctx.measureText(text).width + padX * 2;
+          const boxH = 16;
+          const boxX = right - boxW - 4;
+          const boxY = (yPos - boxH - 4 >= top) ? (yPos - boxH - 4) : (yPos + 4);
+
+          ctx.fillStyle = 'rgba(10, 14, 20, 0.82)';
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(boxX, boxY, boxW, boxH, 5);
+          else ctx.rect(boxX, boxY, boxW, boxH);
+          ctx.fill();
+
+          ctx.strokeStyle = opts.color || 'rgba(251, 113, 133, 0.7)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.fillStyle = opts.textColor || '#fda4af';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, boxX + padX, boxY + boxH / 2 + 0.5);
+        }
+        ctx.restore();
+      }
+    };
 
     /* ================= DI CHUYỂN VIÊN THUỐC KÍNH TRƯỢT ĐỘNG ================= */
     function updateDockIndicator(targetEl) {
@@ -1052,6 +1139,72 @@
       }
     }
 
+    /* ================= ICON THỜI TIẾT CÓ ANIMATION ĐỔI THEO THỜI TIẾT ================= */
+    function updateWeatherIcon(code, rain) {
+      const c = Number(code);
+      let key = 'cloudy';
+      let svg = '';
+
+      if (c >= 95) {
+        key = 'storm';
+        svg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="wx-cloud" d="M17.5 15.5H9a5.8 5.8 0 1 1 5.6-7.2h2.4a3.6 3.6 0 1 1 .5 7.2Z"/>
+          <polyline class="wx-bolt" points="13 12.5 10.5 17 13.5 17 11.5 21.5" stroke="#fde047" stroke-width="2.1"/>
+        </svg>`;
+      } else if (c >= 51 || rain > 0.1) {
+        key = 'rain';
+        svg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="wx-cloud" d="M17.5 14.5H9a5.6 5.6 0 1 1 5.4-7h2.4a3.5 3.5 0 1 1 .7 7Z"/>
+          <line class="wx-drop-1" x1="8.5" y1="17.5" x2="7.5" y2="20.5"/>
+          <line class="wx-drop-2" x1="12.5" y1="17.5" x2="11.5" y2="20.5"/>
+          <line class="wx-drop-3" x1="16.5" y1="17.5" x2="15.5" y2="20.5"/>
+        </svg>`;
+      } else if (c === 0) {
+        key = 'clear';
+        svg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4.2" fill="rgba(253, 224, 71, 0.22)"/>
+          <g class="wx-sun-rays">
+            <line x1="12" y1="2.2" x2="12" y2="4.6"/>
+            <line x1="12" y1="19.4" x2="12" y2="21.8"/>
+            <line x1="5.1" y1="5.1" x2="6.8" y2="6.8"/>
+            <line x1="17.2" y1="17.2" x2="18.9" y2="18.9"/>
+            <line x1="2.2" y1="12" x2="4.6" y2="12"/>
+            <line x1="19.4" y1="12" x2="21.8" y2="12"/>
+            <line x1="5.1" y1="18.9" x2="6.8" y2="17.2"/>
+            <line x1="17.2" y1="6.8" x2="18.9" y2="5.1"/>
+          </g>
+        </svg>`;
+      } else if (c <= 2) {
+        key = 'partly';
+        svg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="wx-sun-mini" stroke="#fde047">
+            <circle cx="15.5" cy="8" r="2.8" fill="rgba(253, 224, 71, 0.2)"/>
+            <line x1="15.5" y1="2.8" x2="15.5" y2="4"/>
+            <line x1="20.7" y1="8" x2="19.5" y2="8"/>
+            <line x1="19.2" y1="4.3" x2="18.3" y2="5.2"/>
+          </g>
+          <path class="wx-cloud" d="M17.2 19H8.2a5.2 5.2 0 1 1 5-6.5h3a3.2 3.2 0 1 1 1 6.5Z"/>
+        </svg>`;
+      } else if (c === 45 || c === 48) {
+        key = 'fog';
+        svg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="wx-cloud" d="M17.5 14H9a5.2 5.2 0 1 1 5-6.5h2.5a3.3 3.3 0 1 1 1 6.5Z"/>
+          <line class="wx-fog-1" x1="5" y1="17.5" x2="19" y2="17.5"/>
+          <line class="wx-fog-2" x1="7" y1="20.5" x2="17" y2="20.5"/>
+        </svg>`;
+      } else {
+        key = 'cloudy';
+        svg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="wx-cloud" d="M17.5 18.5H9a6.2 6.2 0 1 1 6-7.8h2a4 4 0 1 1 .5 7.8Z"/>
+        </svg>`;
+      }
+
+      if (key !== lastWeatherIconKey) {
+        lastWeatherIconKey = key;
+        document.getElementById('weatherIconWrap').innerHTML = svg;
+      }
+    }
+
     /* ================= GIẢI MÃ MÃ THỜI TIẾT WMO ĐÀ NẴNG ================= */
     function decodeWMO(code) {
       const c = Number(code);
@@ -1094,6 +1247,8 @@
       const actionBox = document.getElementById('weatherAction');
       const actionText = document.getElementById('weatherActionText');
       const roofBtn = document.getElementById('btnWeatherRoof');
+
+      updateWeatherIcon(wCode, wRain);
 
       document.getElementById('wTemp').innerText  = Number.isNaN(wTemp) ? '--°C' : `${wTemp.toFixed(1)}°C`;
       document.getElementById('wRain').innerText  = `${wRain.toFixed(1)} mm`;
@@ -1210,7 +1365,7 @@
       try { sessionStorage.setItem('smartGardenCharts', JSON.stringify(chartStore)); } catch (e) {}
     }
 
-    function createAreaChart(canvasId, colorHex, rgbaTop, rgbaBottom, unit, yMin, yMax) {
+    function createAreaChart(canvasId, colorHex, rgbaTop, rgbaBottom, unit, yMin, yMax, thresholdCfg) {
       const ctx = document.getElementById(canvasId).getContext('2d');
       const gradient = ctx.createLinearGradient(0, 0, 0, 180);
       gradient.addColorStop(0, rgbaTop);
@@ -1227,12 +1382,14 @@
             pointBackgroundColor: colorHex, pointBorderColor: '#0b1016', pointBorderWidth: 1.2
           }]
         },
+        plugins: [thresholdLinePlugin],
         options: {
           responsive: true, maintainAspectRatio: false,
           animation: { duration: 260 },
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { display: false },
+            thresholdLine: thresholdCfg || {},
             tooltip: {
               backgroundColor: 'rgba(12, 16, 22, 0.92)', borderColor: 'rgba(255, 255, 255, 0.16)',
               borderWidth: 1, titleColor: '#94a3b8', bodyColor: '#ffffff', padding: 8, displayColors: false,
@@ -1247,7 +1404,7 @@
             y: {
               min: yMin, max: yMax,
               suggestedMin: yMin === undefined ? 15 : undefined,
-              suggestedMax: yMax === undefined ? 45 : undefined,
+              suggestedMax: yMax === undefined ? 42 : undefined,
               grid: { color: 'rgba(255, 255, 255, 0.07)' }, border: { display: false },
               ticks: { color: 'rgba(203, 213, 225, 0.65)', font: { family: 'Be Vietnam Pro', size: 10 }, maxTicksLimit: 4, callback: (val) => `${val}${unit}` }
             }
@@ -1258,9 +1415,18 @@
 
     function initCharts() {
       loadChartSession();
-      waterChart = createAreaChart('waterChart', '#38bdf8', 'rgba(56, 189, 248, 0.36)', 'rgba(56, 189, 248, 0.0)', '%', 0, 100);
-      soilChart  = createAreaChart('soilChart',  '#34d399', 'rgba(52, 211, 153, 0.36)', 'rgba(52, 211, 153, 0.0)', '%', 0, 100);
-      tempChart  = createAreaChart('tempChart',  '#fbbf24', 'rgba(251, 191, 36, 0.36)', 'rgba(251, 191, 36, 0.0)', '°C', undefined, undefined);
+      waterChart = createAreaChart(
+        'waterChart', '#38bdf8', 'rgba(56, 189, 248, 0.36)', 'rgba(56, 189, 248, 0.0)', '%', 0, 100,
+        { value: WATER_LOW, label: `Ngưỡng ${WATER_LOW}%`, color: 'rgba(251, 113, 133, 0.85)', textColor: '#fda4af' }
+      );
+      soilChart = createAreaChart(
+        'soilChart', '#34d399', 'rgba(52, 211, 153, 0.36)', 'rgba(52, 211, 153, 0.0)', '%', 0, 100,
+        { value: SOIL_LOW, label: `Ngưỡng ${SOIL_LOW}%`, color: 'rgba(251, 191, 36, 0.85)', textColor: '#fde68a' }
+      );
+      tempChart = createAreaChart(
+        'tempChart', '#fbbf24', 'rgba(251, 191, 36, 0.36)', 'rgba(251, 191, 36, 0.0)', '°C', undefined, undefined,
+        { value: TEMP_HIGH, label: `Ngưỡng ${TEMP_HIGH}°C`, color: 'rgba(251, 113, 133, 0.85)', textColor: '#fda4af' }
+      );
 
       if (chartStore.labels.length > 0) {
         waterChart.data.datasets[0].data = [...chartStore.water];
@@ -1457,7 +1623,7 @@
             : `Đà Nẵng: ${latestWeather.reason} — Cần đóng mái che ngay`
         });
       }
-      if (water <= WATER_LOW) alerts.push({ level: 'danger', short: 'Cạn nước', pin: 'D15', text: `Bình sắp cạn (${water}%) — Cần châm nước` });
+      if (water <= WATER_LOW) alerts.push({ level: 'danger', short: 'Cạn nước', pin: 'D15', text: `Bình sắp cạn (${water}%) — Cần châm nước bằng tay` });
       if (temp > TEMP_HIGH)   alerts.push({ level: 'danger', short: 'Quá nóng', pin: 'D2',  text: `Nhiệt độ tại chậu cao (${temp.toFixed(1)}°C) — Cần đóng mái che` });
       else if (temp > 0 && temp < TEMP_LOW) alerts.push({ level: 'cold', short: 'Quá lạnh', pin: 'D2', text: `Nhiệt độ thấp (${temp.toFixed(1)}°C) — Lưu ý giữ ấm` });
       if (soil < SOIL_LOW)    alerts.push({ level: 'warn',   short: 'Đất khô',  pin: 'D16', text: `Độ ẩm đất thấp (${soil}%) — Cần tưới nước` });
@@ -1498,7 +1664,6 @@
         let hasNewTick = false;
         let isNowOnline = false;
 
-        // Xác định chính xác ESP32 có đang hoạt động thật hay không dựa trên nhịp tim (hb) & lastSeen
         if (!firstFetchDone) {
           firstFetchDone = true;
           lastHb = hb;
@@ -1573,7 +1738,6 @@
         if (water <= WATER_LOW) { waterCard.classList.add('is-warn'); waterBar.className = 'progress-bar bg-warn'; waterNote.className = 'water-tag warn'; waterNote.innerText = 'Sắp cạn'; waterIcon.className = 'icon-box ic-warn'; }
         else { waterCard.classList.remove('is-warn'); waterBar.className = 'progress-bar bg-water'; waterNote.className = 'water-tag'; waterNote.innerText = 'Đủ nước'; waterIcon.className = 'icon-box ic-water'; }
 
-        // Chỉ cập nhật thêm điểm biểu đồ khi ESP32 đang trực tuyến có dữ liệu mới
         if (hasNewTick || chartStore.labels.length === 0) {
           pushChartPoint(water, soil, temp);
         } else {
