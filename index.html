@@ -240,8 +240,71 @@
     .w-metric-label { font-size: 10px; color: #94a3b8; margin-bottom: 3px; }
     .w-metric-val { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f8fafc; }
 
+    /* ================= KHUNG QUY TẮC MÁI CHE THÔNG MINH (2 DÒNG) ================= */
+    .shade-policy-box {
+      margin-top: 11px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .shade-policy-box.alert-active {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+    .policy-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 0 0 5px 0;
+      font-size: 12.2px;
+      line-height: 1.42;
+      color: #f8fafc;
+    }
+    .policy-line.policy-sub {
+      margin-bottom: 9px;
+      color: #cbd5e1;
+      font-size: 11.8px;
+    }
+    .policy-dot {
+      width: 6.5px;
+      height: 6.5px;
+      margin-top: 5.5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--blue);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    }
+    .shade-policy-box.alert-active .policy-dot {
+      background: var(--red);
+      box-shadow: 0 0 8px rgba(251, 113, 133, 0.9);
+    }
+    .policy-dot.sub-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+    .weather-extra-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-chip {
+      font-size: 11px;
+      padding: 3.5px 8.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #cbd5e1;
+    }
+    .mini-chip b {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
     .weather-action {
-      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+      display: none; margin-top: 11px; padding: 10px 12px; border-radius: 14px;
       background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(251, 113, 133, 0.42);
       align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
@@ -460,7 +523,7 @@
     .footer-top { display: flex; justify-content: space-between; align-items: center; }
     .footer-note { text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.42); letter-spacing: 0.4px; }
 
-    /* ================= THANH ĐIỀU HƯỚNG LIQUID GLASS (TRONG SUỐT & CÂN ĐỀU 3 NÚT) ================= */
+    /* ================= THANH ĐIỀU HƯỚNG LIQUID GLASS ================= */
     .glass-dock-wrap {
       position: fixed;
       left: 50%;
@@ -611,6 +674,9 @@
       .w-metric { padding: 10px 12px; }
       .w-metric-label { font-size: 11px; }
       .w-metric-val { font-size: 16px; }
+      .shade-policy-box { padding: 13px 16px; }
+      .policy-line { font-size: 13px; }
+      .policy-line.policy-sub { font-size: 12.5px; }
 
       .alert-panel { padding: 12px 18px; }
       .alert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 18px; margin-top: 10px; padding-top: 10px; }
@@ -787,6 +853,25 @@
             </div>
           </div>
 
+          <!-- 2 DÒNG QUY TẮC BẢO VỆ & TRẠNG THÁI XỬ LÝ MÁI CHE THÔNG MINH -->
+          <div class="shade-policy-box" id="shadePolicyBox">
+            <p class="policy-line">
+              <span class="policy-dot"></span>
+              <strong>Đóng mái che khi có mưa to dài ngày hoặc thời tiết cực đoan như bão.</strong>
+            </p>
+            <p class="policy-line policy-sub">
+              <span class="policy-dot sub-dot"></span>
+              <span id="shadeSmartNote">
+                Tự động mở mái hứng mưa nhỏ khi đất khô, đóng bảo vệ khi nắng gắt, tia UV cao hoặc đất ẩm chống úng.
+              </span>
+            </p>
+            <div class="weather-extra-chips">
+              <span class="mini-chip">Tia UV: <b id="weatherUV">--</b></span>
+              <span class="mini-chip">Mưa 1h tới: <b id="weatherRainProb">--%</b></span>
+              <span class="mini-chip">Xử lý: <b id="weatherShadeReason">Bình thường</b></span>
+            </div>
+          </div>
+
           <div class="weather-action" id="weatherAction">
             <div class="weather-action-text" id="weatherActionText">
               Phát hiện thời tiết cực đoan — cần đóng mái che để bảo vệ cây.
@@ -819,7 +904,7 @@
               <div class="ctrl-item" onclick="toggleAuto()">
                 <div>
                   <div class="ctrl-title">Chế độ tự động</div>
-                  <div class="ctrl-sub" id="autoSub">Tự tưới & đóng mái che khi mưa lớn / nóng >35°C</div>
+                  <div class="ctrl-sub" id="autoSub">Tự tưới & đóng mái che khi mưa bão / UV cao / nóng >35°C</div>
                 </div>
                 <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
               </div>
@@ -841,7 +926,7 @@
                     <span>Mái che bảo vệ (Servo D19)</span>
                     <span class="live-dot orange"></span>
                   </div>
-                  <div class="ctrl-sub" id="shadeSub">Mái che đang mở đón nắng (15°)</div>
+                  <div class="ctrl-sub" id="shadeSub">Mái che đang mở đón nắng (0°)</div>
                 </div>
                 <button id="btnShade" class="toggle" type="button" aria-label="Đóng mở mái che"></button>
               </div>
@@ -852,7 +937,7 @@
                     <span>Thử nghiệm Servo (D19)</span>
                     <span class="live-dot purple"></span>
                   </div>
-                  <div class="ctrl-sub" id="servoTestSub">Quay qua quay lại (30° ↔ 150°) để test</div>
+                  <div class="ctrl-sub" id="servoTestSub">Quay qua quay lại (0° ↔ 180°) để test</div>
                 </div>
                 <button id="btnServoTest" class="toggle" type="button" aria-label="Bật tắt thử nghiệm Servo"></button>
               </div>
@@ -1010,8 +1095,9 @@
     const DB_URL = "https://smart-iot-fcbfb-default-rtdb.asia-southeast1.firebasedatabase.app";
     const OPEN_METEO_DN =
       "https://api.open-meteo.com/v1/forecast?latitude=16.0544&longitude=108.2022" +
-      "&current=temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m" +
-      "&timezone=Asia%2FHo_Chi_Minh";
+      "&current=temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m,is_day" +
+      "&hourly=precipitation_probability,precipitation,uv_index,weather_code" +
+      "&forecast_hours=2&timezone=Asia%2FHo_Chi_Minh";
 
     const TEMP_LOW        = 18.0;
     const TEMP_HIGH       = 35.0;
@@ -1036,8 +1122,22 @@
     let lastAliveAt = 0;
     let firstFetchDone = false;
 
-    // Trạng thái thời tiết Đà Nẵng
-    let latestWeather = { temp: null, humidity: null, rain: 0, wind: 0, code: 0, extreme: false, reason: 'Đang tải...' };
+    // Trạng thái thời tiết Đà Nẵng (có mở rộng UV, xác suất mưa 1h tới, lý do xử lý mái che)
+    let latestWeather = {
+      temp: null,
+      humidity: null,
+      rain: 0,
+      wind: 0,
+      code: 0,
+      uv: null,
+      rainProbNext: null,
+      rainNext: 0,
+      codeNext: 0,
+      isDay: true,
+      extreme: false,
+      reason: 'Đang tải...',
+      shadeReason: 'Bình thường'
+    };
     let lastExtremeNotified = false;
     let lastWeatherIconKey = '';
     let latestSensors = { soil: 50, temp: 25, water: 50 };
@@ -1222,28 +1322,72 @@
 
     function updateWeatherUI(w) {
       if (!w) return;
-      const wTemp  = Number(w.temp);
-      const wHumid = Math.round(Number(w.humidity) || 0);
-      const wRain  = Number(w.rain) || 0;
-      const wWind  = Number(w.wind) || 0;
-      const wCode  = Number(w.code) || 0;
+      const wTemp     = Number(w.temp);
+      const wHumid    = Math.round(Number(w.humidity) || 0);
+      const wRain     = Number(w.rain) || 0;
+      const wWind     = Number(w.wind) || 0;
+      const wCode     = Number(w.code) || 0;
+      const wIsDay    = w.isDay !== undefined ? Boolean(w.isDay) : latestWeather.isDay;
+      const wUv       = (w.uv !== undefined && w.uv !== null) ? Number(w.uv) : latestWeather.uv;
+      const wRainProb = (w.rainProbNext !== undefined && w.rainProbNext !== null) ? Number(w.rainProbNext) : latestWeather.rainProbNext;
+      const wRainNext = (w.rainNext !== undefined && w.rainNext !== null) ? Number(w.rainNext) : latestWeather.rainNext;
+      const wCodeNext = (w.codeNext !== undefined && w.codeNext !== null) ? Number(w.codeNext) : latestWeather.codeNext;
 
-      const isStorm     = wCode >= 95;
-      const isHeavyRain = (wCode === 65 || wCode === 82 || wRain >= 5.0);
-      const isWindy     = wWind >= 40.0;
-      const isHeatWave  = !Number.isNaN(wTemp) && wTemp >= 37.0;
-      const isExtreme   = Boolean(w.extreme) || isStorm || isHeavyRain || isWindy || isHeatWave;
+      const isStorm          = wCode >= 95;
+      const isHeavyRain      = (wCode === 65 || wCode === 82 || wRain >= 4.0);
+      const isWindy          = wWind >= 35.0;
+      const isHeatWave       = !Number.isNaN(wTemp) && wTemp >= 36.0;
+      const isHighUV         = wIsDay && wUv !== null && !Number.isNaN(wUv) && wUv >= 8.0;
+      const isRainComingSoon = (wCodeNext >= 95) ||
+                               (wRainProb !== null && wRainProb >= 70 && wRainNext >= 2.0) ||
+                               (wRainNext >= 4.0);
+      const isLightRain      = !isStorm && !isHeavyRain &&
+                               ((wRain >= 0.2 && wRain < 4.0) || (wCode >= 51 && wCode <= 63) || wCode === 80 || wCode === 81);
+
+      const isExtreme = Boolean(w.extreme) || isStorm || isHeavyRain || isWindy || isHeatWave || isHighUV || isRainComingSoon;
 
       let reasonVi = decodeWMO(wCode);
-      if (isStorm)          reasonVi = 'Giông bão / Mưa lớn cực đoan';
-      else if (isHeavyRain) reasonVi = `Mưa lớn (${wRain.toFixed(1)} mm/h)`;
-      else if (isWindy)     reasonVi = `Gió giật mạnh (${wWind.toFixed(1)} km/h)`;
-      else if (isHeatWave)  reasonVi = `Nắng nóng cực đoan (${wTemp.toFixed(1)}°C)`;
+      if (isStorm)               reasonVi = 'Giông bão / Mưa lớn cực đoan';
+      else if (isHeavyRain)      reasonVi = `Mưa lớn (${wRain.toFixed(1)} mm/h)`;
+      else if (isRainComingSoon) reasonVi = `Sắp có mưa lớn (${wRainProb ?? 0}%)`;
+      else if (isWindy)          reasonVi = `Gió giật mạnh (${wWind.toFixed(1)} km/h)`;
+      else if (isHeatWave)       reasonVi = `Nắng nóng cực đoan (${wTemp.toFixed(1)}°C)`;
+      else if (isHighUV)         reasonVi = `Tia UV cao (${wUv.toFixed(1)})`;
 
-      latestWeather = { temp: wTemp, humidity: wHumid, rain: wRain, wind: wWind, code: wCode, extreme: isExtreme, reason: reasonVi };
+      let shadeReasonVi = w.shadeReason || '';
+      if (!shadeReasonVi) {
+        if (isExtreme) {
+          shadeReasonVi = isShade ? 'Đóng mái bảo vệ' : 'Cảnh báo đóng mái';
+        } else if (latestSensors.temp > TEMP_HIGH) {
+          shadeReasonVi = 'Nóng tại chậu (>35°C)';
+        } else if (isLightRain) {
+          if (latestSensors.soil >= 70) shadeReasonVi = 'Đóng chống úng rễ';
+          else if (latestSensors.soil < 55) shadeReasonVi = 'Mở hứng mưa tự nhiên';
+          else shadeReasonVi = 'Mưa nhẹ • Giữ trạng thái';
+        } else {
+          shadeReasonVi = isShade ? 'Đang đóng mái che' : 'Bình thường';
+        }
+      }
+
+      latestWeather = {
+        temp: wTemp,
+        humidity: wHumid,
+        rain: wRain,
+        wind: wWind,
+        code: wCode,
+        uv: wUv,
+        rainProbNext: wRainProb,
+        rainNext: wRainNext,
+        codeNext: wCodeNext,
+        isDay: wIsDay,
+        extreme: isExtreme,
+        reason: reasonVi,
+        shadeReason: shadeReasonVi
+      };
 
       const card = document.getElementById('weatherCard');
       const badge = document.getElementById('wStatusTag');
+      const policyBox = document.getElementById('shadePolicyBox');
       const actionBox = document.getElementById('weatherAction');
       const actionText = document.getElementById('weatherActionText');
       const roofBtn = document.getElementById('btnWeatherRoof');
@@ -1256,7 +1400,12 @@
       document.getElementById('wHumid').innerText = `${wHumid}%`;
       document.getElementById('wDesc').innerText  = reasonVi;
 
+      document.getElementById('weatherUV').innerText          = (wUv !== null && !Number.isNaN(wUv)) ? wUv.toFixed(1) : '--';
+      document.getElementById('weatherRainProb').innerText    = (wRainProb !== null && !Number.isNaN(wRainProb)) ? `${Math.round(wRainProb)}%` : '--%';
+      document.getElementById('weatherShadeReason').innerText = shadeReasonVi;
+
       card.classList.toggle('is-extreme', isExtreme);
+      if (policyBox) policyBox.classList.toggle('alert-active', isExtreme);
 
       if (isExtreme) {
         badge.className = 'weather-badge danger';
@@ -1265,7 +1414,7 @@
 
         if (isShade) {
           actionText.innerText = isAuto
-            ? `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Hệ thống đã tự động đóng mái che (105°).`
+            ? `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Hệ thống đã tự động đóng mái che (180°).`
             : `Phát hiện ${reasonVi.toLowerCase()} tại Đà Nẵng — Mái che hiện đang đóng bảo vệ cây.`;
           roofBtn.className = 'btn-close-roof done';
           roofBtn.innerText = 'Đã đóng mái che';
@@ -1327,7 +1476,7 @@
       renderControls();
       updateWeatherUI(latestWeather);
       hideWeatherToast();
-      addHistory('Đã gửi lệnh đóng mái che khẩn cấp (105°)', 'red');
+      addHistory('Đã gửi lệnh đóng mái che khẩn cấp (180°)', 'red');
       await patchControl({ auto: false, shade: true, servoTest: false });
     }
 
@@ -1337,13 +1486,28 @@
         if (!res.ok) return;
         const json = await res.json();
         if (!json || !json.current) return;
+
         const cur = json.current;
+        const hr  = json.hourly || {};
+        const probArr = Array.isArray(hr.precipitation_probability) ? hr.precipitation_probability : [];
+        const precArr = Array.isArray(hr.precipitation) ? hr.precipitation : [];
+        const uvArr   = Array.isArray(hr.uv_index) ? hr.uv_index : [];
+        const codeArr = Array.isArray(hr.weather_code) ? hr.weather_code : [];
+
+        const p0 = Number(probArr[0]) || 0;
+        const p1 = Number(probArr[1]) || 0;
+
         updateWeatherUI({
           temp: cur.temperature_2m,
           humidity: cur.relative_humidity_2m,
           rain: Math.max(Number(cur.rain) || 0, Number(cur.precipitation) || 0),
           wind: cur.wind_speed_10m,
-          code: cur.weather_code
+          code: cur.weather_code,
+          isDay: cur.is_day === 1,
+          uv: uvArr.length > 0 ? Number(uvArr[0]) : null,
+          rainProbNext: probArr.length > 0 ? Math.max(p0, p1) : null,
+          rainNext: precArr.length > 1 ? Number(precArr[1]) : 0,
+          codeNext: codeArr.length > 1 ? Number(codeArr[1]) : 0
         });
       } catch (e) {}
     }
@@ -1779,7 +1943,7 @@
     function renderControls() {
       document.getElementById('btnAuto').className = isAuto ? 'toggle on-auto' : 'toggle';
       document.getElementById('autoSub').innerText = isAuto
-        ? 'Tự tưới & đóng mái che khi mưa lớn / nóng >35°C'
+        ? 'Tự tưới & đóng mái che khi mưa bão / UV cao / nóng >35°C'
         : 'Đang chuyển sang điều khiển thủ công';
 
       document.getElementById('btnPump').className = isPump ? 'toggle on-pump' : 'toggle';
@@ -1788,14 +1952,14 @@
 
       document.getElementById('btnShade').className = isShade ? 'toggle on-shade' : 'toggle';
       document.getElementById('shadeSub').innerText = isShade
-        ? 'Mái che đang đóng bảo vệ (105°)'
-        : 'Mái che đang mở đón nắng (15°)';
+        ? 'Mái che đang đóng bảo vệ (180°)'
+        : 'Mái che đang mở đón nắng (0°)';
       document.getElementById('shadeRow').classList.toggle('shade-active', isShade);
 
       document.getElementById('btnServoTest').className = isServoTest ? 'toggle on-test' : 'toggle';
       document.getElementById('servoTestSub').innerText = isServoTest
-        ? 'Đang quay qua lại liên tục (30° ↔ 150°)...'
-        : 'Quay qua quay lại (30° ↔ 150°) để test';
+        ? 'Đang quay qua lại liên tục (0° ↔ 180°)...'
+        : 'Quay qua quay lại (0° ↔ 180°) để test';
       document.getElementById('servoTestRow').classList.toggle('test-running', isServoTest);
     }
 
@@ -1825,7 +1989,7 @@
       isShade = !isShade;
       renderControls();
       updateWeatherUI(latestWeather);
-      addHistory(isShade ? 'Đóng mái che bảo vệ (105°)' : 'Mở mái che đón nắng (15°)', 'orange');
+      addHistory(isShade ? 'Đóng mái che bảo vệ (180°)' : 'Mở mái che đón nắng (0°)', 'orange');
       await patchControl({ auto: false, shade: isShade, servoTest: false });
     }
 
@@ -1878,7 +2042,7 @@
     fetchDirectDaNangWeather();
     fetchData();
     setInterval(fetchData, 2000);
-    setInterval(fetchDirectDaNangWeather, 10 * 60 * 1000);
+    setInterval(fetchDirectDaNangWeather, 5 * 60 * 1000);
 
     window.addEventListener('load', () => updateDockIndicator());
     window.addEventListener('resize', () => updateDockIndicator());
